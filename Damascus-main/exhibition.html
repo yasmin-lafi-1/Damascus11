@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>استكشف المعرض | معرض ياسمين الدمشقي للثقافة</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Explore CSS -->
+    <link rel="stylesheet" href="css/exhibition.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         HEADER / NAVBAR (شريط التنقل الموحد الاحترافي)
+    ====================================================== -->
+    <nav class="top-header">
+        <div class="header-container">
+            <!-- الشعار -->
+            <a href="index.html" class="logo" title="معرض الكتاب الدمشقي">
+                <img src="images/logo.png" alt="شعار معرض الكتاب الدمشقي">
+            </a>
+
+            <!-- عناصر الشريط وأزرار التنقل -->
+            <div class="nav-actions">
+                <!-- قائمة اللغات -->
+                <div class="language-selector" id="languageSelector">
+                    <button type="button" class="language-btn" id="languageBtn" aria-label="تغيير اللغة">
+                        <i class="fa-solid fa-globe"></i>
+                        <span id="currentLanguage">العربية</span>
+                        <i class="fa-solid fa-chevron-down arrow"></i>
+                    </button>
+                    <div class="language-menu" id="languageMenu">
+                        <button type="button" class="language-option active" data-lang="ar">
+                            <span>العربية</span>
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+                        <button type="button" class="language-option" data-lang="en">
+                            <span>English</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- الرئيسية -->
+                <a href="index.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-house"></i>
+                    <span data-i18n="nav_home">الرئيسية</span>
+                </a>
+
+                <!-- الكتب -->
+                <a href="books.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-book"></i>
+                    <span data-i18n="nav_books">الكتب</span>
+                </a>
+
+                <!-- الفعاليات -->
+                <a href="events.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span data-i18n="nav_events">الفعاليات</span>
+                </a>
+
+                <!-- اسأل المثقف -->
+                <a href="culture-quiz.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-brain"></i>
+                    <span data-i18n="nav_quiz">اسأل المثقف</span>
+                </a>
+
+                <!-- الوضع الداكن -->
+                <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="تبديل الوضع">
+                    <i class="fa-solid fa-moon"></i>
+                    <span data-i18n="dark">داكن</span>
+                </button>
+
+                <!-- الإشعارات -->
+                <a href="notifications.html" class="notification-link" aria-label="الإشعارات">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="notificationCount" class="notif-badge">0</span>
+                </a>
+
+                <!-- زر القائمة للجوال -->
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- القائمة الجانبية للشاشات الصغيرة -->
+        <div class="mobile-nav-drawer" id="mobileNavDrawer">
+            <a href="index.html" class="mobile-nav-item"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">الرئيسية</span></a>
+            <a href="books.html" class="mobile-nav-item"><i class="fa-solid fa-book"></i> <span data-i18n="nav_books">الكتب</span></a>
+            <a href="events.html" class="mobile-nav-item"><i class="fa-solid fa-calendar-days"></i> <span data-i18n="nav_events">الفعاليات</span></a>
+            <a href="culture-quiz.html" class="mobile-nav-item"><i class="fa-solid fa-brain"></i> <span data-i18n="nav_quiz">اسأل المثقف</span></a>
+            <a href="services.html" class="mobile-nav-item"><i class="fa-solid fa-concierge-bell"></i> <span data-i18n="nav_services">خدمات الزوار</span></a>
+            <a href="dalil.html" class="mobile-nav-item"><i class="fa-solid fa-map-location-dot"></i> <span data-i18n="nav_map">دليل المعرض</span></a>
+            <a href="authors.html" class="mobile-nav-item"><i class="fa-solid fa-feather"></i> <span data-i18n="nav_authors">المؤلفون</span></a>
+            <a href="booking.html" class="mobile-nav-item"><i class="fa-solid fa-ticket"></i> <span data-i18n="nav_booking">حجز تذكرة</span></a>
+        </div>
+    </nav>
+
+    <!-- =================================================
+         HEADER
+    ================================================== -->
+
+    <header class="explore-header">
+
+        <a href="index.html" class="back-home">
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+            <span data-i18n="back_home">العودة للرئيسية</span>
+
+        </a>
+
+
+        <div class="header-title">
+
+            <span data-i18n="exhibit_header_sub">معرض ياسمين الدمشقي للثقافة</span>
+
+            <h1 data-i18n="exhibit_header_title">استكشف المعرض</h1>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =================================================
+         INTRO
+    ================================================== -->
+
+    <section class="explore-intro">
+
+        <span class="intro-label" data-i18n="exhibit_intro_label">
+            رحلة بين الفن والتراث والثقافة
+        </span>
+
+        <h2 data-i18n="exhibit_intro_title">
+            اكتشف عالماً من الحكايات
+        </h2>
+
+        <p data-i18n="exhibit_intro_desc">
+            تجول بين أروقة المعرض واكتشف اللوحات والمخطوطات
+            والقطع الثقافية والفعاليات التي تجمع الفن والتاريخ
+            والثقافة في مكان واحد.
+        </p>
+
+    </section>
+
+
+
+    <!-- =================================================
+         EXPLORE CONTENT
+    ================================================== -->
+
+    <main class="explore-container">
+
+
+        <!-- =============================================
+             اللوحات الفنية
+        ============================================== -->
+
+        <a href="paintings.html"
+           class="explore-card card-top">
+
+            <div class="card-image">
+
+                <img src="images/paint/paintings.jpg"
+                     alt="لوحات فنية">
+
+            </div>
+
+            <div class="card-icon">
+
+                <i class="fa-solid fa-palette"></i>
+
+            </div>
+
+            <h3 data-i18n="exhibit_card_paintings">لوحات فنية</h3>
+
+            <p data-i18n="exhibit_card_paintings_sub">
+                اكتشف الأعمال الفنية
+            </p>
+
+        </a>
+
+
+
+        <!-- =============================================
+             المخطوطات
+        ============================================== -->
+
+        <a href="manuscripts.html"
+           class="explore-card card-left-top">
+
+            <div class="card-image">
+
+                <img src="images/paint/manuscripts.jpg"
+                     alt="مخطوطات">
+
+            </div>
+
+            <div class="card-icon">
+
+                <i class="fa-solid fa-scroll"></i>
+
+            </div>
+
+            <h3 data-i18n="exhibit_card_manuscripts">مخطوطات</h3>
+
+            <p data-i18n="exhibit_card_manuscripts_sub">
+                رحلة في تاريخ المعرفة
+            </p>
+
+        </a>
+
+
+
+        <!-- =============================================
+             القطع الثقافية
+        ============================================== -->
+
+        <a href="cultural.html"
+           class="explore-card card-right-top">
+
+            <div class="card-image">
+
+                <img src="images/paint/cultural.jpg"
+                     alt="قطع ثقافية نادرة">
+
+            </div>
+
+            <div class="card-icon">
+
+                <i class="fa-solid fa-landmark"></i>
+
+            </div>
+
+            <h3 data-i18n="exhibit_card_cultural">قطع ثقافية نادرة</h3>
+
+            <p data-i18n="exhibit_card_cultural_sub">
+                اكتشف كنوز التراث
+            </p>
+
+        </a>
+
+
+
+        <!-- =============================================
+             ورشات العمل
+        ============================================== -->
+
+        <a href="workshops.html"
+           class="explore-card card-left-bottom">
+
+            <div class="card-image">
+
+                <img src="images/paint/workshops.jpg"
+                     alt="ورشات العمل">
+
+            </div>
+
+            <div class="card-icon">
+
+                <i class="fa-solid fa-hands"></i>
+
+            </div>
+
+            <h3 data-i18n="exhibit_card_workshops">ورشات العمل</h3>
+
+            <p data-i18n="exhibit_card_workshops_sub">
+                تعلم وشارك وأبدع
+            </p>
+
+        </a>
+
+
+
+        <!-- =============================================
+             الندوات
+        ============================================== -->
+
+        <a href="lactures.html"
+           class="explore-card card-right-bottom">
+
+            <div class="card-image">
+
+                <img src="images/paint/paintings3.jpg"
+                     alt="الندوات والمحاضرات">
+
+            </div>
+
+            <div class="card-icon">
+
+                <i class="fa-solid fa-microphone"></i>
+
+            </div>
+
+            <h3 data-i18n="exhibit_card_lectures">الندوات والمحاضرات</h3>
+
+            <p data-i18n="exhibit_card_lectures_sub">
+                أفكار وحوارات ثقافية
+            </p>
+
+        </a>
+
+
+
+        <!-- =============================================
+             حفلات الرسم
+        ============================================== -->
+
+        <a href="painting-events.html"
+           class="explore-card card-bottom">
+
+            <div class="card-image">
+
+                <img src="images/paint/events.jpg"
+                     alt="حفلات الرسم">
+
+            </div>
+
+            <div class="card-icon">
+
+                <i class="fa-solid fa-brush"></i>
+
+            </div>
+
+            <h3 data-i18n="exhibit_card_painting_events">حفلات الرسم</h3>
+
+            <p data-i18n="exhibit_card_painting_events_sub">
+                الفن في لحظته
+            </p>
+
+        </a>
+
+
+
+        <!-- =============================================
+             المركز
+        ============================================== -->
+
+        <div class="explore-center">
+
+            <div class="center-frame">
+
+                <img src="images/paint/exhibition.jpg"
+                     alt="داخل المعرض">
+
+                <div class="center-overlay"></div>
+
+                <div class="center-content">
+
+                    <span data-i18n="exhibit_center_sub">
+                        معرض ياسمين الدمشقي
+                    </span>
+
+                    <h2 data-i18n="exhibit_center_title">
+                        اكتشف المعرض
+                    </h2>
+
+                    <p data-i18n="exhibit_center_desc">
+                        الفن، التراث، التاريخ
+                        والحكايات الدمشقية
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- =================================================
+         FOOTER
+    ================================================== -->
+
+    <footer class="explore-footer">
+
+        <p data-i18n="exhibit_header_sub">
+            معرض ياسمين الدمشقي للثقافة
+        </p>
+
+    </footer>
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <!-- =========================
+             الجانب الأيسر - الشعار
+        ========================== -->
+
+        <div class="footer-brand">
+
+            <div class="footer-logo">
+
+                <img
+                    src="images/logo.png"
+                    alt="شعار معرض الكتاب الدمشقي"
+                >
+
+            </div>
+
+            <h2>
+                معرض الكتاب الدمشقي
+            </h2>
+
+            <span class="footer-subtitle">
+                للثقافة والمعرفة
+            </span>
+
+            <p>
+                مساحة تجمع القراء والكتّاب والمثقفين
+                في تجربة ثقافية ومعرفية مميزة.
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             الجانب الأيمن - تواصل معنا
+        ========================== -->
+
+        <div class="footer-contact">
+
+            <h3>
+                تواصل معنا
+            </h3>
+
+            <p class="contact-description">
+                يسعدنا تواصلكم معنا والاستفسار
+                عن كل ما يخص معرض الكتاب الدمشقي.
+            </p>
+
+
+            <!-- البريد الإلكتروني -->
+
+            <a
+                href="mailto:info@damascusbookfair.com"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </span>
+
+                <span>
+                    info@damascusbookfair.com
+                </span>
+
+            </a>
+
+
+            <!-- الهاتف -->
+
+            <a
+                href="tel:+963000000000"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-phone"></i>
+                </span>
+
+                <span>
+                    +963 00 000 0000
+                </span>
+
+            </a>
+
+
+            <!-- وسائل التواصل -->
+
+            <div class="footer-social">
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Telegram">
+
+                    <i class="fa-brands fa-telegram"></i>
+
+                    <span>
+                        Telegram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Instagram">
+
+                    <i class="fa-brands fa-instagram"></i>
+
+                    <span>
+                        Instagram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Facebook">
+
+                    <i class="fa-brands fa-facebook-f"></i>
+
+                    <span>
+                        Facebook
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Twitter">
+
+                    <i class="fa-brands fa-x-twitter"></i>
+
+                    <span>
+                        Twitter
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         أسفل الفوتر
+    ========================== -->
+
+    <div class="footer-bottom">
+
+        <div class="copyright">
+
+            <span>
+                © 2026 معرض الكتاب الدمشقي
+            </span>
+
+            <span class="copyright-separator">
+                |
+            </span>
+
+            <span>
+                جميع الحقوق محفوظة
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+
+    <!-- JavaScript -->
+    <script src="js/notifications.js"></script>
+    <script src="js/dark-mode.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/exhibition.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>قطع ثقافية نادرة | معرض الكتاب الدمشقي</title>
+
+
+    <!-- الخط -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com"> 
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+
+    <!-- CSS الخاص بالقطع -->
+    <link rel="stylesheet" href="css/cultural.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         HEADER / NAVBAR (شريط التنقل الموحد الاحترافي)
+    ====================================================== -->
+    <nav class="top-header">
+        <div class="header-container">
+            <!-- الشعار -->
+            <a href="index.html" class="logo" title="معرض الكتاب الدمشقي">
+                <img src="images/logo.png" alt="شعار معرض الكتاب الدمشقي">
+            </a>
+
+            <!-- عناصر الشريط وأزرار التنقل -->
+            <div class="nav-actions">
+                <!-- قائمة اللغات -->
+                <div class="language-selector" id="languageSelector">
+                    <button type="button" class="language-btn" id="languageBtn" aria-label="تغيير اللغة">
+                        <i class="fa-solid fa-globe"></i>
+                        <span id="currentLanguage">العربية</span>
+                        <i class="fa-solid fa-chevron-down arrow"></i>
+                    </button>
+                    <div class="language-menu" id="languageMenu">
+                        <button type="button" class="language-option active" data-lang="ar">
+                            <span>العربية</span>
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+                        <button type="button" class="language-option" data-lang="en">
+                            <span>English</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- الرئيسية -->
+                <a href="index.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-house"></i>
+                    <span data-i18n="nav_home">الرئيسية</span>
+                </a>
+
+                <!-- الكتب -->
+                <a href="books.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-book"></i>
+                    <span data-i18n="nav_books">الكتب</span>
+                </a>
+
+                <!-- الفعاليات -->
+                <a href="events.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span data-i18n="nav_events">الفعاليات</span>
+                </a>
+
+                <!-- اسأل المثقف -->
+                <a href="culture-quiz.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-brain"></i>
+                    <span data-i18n="nav_quiz">اسأل المثقف</span>
+                </a>
+
+                <!-- الوضع الداكن -->
+                <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="تبديل الوضع">
+                    <i class="fa-solid fa-moon"></i>
+                    <span data-i18n="dark">داكن</span>
+                </button>
+
+                <!-- الإشعارات -->
+                <a href="notifications.html" class="notification-link" aria-label="الإشعارات">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="notificationCount" class="notif-badge">0</span>
+                </a>
+
+                <!-- زر القائمة للجوال -->
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- القائمة الجانبية للشاشات الصغيرة -->
+        <div class="mobile-nav-drawer" id="mobileNavDrawer">
+            <a href="index.html" class="mobile-nav-item"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">الرئيسية</span></a>
+            <a href="books.html" class="mobile-nav-item"><i class="fa-solid fa-book"></i> <span data-i18n="nav_books">الكتب</span></a>
+            <a href="events.html" class="mobile-nav-item"><i class="fa-solid fa-calendar-days"></i> <span data-i18n="nav_events">الفعاليات</span></a>
+            <a href="culture-quiz.html" class="mobile-nav-item"><i class="fa-solid fa-brain"></i> <span data-i18n="nav_quiz">اسأل المثقف</span></a>
+            <a href="services.html" class="mobile-nav-item"><i class="fa-solid fa-concierge-bell"></i> <span data-i18n="nav_services">خدمات الزوار</span></a>
+            <a href="dalil.html" class="mobile-nav-item"><i class="fa-solid fa-map-location-dot"></i> <span data-i18n="nav_map">دليل المعرض</span></a>
+            <a href="authors.html" class="mobile-nav-item"><i class="fa-solid fa-feather"></i> <span data-i18n="nav_authors">المؤلفون</span></a>
+            <a href="booking.html" class="mobile-nav-item"><i class="fa-solid fa-ticket"></i> <span data-i18n="nav_booking">حجز تذكرة</span></a>
+        </div>
+    </nav>
+
+<section class="rare-artifacts">
+
+
+    <!-- زخارف -->
+
+    <div class="artifact-decoration artifact-decoration-one"></div>
+
+    <div class="artifact-decoration artifact-decoration-two"></div>
+
+
+    <div class="artifacts-wrapper">
+
+
+        <!-- =================================================
+             العنوان
+        ================================================== -->
+
+        <header class="artifacts-header">
+
+            <div class="artifacts-heading-number">
+                02
+            </div>
+
+
+            <div>
+
+                <span class="artifacts-overline" data-i18n="cultural_overline">
+                    ذاكرة المكان
+                </span>
+
+                <h1 data-i18n="cultural_hero_title">
+                    قطع ثقافية نادرة
+                </h1>
+
+                <p data-i18n="cultural_hero_desc">
+                    مقتنيات تحكي حكايات من التراث الدمشقي والسوري
+                    وتحتفظ بملامح من حياة الأجيال الماضية.
+                </p>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             منطقة العرض
+        ================================================== -->
+
+        <main class="artifact-exhibition">
+
+
+            <!-- =================================================
+                 معلومات القطعة
+            ================================================== -->
+
+            <div class="artifact-information">
+
+
+                <div class="artifact-index">
+
+                    <span data-i18n="artifact_label">
+                        القطعة
+                    </span>
+
+                    <strong id="artifactNumber">
+                        01
+                    </strong>
+
+                </div>
+
+
+                <span
+                    class="artifact-category"
+                    id="artifactCategory">
+
+                    تراث دمشقي
+
+                </span>
+
+
+                <h2 id="artifactTitle">
+                    صندوق خشبي دمشقي
+                </h2>
+
+
+                <div class="artifact-origin">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <span id="artifactOrigin" data-i18n="artifact_origin_default">
+                        دمشق القديمة
+                    </span>
+
+                </div>
+
+
+                <div class="artifact-details">
+
+
+                    <div>
+
+                        <i class="fa-regular fa-calendar"></i>
+
+                        <span data-i18n="artifact_era_label">
+                            الحقبة
+                        </span>
+
+                        <strong id="artifactEra">
+                            القرن التاسع عشر
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <i class="fa-solid fa-hammer"></i>
+
+                        <span data-i18n="artifact_material_label">
+                            المادة
+                        </span>
+
+                        <strong id="artifactMaterial">
+                            خشب مطعّم
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+                <p
+                    class="artifact-description"
+                    id="artifactDescription">
+
+                    قطعة تراثية تعكس مهارة الحرفيين الدمشقيين
+                    في الزخرفة والتطعيم، وتجمع بين الوظيفة
+                    العملية والجمال الفني.
+
+                </p>
+
+
+                <button
+                    class="artifact-explore"
+                    id="artifactExplore"
+                    data-i18n="artifact_explore_btn">
+
+                    اكتشف قصة القطعة
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- =================================================
+                 القطعة الرئيسية
+            ================================================== -->
+
+            <div class="artifact-display">
+
+
+                <div class="museum-label">
+
+                    <span>
+                        DAMASCUS
+                    </span>
+
+                    <small>
+                        CULTURAL ARCHIVE
+                    </small>
+
+                </div>
+
+
+                <div class="artifact-stage">
+
+
+                    <div class="stage-glow"></div>
+
+
+                    <div class="artifact-frame">
+
+
+                        <div class="frame-corner top-right"></div>
+
+                        <div class="frame-corner bottom-left"></div>
+
+
+                        <img
+                            id="artifactImage"
+                            src="images/artifacts/artifact-1.jpg"
+                            alt="صندوق خشبي دمشقي"
+                        >
+
+
+                    </div>
+
+
+                    <div class="artifact-shadow"></div>
+
+                </div>
+
+
+                <div class="artifact-caption">
+
+                    <span id="artifactCaption">
+                        قطعة محفوظة ضمن أرشيف التراث الدمشقي
+                    </span>
+
+                    <span>
+                        دمشق · سوريا
+                    </span>
+
+                </div>
+
+            </div>
+
+        </main>
+
+
+        <!-- =================================================
+             شريط القطع
+        ================================================== -->
+
+        <div class="artifact-navigation">
+
+
+            <button
+                class="artifact-arrow"
+                id="artifactPrev">
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+
+            <div
+                class="artifact-thumbnails">
+
+
+                <button
+                    class="artifact-thumbnail active"
+                    data-index="0">
+
+                    <span>01</span>
+
+                    <img
+                        src="images/artifacts/artifact-1.jpg"
+                        alt=""
+                    >
+
+                </button>
+
+
+                <button
+                    class="artifact-thumbnail"
+                    data-index="1">
+
+                    <span>02</span>
+
+                    <img
+                        src="images/artifacts/artifact-2.jpg"
+                        alt=""
+                    >
+
+                </button>
+
+
+                <button
+                    class="artifact-thumbnail"
+                    data-index="2">
+
+                    <span>03</span>
+
+                    <img
+                        src="images/artifacts/artifact-3.jpg"
+                        alt=""
+                    >
+
+                </button>
+
+
+                <button
+                    class="artifact-thumbnail"
+                    data-index="3">
+
+                    <span>04</span>
+
+                    <img
+                        src="images/artifacts/artifact-4.jpg"
+                        alt=""
+                    >
+
+                </button>
+
+
+                <button
+                    class="artifact-thumbnail"
+                    data-index="4">
+
+                    <span>05</span>
+
+                    <img
+                        src="images/artifacts/artifact-5.jpg"
+                        alt=""
+                    >
+
+                </button>
+
+            </div>
+
+
+            <button
+                class="artifact-arrow"
+                id="artifactNext">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- =================================================
+             خط التقدم
+        ================================================== -->
+
+        <div class="artifact-progress">
+
+            <span>
+                المجموعة
+            </span>
+
+            <div class="progress-line">
+
+                <div
+                    id="artifactProgressBar">
+                </div>
+
+            </div>
+
+            <span>
+                05 قطع
+            </span>
+
+        </div>
+
+
+    </div>
+
+</section>
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <!-- =========================
+             الجانب الأيسر - الشعار
+        ========================== -->
+
+        <div class="footer-brand">
+
+            <div class="footer-logo">
+
+                <img
+                    src="images/logo.png"
+                    alt="شعار معرض الكتاب الدمشقي"
+                >
+
+            </div>
+
+            <h2>
+                معرض الكتاب الدمشقي
+            </h2>
+
+            <span class="footer-subtitle">
+                للثقافة والمعرفة
+            </span>
+
+            <p>
+                مساحة تجمع القراء والكتّاب والمثقفين
+                في تجربة ثقافية ومعرفية مميزة.
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             الجانب الأيمن - تواصل معنا
+        ========================== -->
+
+        <div class="footer-contact">
+
+            <h3>
+                تواصل معنا
+            </h3>
+
+            <p class="contact-description">
+                يسعدنا تواصلكم معنا والاستفسار
+                عن كل ما يخص معرض الكتاب الدمشقي.
+            </p>
+
+
+            <!-- البريد الإلكتروني -->
+
+            <a
+                href="mailto:info@damascusbookfair.com"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </span>
+
+                <span>
+                    info@damascusbookfair.com
+                </span>
+
+            </a>
+
+
+            <!-- الهاتف -->
+
+            <a
+                href="tel:+963000000000"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-phone"></i>
+                </span>
+
+                <span>
+                    +963 00 000 0000
+                </span>
+
+            </a>
+
+
+            <!-- وسائل التواصل -->
+
+            <div class="footer-social">
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Telegram">
+
+                    <i class="fa-brands fa-telegram"></i>
+
+                    <span>
+                        Telegram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Instagram">
+
+                    <i class="fa-brands fa-instagram"></i>
+
+                    <span>
+                        Instagram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Facebook">
+
+                    <i class="fa-brands fa-facebook-f"></i>
+
+                    <span>
+                        Facebook
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Twitter">
+
+                    <i class="fa-brands fa-x-twitter"></i>
+
+                    <span>
+                        Twitter
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         أسفل الفوتر
+    ========================== -->
+
+    <div class="footer-bottom">
+
+        <div class="copyright">
+
+            <span>
+                © 2026 معرض الكتاب الدمشقي
+            </span>
+
+            <span class="copyright-separator">
+                |
+            </span>
+
+            <span>
+                جميع الحقوق محفوظة
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<!-- JavaScript -->
+<script src="js/notifications.js"></script>
+<script src="js/dark-mode.js"></script>
+<script src="js/language.js"></script>
+<script src="js/navbar.js"></script>
+<script src="js/cultural.js"></script>
+</body>
+
+</html>

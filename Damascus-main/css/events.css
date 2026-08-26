@@ -1,0 +1,1057 @@
+
+
+/* ========================================
+   إعدادات الصفحة
+======================================== */
+
+.events-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 80px 7%;
+    background: #fbf8f2;
+    direction: rtl;
+    font-family: "Cairo", sans-serif;
+}
+
+
+/* ========================================
+   عنوان صفحة الفعاليات
+======================================== */
+
+.events-header {
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.events-header .section-label {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #a87928;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.events-header h1 {
+    margin: 0 0 15px;
+    color: #1f160f;
+    font-size: 38px;
+    font-weight: 800;
+}
+
+.events-header p {
+    margin: 0;
+    color: #4a3828;
+    font-size: 16px;
+    line-height: 1.9;
+    font-weight: 500;
+}
+
+
+/* ========================================
+   شبكة الفعاليات
+======================================== */
+
+.events-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+
+/* ========================================
+   بطاقة الفعالية
+======================================== */
+
+.event-card {
+    background: #ffffff;
+    border: 1px solid #e5dcd0;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(60, 45, 25, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 36px rgba(60, 45, 25, 0.12);
+}
+
+
+/* ========================================
+   صورة الفعالية
+======================================== */
+
+.event-image {
+    position: relative;
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+}
+
+.event-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.event-card:hover .event-image img {
+    transform: scale(1.06);
+}
+
+
+/* ========================================
+   نوع الفعالية
+======================================== */
+
+.event-type {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid #e5dcd0;
+    color: #8f6723;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.event-type i {
+    font-size: 12px;
+    color: #a87928;
+}
+
+
+/* ========================================
+   محتوى البطاقة
+======================================== */
+
+.event-content {
+    padding: 24px;
+}
+
+.event-content h2 {
+    margin: 0 0 12px;
+    color: #1f160f;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.event-description {
+    margin: 0 0 20px;
+    color: #4a3828;
+    font-size: 14.5px;
+    line-height: 1.8;
+    font-weight: 500;
+}
+
+
+/* ========================================
+   معلومات الفعالية
+======================================== */
+
+.event-info {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-bottom: 18px;
+}
+
+.event-info div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #3d2d1e;
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.event-info i {
+    width: 18px;
+    color: #a87928;
+    text-align: center;
+}
+
+
+/* ========================================
+   الناشر / المتحدث / المدرب
+======================================== */
+
+.event-publisher {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-top: 15px;
+    border-top: 1px solid #eee5d8;
+    color: #5c4734;
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.event-publisher i {
+    color: #a87928;
+}
+
+.event-publisher strong {
+    color: #1f160f;
+    font-weight: 800;
+}
+
+
+/* ========================================
+   أزرار الفعالية
+======================================== */
+.event-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    justify-content: center;   /* أضف هذا السطر */
+}
+
+.event-actions button {
+    flex: 1;
+
+    border: none;
+
+    border-radius: 10px;
+
+    padding: 11px 14px;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        transform 0.2s ease;
+}
+
+.event-actions button:hover {
+    transform: translateY(-2px);
+}
+/* ========================================
+   زر عرض التفاصيل - أزرق مع أيقونة مربعة
+======================================== */
+.details-btn {
+    background: #4b3827;
+    color: #ffffff;
+
+    display: flex;              /* عنصر كتلي وليس سطرياً */
+    width: fit-content;         /* بعرض المحتوى فقط */
+    margin: 15px auto 0;        /* auto يمين ويسار = توسيط */
+
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.details-btn:hover {
+    background: #ae8911;              /* أزرق أغمق عند التمرير */
+}
+
+/* الأيقونة داخل مربع صغير في الوسط */
+.details-btn i {
+    width: 24px;
+    height: 24px;
+    padding: 11px  35px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 6px;               /* مربع بحواف خفيفة */
+    font-size: 13px;
+   
+
+}
+
+.event-type {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 13px;
+
+    border-radius: 30px;
+    background: rgba(247, 247, 247, 0.95);
+    color: #c3c013;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(4, 5, 113, 0.15);
+}
+
+
+/* ========================================
+   نافذة تفاصيل الفعالية
+======================================== */
+
+.event-modal {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+}
+
+.event-modal.active {
+    opacity: 1;
+
+    visibility: visible;
+}
+
+
+/* ========================================
+   محتوى نافذة التفاصيل
+======================================== */
+
+.event-modal-content {
+    position: relative;
+
+    width: 100%;
+    max-width: 600px;
+
+    padding: 40px;
+
+    background: #ffffff;
+
+    border-radius: 20px;
+
+    text-align: right;
+
+    transform: translateY(30px);
+
+    transition: transform 0.3s ease;
+}
+
+.event-modal.active .event-modal-content {
+    transform: translateY(0);
+}
+
+
+/* ========================================
+   زر إغلاق النافذة
+======================================== */
+
+.close-modal {
+    position: absolute;
+
+    top: 18px;
+    left: 18px;
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #f2eee9;
+
+    color: #555;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.close-modal:hover {
+    background: #e4d8ca;
+
+    color: #29231f;
+}
+
+
+/* ========================================
+   عنوان النافذة
+======================================== */
+
+.modal-label {
+    display: inline-block;
+
+    margin-bottom: 8px;
+
+    color: #9b7653;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.event-modal-content h2 {
+    margin: 10px 0 12px;
+
+    color: #29231f;
+
+    font-size: 30px;
+}
+
+.event-modal-content > p {
+    margin: 0 0 25px;
+    color: #4a3828;
+    font-size: 14.5px;
+    line-height: 1.9;
+    font-weight: 500;
+}
+
+
+/* ========================================
+   معلومات نافذة التفاصيل
+======================================== */
+
+.modal-info {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.modal-info div {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 13px;
+
+    background: #f8f6f1;
+
+    border-radius: 10px;
+
+    color: #555;
+
+    font-size: 14px;
+}
+
+.modal-info i {
+    color: #9b7653;
+}
+
+
+/* ========================================
+   زر الحجز داخل النافذة
+======================================== */
+
+.modal-booking-btn {
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: #29231f;
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition: background 0.3s ease;
+}
+
+.modal-booking-btn:hover {
+    background: #9b730d;
+}
+.events-page-header {
+    max-width: 750px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.events-page-header span {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #9b7653;
+    font-size: 14px;
+    font-weight: 800;
+}
+.events-header,
+.events-page-header {
+    max-width: 950px;      /* كان 750px — حاوية أعرض */
+    margin: 0 auto 50px;
+    text-align: center;
+}
+.events-header p,
+.events-page-header p {
+    font-size:   27px;    /* كان 15px — الخط أكبر فيصبح السطر أطول */
+    line-height: 1.5;
+    color: #070604;
+    margin: 0 auto;
+    font-weight: 700;
+}
+.events-page-header span { margin-bottom: 5px; }
+.events-page-header h1   { margin: 0 0 8px; }
+.events-page-header p    { line-height: 1.5; }
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.main-footer {
+    width: 100%;
+    background: #0c0a15;
+    border-top: 1px solid rgba(162, 118, 34, 0.25);
+    margin-top: 80px;
+    direction: rtl;
+}
+
+
+/* =====================================================
+   CONTAINER
+===================================================== */
+
+.footer-container {
+
+    width: min(1150px, 92%);
+
+    margin: 0 auto;
+
+    padding: 55px 0;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 90px;
+}
+
+
+/* =====================================================
+   BRAND - الشعار
+===================================================== */
+
+.footer-brand {
+
+    text-align: center;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+/* صورة الشعار */
+
+.footer-logo {
+
+    width: 120px;
+    height: 120px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 18px;
+}
+
+
+.footer-logo img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+}
+
+
+/* اسم المعرض */
+
+.footer-brand h2 {
+
+    margin: 0;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    color: #99883a;
+
+    line-height: 1.5;
+}
+
+
+/* العنوان الفرعي */
+
+.footer-subtitle {
+
+    margin-top: 3px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #b58a38;
+}
+
+
+/* وصف المعرض */
+
+.footer-brand p {
+
+    max-width: 430px;
+
+    margin: 15px auto 0;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 2;
+
+    color: #ad9630;
+
+}
+
+
+/* =====================================================
+   CONTACT - تواصل معنا
+===================================================== */
+
+.footer-contact {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    text-align: right;
+}
+
+
+/* العنوان */
+
+.footer-contact h3 {
+
+    position: relative;
+
+    margin: 0 0 10px;
+
+    padding-bottom: 8px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 23px;
+
+    font-weight: 800;
+
+    color: #6d4b1b;
+}
+
+
+/* الخط الذهبي */
+
+.footer-contact h3::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+
+    bottom: 0;
+
+    width: 55px;
+
+    height: 3px;
+
+    background: #b58a38;
+
+    border-radius: 20px;
+}
+
+
+/* النص */
+
+.contact-description {
+
+    margin: 0 0 18px;
+
+    max-width: 420px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+    color: #7e5e27;
+}
+
+
+/* =====================================================
+   CONTACT ITEMS
+===================================================== */
+
+.contact-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 12px;
+
+    text-decoration: none;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #878c8c;
+
+    transition: 0.3s ease;
+}
+
+
+.contact-item:hover {
+
+    color: #b58a38;
+
+    transform: translateX(-4px);
+}
+
+
+/* أيقونة البريد والهاتف */
+
+.contact-icon {
+
+    width: 38px;
+
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(144, 142, 139, 0.12);
+
+    color: #b58a38;
+
+    font-size: 15px;
+
+    transition: 0.3s ease;
+}
+
+
+.contact-item:hover .contact-icon {
+
+    background: #b58a38;
+
+    color: #fff;
+}
+
+
+/* =====================================================
+   SOCIAL MEDIA
+===================================================== */
+
+.footer-social {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 15px;
+
+    flex-wrap: wrap;
+}
+
+
+.footer-social-item {
+
+    min-width: 40px;
+
+    height: 40px;
+
+    padding: 0 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    border: 1px solid rgba(181, 138, 56, 0.28);
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.45);
+
+    color: #151313;
+
+    text-decoration: none;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+}
+
+
+.footer-social-item i {
+
+    font-size: 15px;
+
+    color: #b58a38;
+
+    transition: 0.3s ease;
+}
+
+
+.footer-social-item:hover {
+
+    background: #b58a38;
+
+    color: #fff;
+
+    border-color: #b58a38;
+
+    transform: translateY(-3px);
+}
+
+
+.footer-social-item:hover i {
+
+    color: #fff;
+}
+
+
+/* =====================================================
+   FOOTER BOTTOM
+===================================================== */
+
+.footer-bottom {
+
+    width: 100%;
+
+    border-top: 1px solid rgba(180, 124, 20, 0.18);
+
+    padding: 18px 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: (183, 139, 7, 0.25);
+}
+
+
+/* الحقوق */
+
+.copyright {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 12px;
+
+    color: #090606;
+
+    text-align: center;
+}
+
+
+.copyright-separator {
+
+    color: #b58a38;
+
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   RESPONSIVE - TABLET & MOBILE
+===================================================== */
+
+@media (max-width: 992px) {
+    .events-page {
+        padding: 50px 5%;
+    }
+
+    .events-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+    }
+}
+
+@media (max-width: 650px) {
+    .events-page {
+        padding: 35px 15px;
+    }
+
+    .events-header {
+        margin-bottom: 30px;
+    }
+
+    .events-header h1 {
+        font-size: 28px;
+    }
+
+    .events-header p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .events-container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .event-card {
+        border-radius: 16px;
+    }
+
+    .event-image {
+        height: 190px;
+    }
+
+    .event-content {
+        padding: 18px;
+    }
+
+    .modal-box {
+        width: min(500px, 94%);
+        padding: 20px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding: 45px 20px;
+    }
+
+    .footer-brand {
+        order: 1;
+    }
+
+    .footer-contact {
+        order: 2;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-contact h3::after {
+        right: 50%;
+        transform: translateX(50%);
+    }
+
+    .contact-description {
+        text-align: center;
+    }
+
+    .contact-item {
+        justify-content: center;
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+
+    .footer-logo {
+        width: 105px;
+        height: 105px;
+    }
+
+    .footer-brand h2 {
+        font-size: 21px;
+    }
+
+    .footer-bottom {
+        padding: 16px 12px;
+    }
+
+    .copyright {
+        font-size: 11px;
+        gap: 7px;
+    }
+}

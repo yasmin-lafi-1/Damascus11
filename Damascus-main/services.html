@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>خدمات الزوار | معرض الكتاب الدمشقي</title>
+
+    <!-- Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Leaflet -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        crossorigin="">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/services.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         HEADER / NAVBAR (شريط التنقل الموحد الاحترافي)
+    ====================================================== -->
+    <nav class="top-header">
+        <div class="header-container">
+            <!-- الشعار -->
+            <a href="index.html" class="logo" title="معرض الكتاب الدمشقي">
+                <img src="images/logo.png" alt="شعار معرض الكتاب الدمشقي">
+            </a>
+
+            <!-- عناصر الشريط وأزرار التنقل -->
+            <div class="nav-actions">
+                <!-- قائمة اللغات -->
+                <div class="language-selector" id="languageSelector">
+                    <button type="button" class="language-btn" id="languageBtn" aria-label="تغيير اللغة">
+                        <i class="fa-solid fa-globe"></i>
+                        <span id="currentLanguage">العربية</span>
+                        <i class="fa-solid fa-chevron-down arrow"></i>
+                    </button>
+                    <div class="language-menu" id="languageMenu">
+                        <button type="button" class="language-option active" data-lang="ar">
+                            <span>العربية</span>
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+                        <button type="button" class="language-option" data-lang="en">
+                            <span>English</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- الرئيسية -->
+                <a href="index.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-house"></i>
+                    <span data-i18n="nav_home">الرئيسية</span>
+                </a>
+
+                <!-- الكتب -->
+                <a href="books.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-book"></i>
+                    <span data-i18n="nav_books">الكتب</span>
+                </a>
+
+                <!-- الفعاليات -->
+                <a href="events.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span data-i18n="nav_events">الفعاليات</span>
+                </a>
+
+                <!-- اسأل المثقف -->
+                <a href="culture-quiz.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-brain"></i>
+                    <span data-i18n="nav_quiz">اسأل المثقف</span>
+                </a>
+
+                <!-- الوضع الداكن -->
+                <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="تبديل الوضع">
+                    <i class="fa-solid fa-moon"></i>
+                    <span data-i18n="dark">داكن</span>
+                </button>
+
+                <!-- الإشعارات -->
+                <a href="notifications.html" class="notification-link" aria-label="الإشعارات">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="notificationCount" class="notif-badge">0</span>
+                </a>
+
+                <!-- زر القائمة للجوال -->
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- القائمة الجانبية للشاشات الصغيرة -->
+        <div class="mobile-nav-drawer" id="mobileNavDrawer">
+            <a href="index.html" class="mobile-nav-item"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">الرئيسية</span></a>
+            <a href="books.html" class="mobile-nav-item"><i class="fa-solid fa-book"></i> <span data-i18n="nav_books">الكتب</span></a>
+            <a href="events.html" class="mobile-nav-item"><i class="fa-solid fa-calendar-days"></i> <span data-i18n="nav_events">الفعاليات</span></a>
+            <a href="culture-quiz.html" class="mobile-nav-item"><i class="fa-solid fa-brain"></i> <span data-i18n="nav_quiz">اسأل المثقف</span></a>
+            <a href="services.html" class="mobile-nav-item"><i class="fa-solid fa-concierge-bell"></i> <span data-i18n="nav_services">خدمات الزوار</span></a>
+            <a href="dalil.html" class="mobile-nav-item"><i class="fa-solid fa-map-location-dot"></i> <span data-i18n="nav_map">دليل المعرض</span></a>
+            <a href="authors.html" class="mobile-nav-item"><i class="fa-solid fa-feather"></i> <span data-i18n="nav_authors">المؤلفون</span></a>
+            <a href="booking.html" class="mobile-nav-item"><i class="fa-solid fa-ticket"></i> <span data-i18n="nav_booking">حجز تذكرة</span></a>
+        </div>
+    </nav>
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="page-header">
+
+        <span class="section-label">
+            خدمات الزوار
+        </span>
+
+        <h1>
+            كل ما تحتاجه في مكان واحد
+        </h1>
+
+        <p>
+            استكشف المطاعم والمقاهي والفنادق وأماكن الاستراحة
+            ومواقف السيارات القريبة من المعرض
+        </p>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="services-wrapper">
+
+        <!-- =================================================
+             MAP
+        ================================================== -->
+
+        <section class="map-section">
+
+            <!-- Search -->
+
+            <div class="map-search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="ابحث عن مطعم، فندق، مقهى..."
+                >
+
+            </div>
+
+
+            <!-- Map -->
+
+            <div id="map"></div>
+
+
+            <!-- Map Legend -->
+
+            <div class="map-legend">
+
+                <button class="legend-item" data-filter="restaurant">
+                    <span class="legend-icon restaurant">
+                        <i class="fa-solid fa-utensils"></i>
+                    </span>
+                    <span>مطاعم</span>
+                </button>
+
+                <button class="legend-item" data-filter="cafe">
+                    <span class="legend-icon cafe">
+                        <i class="fa-solid fa-mug-hot"></i>
+                    </span>
+                    <span>مقاهي</span>
+                </button>
+
+                <button class="legend-item" data-filter="hotel">
+                    <span class="legend-icon hotel">
+                        <i class="fa-solid fa-bed"></i>
+                    </span>
+                    <span>فنادق</span>
+                </button>
+
+                <button class="legend-item" data-filter="rest">
+                    <span class="legend-icon rest">
+                        <i class="fa-solid fa-couch"></i>
+                    </span>
+                    <span>استراحة</span>
+                </button>
+
+                <button class="legend-item" data-filter="parking">
+                    <span class="legend-icon parking">
+                        <i class="fa-solid fa-square-parking"></i>
+                    </span>
+                    <span>مواقف</span>
+                </button>
+
+                <button class="legend-item" data-filter="all">
+                    <span class="legend-icon info">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </span>
+                    <span>الكل</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             SIDE PANEL
+        ================================================== -->
+
+        <aside class="side-panel">
+
+            <!-- Restaurants -->
+
+            <div class="side-card">
+
+                <div class="side-card-header restaurant-header">
+
+                    <div class="header-icon">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+
+                    <div>
+                        <span class="small-title">
+                            أماكن الطعام
+                        </span>
+
+                        <h2>
+                            المطاعم والمقاهي
+                        </h2>
+                    </div>
+
+                    <button
+                        class="header-arrow"
+                        type="button"
+                        data-toggle="restaurantBox">
+
+                        <i class="fa-solid fa-chevron-up"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div
+                    class="places-list"
+                    id="restaurantList">
+                </div>
+
+            </div>
+
+
+            <!-- Hotels -->
+
+            <div class="side-card">
+
+                <div class="side-card-header hotel-header">
+
+                    <div class="header-icon">
+                        <i class="fa-solid fa-bed"></i>
+                    </div>
+
+                    <div>
+                        <span class="small-title">
+                            إقامة قريبة
+                        </span>
+
+                        <h2>
+                            الفنادق القريبة
+                        </h2>
+                    </div>
+
+                    <button
+                        class="header-arrow"
+                        type="button"
+                        data-toggle="hotelBox">
+
+                        <i class="fa-solid fa-chevron-up"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div
+                    class="places-list"
+                    id="hotelList">
+                </div>
+
+            </div>
+
+
+            <!-- Rest -->
+
+            <div class="side-card">
+
+                <div class="side-card-header rest-header">
+
+                    <div class="header-icon">
+                        <i class="fa-solid fa-couch"></i>
+                    </div>
+
+                    <div>
+                        <span class="small-title">
+                            راحة الزوار
+                        </span>
+
+                        <h2>
+                            أماكن الاستراحة
+                        </h2>
+                    </div>
+
+                    <button
+                        class="header-arrow"
+                        type="button"
+                        data-toggle="restBox">
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div
+                    class="places-list collapsed-list"
+                    id="restBox">
+                </div>
+
+            </div>
+
+
+            <!-- Parking -->
+
+            <div class="side-card">
+
+                <div class="side-card-header parking-header">
+
+                    <div class="header-icon">
+                        <i class="fa-solid fa-square-parking"></i>
+                    </div>
+
+                    <div>
+                        <span class="small-title">
+                            الوصول بالسيارة
+                        </span>
+
+                        <h2>
+                            مواقف السيارات
+                        </h2>
+                    </div>
+
+                    <button
+                        class="header-arrow"
+                        type="button"
+                        data-toggle="parkingBox">
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div
+                    class="places-list collapsed-list"
+                    id="parkingBox">
+                </div>
+
+            </div>
+
+        </aside>
+
+    </main>
+
+
+    <!-- =====================================================
+         SERVICE CARDS
+    ====================================================== -->
+
+    <section class="service-cards">
+
+        <!-- Restaurant -->
+
+        <article class="service-card">
+
+            <div class="service-image">
+
+                <img
+                    src="images/services/hotel6.jpg"
+                    alt="المطاعم والمقاهي">
+
+                <div class="image-overlay">
+                    <i class="fa-solid fa-utensils"></i>
+                </div>
+
+            </div>
+
+
+            <div class="service-content">
+
+                <span class="service-label">
+                    طعام وشراب
+                </span>
+
+                <h3>
+                    المطاعم والمقاهي
+                </h3>
+
+                <p>
+                    تعرف على المطاعم والمقاهي القريبة
+                    من موقع المعرض مع العنوان والمسافة.
+                </p>
+
+                <button
+                    class="service-button"
+                    data-filter="restaurant">
+
+                    استكشف الأماكن
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                </button>
+
+            </div>
+
+        </article>
+
+
+        <!-- Hotels -->
+
+        <article class="service-card">
+
+            <div class="service-image">
+
+                <img
+                    src="images/services/hotel1.jpg"
+                    alt="الفنادق القريبة">
+
+                <div class="image-overlay">
+                    <i class="fa-solid fa-bed"></i>
+                </div>
+
+            </div>
+
+
+            <div class="service-content">
+
+                <span class="service-label">
+                    إقامة
+                </span>
+
+                <h3>
+                    الفنادق القريبة
+                </h3>
+
+                <p>
+                    مجموعة من خيارات الإقامة القريبة
+                    من المعرض مع بيانات كل فندق.
+                </p>
+
+                <button
+                    class="service-button"
+                    data-filter="hotel">
+
+                    استكشف الفنادق
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                </button>
+
+            </div>
+
+        </article>
+
+
+        <!-- Rest -->
+
+        <article class="service-card">
+
+            <div class="service-image">
+
+                <img
+                    src="images/services/rest.jpg"
+                    alt="أماكن الاستراحة">
+
+                <div class="image-overlay">
+                    <i class="fa-solid fa-couch"></i>
+                </div>
+
+            </div>
+
+
+            <div class="service-content">
+
+                <span class="service-label">
+                    راحة الزوار
+                </span>
+
+                <h3>
+                    أماكن الاستراحة
+                </h3>
+
+                <p>
+                    أماكن مخصصة للجلوس والراحة أثناء
+                    جولتكم داخل المعرض.
+                </p>
+
+                <button
+                    class="service-button"
+                    data-filter="rest">
+
+                    عرض الاستراحات
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                </button>
+
+            </div>
+
+        </article>
+
+
+        <!-- Parking -->
+
+        <article class="service-card">
+
+            <div class="service-image">
+
+                <img
+                    src="images/services/parking.jpg"
+                    alt="مواقف السيارات">
+
+                <div class="image-overlay">
+                    <i class="fa-solid fa-square-parking"></i>
+                </div>
+
+            </div>
+
+
+            <div class="service-content">
+
+                <span class="service-label">
+                    الوصول
+                </span>
+
+                <h3>
+                    مواقف السيارات
+                </h3>
+
+                <p>
+                    تعرف على أماكن المواقف ومسافتها
+                    عن مداخل المعرض.
+                </p>
+
+                <a href="parking.html" class="parking-btn">
+                 <i class="fa-solid fa-car"></i>
+                <span>عرض المواقف</span>
+               <i class="fa-solid fa-chevron-left"></i>
+               </a>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- =====================================================
+         INFORMATION
+    ====================================================== -->
+
+    <div class="information-message">
+
+        <div class="information-icon">
+            <i class="fa-solid fa-circle-info"></i>
+        </div>
+
+        <div>
+
+            <strong>
+                تحتاج إلى مساعدة؟
+            </strong>
+
+            <span>
+                توجه إلى مكتب الاستعلامات في المدخل الرئيسي
+                للمعرض للحصول على المزيد من المعلومات.
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         LEAFLET
+    ====================================================== -->
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        crossorigin="">
+    </script>
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <!-- =========================
+             الجانب الأيسر - الشعار
+        ========================== -->
+
+        <div class="footer-brand">
+
+            <div class="footer-logo">
+
+                <img
+                    src="images/logo.png"
+                    alt="شعار معرض الكتاب الدمشقي"
+                >
+
+            </div>
+
+            <h2>
+                معرض الكتاب الدمشقي
+            </h2>
+
+            <span class="footer-subtitle">
+                للثقافة والمعرفة
+            </span>
+
+            <p>
+                مساحة تجمع القراء والكتّاب والمثقفين
+                في تجربة ثقافية ومعرفية مميزة.
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             الجانب الأيمن - تواصل معنا
+        ========================== -->
+
+        <div class="footer-contact">
+
+            <h3>
+                تواصل معنا
+            </h3>
+
+            <p class="contact-description">
+                يسعدنا تواصلكم معنا والاستفسار
+                عن كل ما يخص معرض الكتاب الدمشقي.
+            </p>
+
+
+            <!-- البريد الإلكتروني -->
+
+            <a
+                href="mailto:info@damascusbookfair.com"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </span>
+
+                <span>
+                    info@damascusbookfair.com
+                </span>
+
+            </a>
+
+
+            <!-- الهاتف -->
+
+            <a
+                href="tel:+963000000000"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-phone"></i>
+                </span>
+
+                <span>
+                    +963 00 000 0000
+                </span>
+
+            </a>
+
+
+            <!-- وسائل التواصل -->
+
+            <div class="footer-social">
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Telegram">
+
+                    <i class="fa-brands fa-telegram"></i>
+
+                    <span>
+                        Telegram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Instagram">
+
+                    <i class="fa-brands fa-instagram"></i>
+
+                    <span>
+                        Instagram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Facebook">
+
+                    <i class="fa-brands fa-facebook-f"></i>
+
+                    <span>
+                        Facebook
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Twitter">
+
+                    <i class="fa-brands fa-x-twitter"></i>
+
+                    <span>
+                        Twitter
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         أسفل الفوتر
+    ========================== -->
+
+    <div class="footer-bottom">
+
+        <div class="copyright">
+
+            <span>
+                © 2026 معرض الكتاب الدمشقي
+            </span>
+
+            <span class="copyright-separator">
+                |
+            </span>
+
+            <span>
+                جميع الحقوق محفوظة
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+    <!-- JavaScript -->
+    <script src="js/notifications.js"></script>
+    <script src="js/dark-mode.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/services.js"></script>
+
+</body>
+
+</html>

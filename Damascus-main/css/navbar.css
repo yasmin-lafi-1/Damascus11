@@ -1,0 +1,602 @@
+/* ==========================================================================
+   DAMASCUS BOOK FAIR - UNIFIED PROFESSIONAL NAVBAR
+   معرض الكتاب الدمشقي - شريط التنقل الموحد الاحترافي
+   ========================================================================== */
+
+:root {
+    --nav-height: 80px;
+    --nav-bg-light: rgba(255, 255, 255, 0.94);
+    --nav-bg-dark: rgba(17, 17, 22, 0.94);
+    --nav-border-light: rgba(225, 212, 184, 0.6);
+    --nav-border-dark: rgba(212, 175, 55, 0.22);
+    --nav-text-light: #1f160f;
+    --nav-text-dark: #f0e6d6;
+    --gold-primary: #a87928;
+    --gold-hover: #c49133;
+    --gold-light-bg: rgba(168, 121, 40, 0.12);
+    --gold-dark-bg: rgba(212, 175, 55, 0.16);
+    --pill-bg-light: #ffffff;
+    --pill-bg-dark: #24242c;
+    --pill-border-light: #e5dcd0;
+    --pill-border-dark: rgba(212, 175, 55, 0.3);
+    --shadow-light: 0 4px 20px rgba(60, 45, 25, 0.08);
+    --shadow-dark: 0 4px 25px rgba(0, 0, 0, 0.5);
+    --nav-transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ضبط المساحة العلوية للصفحة لتجنب تغطية المحتوى */
+body {
+    padding-top: var(--nav-height) !important;
+}
+
+/* ==========================================================================
+   1. الهيكل العام للناف بار
+   ========================================================================== */
+
+.top-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: var(--nav-height) !important;
+    background: var(--nav-bg-light) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-bottom: 1px solid var(--nav-border-light) !important;
+    box-shadow: var(--shadow-light) !important;
+    z-index: 99999 !important;
+    display: flex !important;
+    align-items: center !important;
+    transition: var(--nav-transition) !important;
+    direction: rtl !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+}
+
+/* الوضع الداكن للناف بار */
+html.dark-mode .top-header,
+body.dark-mode .top-header {
+    background: var(--nav-bg-dark) !important;
+    border-bottom: 1px solid var(--nav-border-dark) !important;
+    box-shadow: var(--shadow-dark) !important;
+}
+
+/* حاوية المحتوى */
+.top-header .header-container {
+    width: 100% !important;
+    max-width: 1440px !important;
+    margin: 0 auto !important;
+    padding: 0 28px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* ==========================================================================
+   2. الشعار (Logo)
+   ========================================================================== */
+
+.top-header .logo {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    text-decoration: none !important;
+    flex-shrink: 0 !important;
+    transition: transform 0.25s ease !important;
+}
+
+.top-header .logo:hover {
+    transform: scale(1.03) !important;
+}
+
+.top-header .logo img {
+    height: 48px !important;
+    width: auto !important;
+    max-width: 170px !important;
+    object-fit: contain !important;
+    display: block !important;
+}
+
+/* ==========================================================================
+   3. أزرار التحكم والإجراءات (Actions / Navigation Pills)
+   ========================================================================== */
+
+.top-header .nav-actions {
+    position: static !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    direction: rtl !important;
+    z-index: 1000 !important;
+}
+
+/* التصميم الموحد الاحترافي لكافة الأزرار والروابط في الناف بار */
+.top-header .nav-actions .nav-btn-pill,
+.top-header .nav-actions .language-btn,
+.top-header .nav-actions #theme-toggle,
+.top-header .nav-actions .notification-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 16px !important;
+    border-radius: 22px !important;
+    background: var(--pill-bg-light) !important;
+    border: 1px solid var(--pill-border-light) !important;
+    color: var(--nav-text-light) !important;
+    font-family: "Cairo", sans-serif !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    box-sizing: border-box !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03) !important;
+    transition: var(--nav-transition) !important;
+    white-space: nowrap !important;
+    outline: none !important;
+}
+
+/* أيقونات الأزرار */
+.top-header .nav-actions .nav-btn-pill i,
+.top-header .nav-actions .language-btn i,
+.top-header .nav-actions #theme-toggle i,
+.top-header .nav-actions .notification-link i {
+    color: var(--gold-primary) !important;
+    font-size: 15px !important;
+    display: inline-block !important;
+    transition: transform 0.25s ease, color 0.25s ease !important;
+}
+
+/* تأثير التمرير (Hover) الاحترافي */
+.top-header .nav-actions .nav-btn-pill:hover,
+.top-header .nav-actions .language-btn:hover,
+.top-header .nav-actions #theme-toggle:hover,
+.top-header .nav-actions .notification-link:hover {
+    background: #fbf6ec !important;
+    border-color: var(--gold-primary) !important;
+    color: #2c1e11 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(181, 138, 56, 0.15) !important;
+}
+
+.top-header .nav-actions .nav-btn-pill:hover i,
+.top-header .nav-actions .language-btn:hover i,
+.top-header .nav-actions #theme-toggle:hover i,
+.top-header .nav-actions .notification-link:hover i {
+    transform: scale(1.12) !important;
+    color: #94691e !important;
+}
+
+/* الحالة النشطة للزر */
+.top-header .nav-actions .nav-btn-pill.active {
+    background: var(--gold-light-bg) !important;
+    border-color: var(--gold-primary) !important;
+    color: var(--gold-primary) !important;
+    font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   4. تنسيقات أزرار الناف بار في الوضع الداكن (Dark Mode)
+   ========================================================================== */
+
+html.dark-mode .top-header .nav-actions .nav-btn-pill,
+html.dark-mode .top-header .nav-actions .language-btn,
+html.dark-mode .top-header .nav-actions #theme-toggle,
+html.dark-mode .top-header .nav-actions .notification-link,
+body.dark-mode .top-header .nav-actions .nav-btn-pill,
+body.dark-mode .top-header .nav-actions .language-btn,
+body.dark-mode .top-header .nav-actions #theme-toggle,
+body.dark-mode .top-header .nav-actions .notification-link {
+    background: var(--pill-bg-dark) !important;
+    border: 1px solid var(--pill-border-dark) !important;
+    color: var(--nav-text-dark) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+}
+
+html.dark-mode .top-header .nav-actions .nav-btn-pill i,
+html.dark-mode .top-header .nav-actions .language-btn i,
+html.dark-mode .top-header .nav-actions #theme-toggle i,
+html.dark-mode .top-header .nav-actions .notification-link i,
+body.dark-mode .top-header .nav-actions .nav-btn-pill i,
+body.dark-mode .top-header .nav-actions .language-btn i,
+body.dark-mode .top-header .nav-actions #theme-toggle i,
+body.dark-mode .top-header .nav-actions .notification-link i {
+    color: #e0b659 !important;
+}
+
+html.dark-mode .top-header .nav-actions .nav-btn-pill:hover,
+html.dark-mode .top-header .nav-actions .language-btn:hover,
+html.dark-mode .top-header .nav-actions #theme-toggle:hover,
+html.dark-mode .top-header .nav-actions .notification-link:hover,
+body.dark-mode .top-header .nav-actions .nav-btn-pill:hover,
+body.dark-mode .top-header .nav-actions .language-btn:hover,
+body.dark-mode .top-header .nav-actions #theme-toggle:hover,
+body.dark-mode .top-header .nav-actions .notification-link:hover {
+    background: #2e2e38 !important;
+    border-color: #d4af37 !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(212, 175, 55, 0.22) !important;
+}
+
+html.dark-mode .top-header .nav-actions .nav-btn-pill:hover i,
+html.dark-mode .top-header .nav-actions .language-btn:hover i,
+html.dark-mode .top-header .nav-actions #theme-toggle:hover i,
+html.dark-mode .top-header .nav-actions .notification-link:hover i,
+body.dark-mode .top-header .nav-actions .nav-btn-pill:hover i,
+body.dark-mode .top-header .nav-actions .language-btn:hover i,
+body.dark-mode .top-header .nav-actions #theme-toggle:hover i,
+body.dark-mode .top-header .nav-actions .notification-link:hover i {
+    color: #ffd700 !important;
+}
+
+html.dark-mode .top-header .nav-actions .nav-btn-pill.active,
+body.dark-mode .top-header .nav-actions .nav-btn-pill.active {
+    background: var(--gold-dark-bg) !important;
+    border-color: #d4af37 !important;
+    color: #ffd700 !important;
+}
+
+/* ==========================================================================
+   5. قائمة اللغات (Language Selector & Dropdown)
+   ========================================================================== */
+
+.top-header .language-selector {
+    position: relative !important;
+    display: inline-block !important;
+    z-index: 10001 !important;
+}
+
+.top-header .language-btn .arrow {
+    font-size: 11px !important;
+    margin-right: 4px !important;
+    transition: transform 0.3s ease !important;
+}
+
+.top-header .language-selector.open .arrow {
+    transform: rotate(180deg) !important;
+}
+
+.top-header .language-menu {
+    position: absolute !important;
+    top: calc(100% + 8px) !important;
+    right: 0 !important;
+    background: #ffffff !important;
+    border: 1px solid #e5d8c3 !important;
+    border-radius: 14px !important;
+    padding: 6px !important;
+    display: none !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    min-width: 140px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12) !important;
+    backdrop-filter: blur(12px) !important;
+    z-index: 999999 !important;
+    animation: navFadeIn 0.2s ease forwards !important;
+}
+
+.top-header .language-menu.show {
+    display: flex !important;
+}
+
+@keyframes navFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.top-header .language-option {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 8px 12px !important;
+    border: none !important;
+    background: transparent !important;
+    cursor: pointer !important;
+    border-radius: 9px !important;
+    font-family: "Cairo", sans-serif !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    color: var(--nav-text-light) !important;
+    transition: background 0.2s ease, color 0.2s ease !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.top-header .language-option:hover {
+    background: #f5ead4 !important;
+    color: #2b1f13 !important;
+}
+
+.top-header .language-option.active {
+    background: var(--gold-light-bg) !important;
+    color: var(--gold-primary) !important;
+    font-weight: 700 !important;
+}
+
+.top-header .language-option i {
+    font-size: 12px !important;
+    color: var(--gold-primary) !important;
+}
+
+/* القائمة في الوضع الداكن */
+html.dark-mode .top-header .language-menu,
+body.dark-mode .top-header .language-menu {
+    background: #202027 !important;
+    border: 1px solid rgba(212, 175, 55, 0.3) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6) !important;
+}
+
+html.dark-mode .top-header .language-option,
+body.dark-mode .top-header .language-option {
+    color: var(--nav-text-dark) !important;
+}
+
+html.dark-mode .top-header .language-option:hover,
+body.dark-mode .top-header .language-option:hover {
+    background: #2e2e38 !important;
+    color: #ffffff !important;
+}
+
+html.dark-mode .top-header .language-option.active,
+body.dark-mode .top-header .language-option.active {
+    background: var(--gold-dark-bg) !important;
+    color: #ffd700 !important;
+}
+
+/* ==========================================================================
+   6. زر الإشعارات والبادج (Notifications)
+   ========================================================================== */
+
+.top-header .notification-link {
+    position: relative !important;
+    padding: 0 14px !important;
+}
+
+.top-header .notif-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 19px !important;
+    height: 19px !important;
+    padding: 0 5px !important;
+    border-radius: 10px !important;
+    background: linear-gradient(135deg, #e63946, #c1121f) !important;
+    color: #ffffff !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-shadow: 0 2px 6px rgba(230, 57, 70, 0.4) !important;
+    box-sizing: border-box !important;
+    margin-right: 2px !important;
+}
+
+.top-header .notif-badge.hidden,
+.top-header .notif-badge[style*="display: none"] {
+    display: none !important;
+}
+
+/* ==========================================================================
+   7. زر القائمة المتجاوبة للجوال (Mobile Hamburger)
+   ========================================================================== */
+
+.top-header .mobile-menu-btn {
+    display: none !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 12px !important;
+    background: var(--pill-bg-light) !important;
+    border: 1px solid var(--pill-border-light) !important;
+    color: var(--nav-text-light) !important;
+    font-size: 18px !important;
+    cursor: pointer !important;
+    transition: var(--nav-transition) !important;
+}
+
+.top-header .mobile-menu-btn i {
+    color: var(--gold-primary) !important;
+}
+
+.top-header .mobile-menu-btn:hover {
+    background: #fbf6ec !important;
+    border-color: var(--gold-primary) !important;
+}
+
+html.dark-mode .top-header .mobile-menu-btn,
+body.dark-mode .top-header .mobile-menu-btn {
+    background: var(--pill-bg-dark) !important;
+    border-color: var(--pill-border-dark) !important;
+    color: var(--nav-text-dark) !important;
+}
+
+/* القائمة المنبثقة للجوال */
+.mobile-nav-drawer {
+    position: fixed !important;
+    top: var(--nav-height) !important;
+    left: 0 !important;
+    right: 0 !important;
+    background: var(--nav-bg-light) !important;
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+    border-bottom: 1px solid var(--nav-border-light) !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12) !important;
+    padding: 18px 24px !important;
+    display: none !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    z-index: 99998 !important;
+    max-height: calc(100vh - var(--nav-height)) !important;
+    overflow-y: auto !important;
+    animation: mobileNavSlide 0.25s ease forwards !important;
+}
+
+.mobile-nav-drawer.show {
+    display: flex !important;
+}
+
+@keyframes mobileNavSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mobile-nav-drawer .mobile-nav-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 12px 18px !important;
+    border-radius: 12px !important;
+    color: var(--nav-text-light) !important;
+    text-decoration: none !important;
+    font-family: "Cairo", sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    background: rgba(255, 255, 255, 0.6) !important;
+    border: 1px solid rgba(225, 212, 184, 0.4) !important;
+    transition: var(--nav-transition) !important;
+}
+
+.mobile-nav-drawer .mobile-nav-item i {
+    color: var(--gold-primary) !important;
+    font-size: 16px !important;
+    width: 22px !important;
+    text-align: center !important;
+}
+
+.mobile-nav-drawer .mobile-nav-item:hover,
+.mobile-nav-drawer .mobile-nav-item.active {
+    background: var(--gold-light-bg) !important;
+    border-color: var(--gold-primary) !important;
+    color: var(--gold-primary) !important;
+    transform: translateX(-4px) !important;
+}
+
+html.dark-mode .mobile-nav-drawer,
+body.dark-mode .mobile-nav-drawer {
+    background: var(--nav-bg-dark) !important;
+    border-bottom: 1px solid var(--nav-border-dark) !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7) !important;
+}
+
+html.dark-mode .mobile-nav-drawer .mobile-nav-item,
+body.dark-mode .mobile-nav-drawer .mobile-nav-item {
+    background: #24242c !important;
+    border-color: rgba(212, 175, 55, 0.2) !important;
+    color: var(--nav-text-dark) !important;
+}
+
+html.dark-mode .mobile-nav-drawer .mobile-nav-item:hover,
+html.dark-mode .mobile-nav-drawer .mobile-nav-item.active,
+body.dark-mode .mobile-nav-drawer .mobile-nav-item:hover,
+body.dark-mode .mobile-nav-drawer .mobile-nav-item.active {
+    background: var(--gold-dark-bg) !important;
+    border-color: #d4af37 !important;
+    color: #ffd700 !important;
+}
+
+/* ==========================================================================
+   8. التجاوب مع مختلف أحجام الشاشات (Responsive)
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+    .top-header .header-container {
+        padding: 0 16px !important;
+    }
+    
+    .top-header .nav-actions .nav-btn-pill {
+        display: none !important;
+    }
+
+    .top-header .mobile-menu-btn {
+        display: inline-flex !important;
+    }
+}
+
+@media (max-width: 576px) {
+    :root {
+        --nav-height: 70px;
+    }
+    
+    .top-header .logo img {
+        height: 38px !important;
+        max-width: 130px !important;
+    }
+    
+    .top-header .nav-actions {
+        gap: 6px !important;
+    }
+
+    .top-header .nav-actions .language-btn,
+    .top-header .nav-actions #theme-toggle {
+        padding: 0 10px !important;
+        font-size: 12px !important;
+        height: 36px !important;
+        min-height: 36px !important;
+    }
+
+    .top-header .nav-actions .notification-link {
+        height: 36px !important;
+        min-height: 36px !important;
+        padding: 0 10px !important;
+    }
+
+    .top-header .mobile-menu-btn {
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    .mobile-nav-drawer {
+        padding: 12px 14px !important;
+        gap: 6px !important;
+    }
+
+    .mobile-nav-drawer .mobile-nav-item {
+        padding: 10px 14px !important;
+        font-size: 13.5px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .top-header .header-container {
+        padding: 0 8px !important;
+    }
+    .top-header .logo img {
+        height: 32px !important;
+        max-width: 100px !important;
+    }
+    .top-header .nav-actions {
+        gap: 4px !important;
+    }
+    .top-header .nav-actions .language-btn,
+    .top-header .nav-actions #theme-toggle,
+    .top-header .nav-actions .notification-link {
+        padding: 0 6px !important;
+        font-size: 11px !important;
+        height: 34px !important;
+        min-height: 34px !important;
+    }
+    .top-header .mobile-menu-btn {
+        width: 34px !important;
+        height: 34px !important;
+        font-size: 15px !important;
+    }
+}

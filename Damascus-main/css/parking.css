@@ -1,0 +1,1197 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Cairo", sans-serif;
+    background: #fbf8f2;
+    color: #1f160f;
+    margin: 0;
+}
+
+
+/* ================= HEADER ================= */
+
+.parking-header {
+    height: 85px;
+    background: #1f160f;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    box-shadow: 0 4px 15px rgba(0,0,0,.12);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.logo i {
+    font-size: 35px;
+}
+
+.back-btn {
+    color: white;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,.4);
+    padding: 9px 18px;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.back-btn:hover {
+    background: white;
+    color: #1f160f;
+}
+
+
+/* ================= PAGE ================= */
+
+.parking-page {
+    width: 94%;
+    max-width: 1450px;
+    margin: auto;
+    padding: 45px 0;
+}
+
+
+/* ================= TITLE ================= */
+
+.page-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.small-title {
+    color: #a87928;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.page-title h1 {
+    font-size: 42px;
+    font-weight: 800;
+    color: #1f160f;
+    margin: 8px 0;
+}
+
+.page-title p {
+    color: #4a3828;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+
+/* ================= CONTENT ================= */
+
+.parking-content {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+
+    gap: 25px;
+
+    align-items: stretch;
+}
+
+
+/* ================= SEARCH PANEL ================= */
+
+.search-panel {
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    box-shadow: 0 5px 25px rgba(0,0,0,.08);
+}
+
+.search-icon {
+    width: 55px;
+    height: 55px;
+
+    background: #e9f4ed;
+
+    color: #4b3827;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+
+    margin-bottom: 15px;
+}
+
+.search-panel h2 {
+    margin-bottom: 5px;
+}
+
+.search-panel > p {
+    color: #0c0b0b;
+    font-size: 14px;
+
+    margin-bottom: 25px;
+}
+
+.search-panel label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-weight: 700;
+}
+
+
+/* ================= PLATE ================= */
+
+.plate-input {
+    height: 55px;
+
+    border: 2px solid #ddd;
+
+    border-radius: 10px;
+
+    display: flex;
+
+    overflow: hidden;
+
+    margin-bottom: 15px;
+}
+
+.country {
+    width: 50px;
+
+    background: #1761a0;
+
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-weight: 700;
+}
+
+.plate-input input {
+    flex: 1;
+
+    border: 0;
+
+    outline: 0;
+
+    padding: 0 15px;
+
+    font-size: 17px;
+
+    font-family: inherit;
+
+    direction: ltr;
+}
+
+
+/* ================= BUTTON ================= */
+
+.find-btn {
+    width: 100%;
+
+    border: 0;
+
+    background: #4b3827;
+
+    color: white;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    font-family: inherit;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.find-btn:hover {
+    background: #4b3827;
+
+    transform: translateY(-2px);
+}
+
+
+/* ================= RESULT ================= */
+
+.car-result {
+    margin-top: 25px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #eee;
+}
+
+.hidden {
+    display: none;
+}
+
+.success-title {
+    color: #4b3827;
+
+    font-weight: 800;
+
+    margin-bottom: 15px;
+}
+
+.result-item {
+    display: flex;
+
+    gap: 12px;
+
+    align-items: center;
+
+    padding: 9px 0;
+
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.result-item i {
+    color: #4b3827;
+
+    width: 22px;
+}
+
+.result-item span {
+    display: block;
+
+    color: #0e0b0b;
+
+    font-size: 12px;
+}
+
+.result-item strong {
+    display: block;
+
+    font-size: 14px;
+}
+
+.direction-btn {
+    width: 100%;
+
+    margin-top: 18px;
+
+    padding: 13px;
+
+    border: 0;
+
+    border-radius: 10px;
+
+    background: #0c0c0c;
+
+    color: white;
+
+    font-family: inherit;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+/* ================= GARAGE ================= */
+
+.garage-panel {
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    box-shadow: 0 5px 25px rgba(0,0,0,.08);
+}
+
+.garage-top {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+}
+
+.garage-top span {
+    color: #090909;
+
+    font-size: 14px;
+}
+
+.garage-top h2 {
+    margin-top: 3px;
+}
+
+
+/* ================= FLOORS ================= */
+
+.floor-buttons {
+    display: flex;
+
+    gap: 8px;
+}
+
+.floor-buttons button {
+    border: 1px solid #ddd;
+
+    background: #f7f7f7;
+
+    padding: 9px 15px;
+
+    border-radius: 9px;
+
+    font-family: inherit;
+
+    cursor: pointer;
+}
+
+.floor-buttons button.active {
+    background: #4b3827;
+
+    color: white;
+
+    border-color: #4b3827;
+}
+
+
+/* ================= MAP ================= */
+
+.garage-map {
+    position: relative;
+
+    min-height: 550px;
+
+    background: #e5e7e6;
+
+    border: 12px solid #d1d4d2;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    padding: 35px;
+}
+
+
+/* ================= ENTRANCE ================= */
+
+.garage-entrance {
+    position: absolute;
+
+    right: 20px;
+    top: 20px;
+
+    background: white;
+
+    padding: 12px 15px;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+
+    box-shadow: 0 3px 10px rgba(0,0,0,.08);
+
+    z-index: 5;
+}
+
+.garage-entrance i {
+    color: #050504;
+}
+
+
+/* ================= ZONES ================= */
+
+.zone {
+    position: relative;
+
+    margin-bottom: 25px;
+
+    padding: 20px 20px 10px;
+
+    background: #d8dad9;
+
+    border: 2px solid #bbb;
+
+    border-radius: 8px;
+}
+
+.zone-label {
+    position: absolute;
+
+    right: -5px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 42px;
+    height: 42px;
+
+    background: white;
+
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 20px;
+    font-weight: 800;
+}
+
+
+/* ================= PARKING SPOTS ================= */
+
+.parking-row {
+    display: grid;
+
+    grid-template-columns: repeat(6, 1fr);
+
+    gap: 8px;
+
+    margin-right: 50px;
+}
+
+.parking-spot {
+    height: 90px;
+
+    background: #f4f4f3;
+
+    border: 3px solid white;
+
+    border-radius: 5px;
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: center;
+
+    padding-bottom: 5px;
+
+    font-size: 11px;
+
+    color: #f3e7d3;
+
+    transition: .4s;
+}
+
+
+/* ================= ROAD ================= */
+
+.road {
+    height: 60px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 25px;
+
+    color: #050404;
+
+    font-size: 20px;
+}
+
+.road span {
+    font-size: 12px;
+
+    color: #0b0802;
+}
+
+
+/* ================= YOUR CAR ================= */
+
+.car-marker {
+    position: absolute;
+
+    left: 42%;
+
+    top: 48%;
+
+    z-index: 10;
+
+    animation: carPulse 1.4s infinite;
+}
+
+.marker-pin {
+    width: 60px;
+    height: 60px;
+
+    background: #070706;
+
+    color: white;
+
+    border: 5px solid white;
+
+    border-radius: 50% 50% 50% 0;
+
+    transform: rotate(-45deg);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,.3);
+}
+
+.marker-pin i {
+    transform: rotate(45deg);
+
+    font-size: 22px;
+}
+
+.marker-label {
+    position: absolute;
+
+    top: 65px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    background: #070605;
+
+    color: white;
+
+    padding: 7px 14px;
+
+    border-radius: 20px;
+
+    white-space: nowrap;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+@keyframes carPulse {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+
+}
+
+
+/* ================= HOW ================= */
+
+.how-section {
+    margin-top: 30px;
+
+    background: #edf6f0;
+
+    border: 1px solid #c9ded0;
+
+    border-radius: 20px;
+
+    padding: 30px;
+
+    text-align: center;
+}
+
+.how-section h2 {
+    margin-bottom: 25px;
+}
+
+.steps {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 20px;
+}
+
+.step {
+    position: relative;
+}
+
+.step-icon {
+    width: 60px;
+    height: 60px;
+
+    margin: auto auto 10px;
+
+    border: 2px solid #bcd4c5;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #080706;
+
+    font-size: 22px;
+
+    background: white;
+}
+
+.step span {
+    color: #070706;
+
+    font-weight: 800;
+}
+
+.step h3 {
+    font-size: 15px;
+
+    margin-top: 5px;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.main-footer {
+    width: 100%;
+    background: #0c0a15;
+    border-top: 1px solid rgba(162, 118, 34, 0.25);
+    margin-top: 80px;
+    direction: rtl;
+}
+
+
+/* =====================================================
+   CONTAINER
+===================================================== */
+
+.footer-container {
+
+    width: min(1150px, 92%);
+
+    margin: 0 auto;
+
+    padding: 55px 0;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 90px;
+}
+
+
+/* =====================================================
+   BRAND - الشعار
+===================================================== */
+
+.footer-brand {
+
+    text-align: center;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+/* صورة الشعار */
+
+.footer-logo {
+
+    width: 120px;
+    height: 120px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 18px;
+}
+
+
+.footer-logo img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+}
+
+
+/* اسم المعرض */
+
+.footer-brand h2 {
+
+    margin: 0;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    color: #99883a;
+
+    line-height: 1.5;
+}
+
+
+/* العنوان الفرعي */
+
+.footer-subtitle {
+
+    margin-top: 3px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #b58a38;
+}
+
+
+/* وصف المعرض */
+
+.footer-brand p {
+
+    max-width: 430px;
+
+    margin: 15px auto 0;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 2;
+
+    color: #ad9630;
+
+}
+
+
+/* =====================================================
+   CONTACT - تواصل معنا
+===================================================== */
+
+.footer-contact {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    text-align: right;
+}
+
+
+/* العنوان */
+
+.footer-contact h3 {
+
+    position: relative;
+
+    margin: 0 0 10px;
+
+    padding-bottom: 8px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 23px;
+
+    font-weight: 800;
+
+    color: #6d4b1b;
+}
+
+
+/* الخط الذهبي */
+
+.footer-contact h3::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+
+    bottom: 0;
+
+    width: 55px;
+
+    height: 3px;
+
+    background: #b58a38;
+
+    border-radius: 20px;
+}
+
+
+/* النص */
+
+.contact-description {
+
+    margin: 0 0 18px;
+
+    max-width: 420px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+    color: #7e5e27;
+}
+
+
+/* =====================================================
+   CONTACT ITEMS
+===================================================== */
+
+.contact-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 12px;
+
+    text-decoration: none;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #878c8c;
+
+    transition: 0.3s ease;
+}
+
+
+.contact-item:hover {
+
+    color: #b58a38;
+
+    transform: translateX(-4px);
+}
+
+
+/* أيقونة البريد والهاتف */
+
+.contact-icon {
+
+    width: 38px;
+
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(144, 142, 139, 0.12);
+
+    color: #b58a38;
+
+    font-size: 15px;
+
+    transition: 0.3s ease;
+}
+
+
+.contact-item:hover .contact-icon {
+
+    background: #b58a38;
+
+    color: #fff;
+}
+
+
+/* =====================================================
+   SOCIAL MEDIA
+===================================================== */
+
+.footer-social {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 15px;
+
+    flex-wrap: wrap;
+}
+
+
+.footer-social-item {
+
+    min-width: 40px;
+
+    height: 40px;
+
+    padding: 0 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    border: 1px solid rgba(181, 138, 56, 0.28);
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.45);
+
+    color: #151313;
+
+    text-decoration: none;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+}
+
+
+.footer-social-item i {
+
+    font-size: 15px;
+
+    color: #b58a38;
+
+    transition: 0.3s ease;
+}
+
+
+.footer-social-item:hover {
+
+    background: #b58a38;
+
+    color: #fff;
+
+    border-color: #b58a38;
+
+    transform: translateY(-3px);
+}
+
+
+.footer-social-item:hover i {
+
+    color: #fff;
+}
+
+
+/* =====================================================
+   FOOTER BOTTOM
+===================================================== */
+
+.footer-bottom {
+
+    width: 100%;
+
+    border-top: 1px solid rgba(180, 124, 20, 0.18);
+
+    padding: 18px 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: (183, 139, 7, 0.25);
+}
+
+
+/* الحقوق */
+
+.copyright {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 12px;
+
+    color: #090606;
+
+    text-align: center;
+}
+
+
+.copyright-separator {
+
+    color: #b58a38;
+
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   RESPONSIVE - TABLET & MOBILE
+===================================================== */
+
+@media (max-width: 992px) {
+    .parking-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .garage-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .floor-buttons {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .floor-btn {
+        flex: 1 1 calc(25% - 8px);
+        text-align: center;
+    }
+}
+
+@media (max-width: 650px) {
+    .parking-header {
+        padding: 0 16px;
+        height: 70px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .logo i {
+        font-size: 26px;
+    }
+
+    .page-title h1 {
+        font-size: 28px;
+    }
+
+    .search-panel,
+    .garage-panel {
+        padding: 18px 14px;
+        border-radius: 16px;
+    }
+
+    .plate-input-group {
+        flex-wrap: wrap;
+    }
+
+    .garage-map {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 10px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding: 45px 20px;
+    }
+
+    .footer-brand {
+        order: 1;
+    }
+
+    .footer-contact {
+        order: 2;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-contact h3::after {
+        right: 50%;
+        transform: translateX(50%);
+    }
+
+    .contact-description {
+        text-align: center;
+    }
+
+    .contact-item {
+        justify-content: center;
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+
+    .footer-logo {
+        width: 105px;
+        height: 105px;
+    }
+
+    .footer-brand h2 {
+        font-size: 21px;
+    }
+
+    .footer-bottom {
+        padding: 16px 12px;
+    }
+
+    .copyright {
+        font-size: 11px;
+        gap: 7px;
+    }
+}

@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>حجز التذكرة | معرض الكتاب الدمشقي</title>
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Cairo", sans-serif;
+            background: #fbf8f2;
+            color: #1f160f;
+        }
+
+        .booking-container {
+            width: min(950px, 92%);
+            margin: 70px auto;
+            padding: 45px;
+            background: #ffffff;
+            border: 1px solid #e5dcd0;
+            border-radius: 25px;
+            box-shadow: 0 10px 35px rgba(60, 45, 25, 0.08);
+        }
+
+        .booking-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .booking-title h1 {
+            margin: 0 0 10px;
+            font-size: 34px;
+            font-weight: 800;
+            color: #1f160f;
+        }
+
+        .booking-title p {
+            color: #4a3828;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .booking-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: 700;
+            color: #1f160f;
+            font-size: 14.5px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 15px 18px;
+            border: 1px solid #dcd1c2;
+            border-radius: 12px;
+            background: #faf8f5;
+            font-family: "Cairo", sans-serif;
+            font-size: 15px;
+            color: #1f160f;
+            outline: none;
+            transition: 0.25s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #a87928;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(168, 121, 40, 0.15);
+        }
+
+        .confirm-btn {
+            grid-column: 1 / -1;
+            border: none;
+            padding: 17px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #a87928, #7d5718);
+            color: white;
+            font-family: "Cairo", sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(168, 121, 40, 0.3);
+            transition: 0.3s;
+        }
+
+        .confirm-btn:hover {
+            background: linear-gradient(135deg, #ba8932, #8f641e);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(168, 121, 40, 0.4);
+        }
+
+        .confirm-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .message {
+            display: none;
+            grid-column: 1 / -1;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .message.success {
+            display: block;
+            background: #e8f5e9;
+            color: #2e6b38;
+        }
+
+        .message.error {
+            display: block;
+            background: #ffebee;
+            color: #a33a3a;
+        }
+
+        @media (max-width: 700px) {
+            .booking-container {
+                padding: 25px;
+            }
+
+            .booking-form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full,
+            .confirm-btn,
+            .message {
+                grid-column: auto;
+            }
+        }
+
+        /* =====================================================
+   FOOTER
+===================================================== */
+
+.main-footer {
+    width: 100%;
+    background: #0c0a15;
+    border-top: 1px solid rgba(162, 118, 34, 0.25);
+    margin-top: 80px;
+    direction: rtl;
+}
+
+
+/* =====================================================
+   CONTAINER
+===================================================== */
+
+.footer-container {
+
+    width: min(1150px, 92%);
+
+    margin: 0 auto;
+
+    padding: 55px 0;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 90px;
+}
+
+
+/* =====================================================
+   BRAND - الشعار
+===================================================== */
+
+.footer-brand {
+
+    text-align: center;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+/* صورة الشعار */
+
+.footer-logo {
+
+    width: 120px;
+    height: 120px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 18px;
+}
+
+
+.footer-logo img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+}
+
+
+/* اسم المعرض */
+
+.footer-brand h2 {
+
+    margin: 0;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    color: #99883a;
+
+    line-height: 1.5;
+}
+
+
+/* العنوان الفرعي */
+
+.footer-subtitle {
+
+    margin-top: 3px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #b58a38;
+}
+
+
+/* وصف المعرض */
+
+.footer-brand p {
+
+    max-width: 430px;
+
+    margin: 15px auto 0;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 2;
+
+    color: #ad9630;
+
+}
+
+
+/* =====================================================
+   CONTACT - تواصل معنا
+===================================================== */
+
+.footer-contact {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    text-align: right;
+}
+
+
+/* العنوان */
+
+.footer-contact h3 {
+
+    position: relative;
+
+    margin: 0 0 10px;
+
+    padding-bottom: 8px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 23px;
+
+    font-weight: 800;
+
+    color: #6d4b1b;
+}
+
+
+/* الخط الذهبي */
+
+.footer-contact h3::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+
+    bottom: 0;
+
+    width: 55px;
+
+    height: 3px;
+
+    background: #b58a38;
+
+    border-radius: 20px;
+}
+
+
+/* النص */
+
+.contact-description {
+
+    margin: 0 0 18px;
+
+    max-width: 420px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+    color: #7e5e27;
+}
+
+
+/* =====================================================
+   CONTACT ITEMS
+===================================================== */
+
+.contact-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 12px;
+
+    text-decoration: none;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #878c8c;
+
+    transition: 0.3s ease;
+}
+
+
+.contact-item:hover {
+
+    color: #b58a38;
+
+    transform: translateX(-4px);
+}
+
+
+/* أيقونة البريد والهاتف */
+
+.contact-icon {
+
+    width: 38px;
+
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(144, 142, 139, 0.12);
+
+    color: #b58a38;
+
+    font-size: 15px;
+
+    transition: 0.3s ease;
+}
+
+
+.contact-item:hover .contact-icon {
+
+    background: #b58a38;
+
+    color: #fff;
+}
+
+
+/* =====================================================
+   SOCIAL MEDIA
+===================================================== */
+
+.footer-social {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 15px;
+
+    flex-wrap: wrap;
+}
+
+
+.footer-social-item {
+
+    min-width: 40px;
+
+    height: 40px;
+
+    padding: 0 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    border: 1px solid rgba(181, 138, 56, 0.28);
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.45);
+
+    color: #151313;
+
+    text-decoration: none;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+}
+
+
+.footer-social-item i {
+
+    font-size: 15px;
+
+    color: #b58a38;
+
+    transition: 0.3s ease;
+}
+
+
+.footer-social-item:hover {
+
+    background: #b58a38;
+
+    color: #fff;
+
+    border-color: #b58a38;
+
+    transform: translateY(-3px);
+}
+
+
+.footer-social-item:hover i {
+
+    color: #fff;
+}
+
+
+/* =====================================================
+   FOOTER BOTTOM
+===================================================== */
+
+.footer-bottom {
+
+    width: 100%;
+
+    border-top: 1px solid rgba(180, 124, 20, 0.18);
+
+    padding: 18px 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: (183, 139, 7, 0.25);
+}
+
+
+/* الحقوق */
+
+.copyright {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 12px;
+
+    color: #090606;
+
+    text-align: center;
+}
+
+
+.copyright-separator {
+
+    color: #b58a38;
+
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   RESPONSIVE - TABLET
+===================================================== */
+
+@media (max-width: 850px) {
+
+    .footer-container {
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 40px;
+
+        padding: 45px 0;
+    }
+
+
+    .footer-brand h2 {
+
+        font-size: 22px;
+    }
+
+
+    .footer-brand p {
+
+        font-size: 13px;
+    }
+
+
+    .footer-contact h3 {
+
+        font-size: 21px;
+    }
+
+}
+
+
+/* =====================================================
+   RESPONSIVE - MOBILE
+===================================================== */
+
+@media (max-width: 650px) {
+
+    .footer-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+
+        padding: 45px 20px;
+    }
+
+
+    .footer-brand {
+
+        order: 1;
+    }
+
+
+    .footer-contact {
+
+        order: 2;
+
+        align-items: center;
+
+        text-align: center;
+    }
+
+
+    .footer-contact h3::after {
+
+        right: 50%;
+
+        transform: translateX(50%);
+    }
+
+
+    .contact-description {
+
+        text-align: center;
+    }
+
+
+    .contact-item {
+
+        justify-content: center;
+    }
+
+
+    .footer-social {
+
+        justify-content: center;
+    }
+
+
+    .footer-logo {
+
+        width: 105px;
+
+        height: 105px;
+    }
+
+
+    .footer-brand h2 {
+
+        font-size: 21px;
+    }
+
+
+    .footer-bottom {
+
+        padding: 16px 12px;
+    }
+
+
+    .copyright {
+
+        font-size: 11px;
+
+        gap: 7px;
+    }
+
+}
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =====================================================
+         HEADER / NAVBAR (شريط التنقل الموحد الاحترافي)
+    ====================================================== -->
+    <nav class="top-header">
+        <div class="header-container">
+            <!-- الشعار -->
+            <a href="index.html" class="logo" title="معرض الكتاب الدمشقي">
+                <img src="images/logo.png" alt="شعار معرض الكتاب الدمشقي">
+            </a>
+
+            <!-- عناصر الشريط وأزرار التنقل -->
+            <div class="nav-actions">
+                <!-- قائمة اللغات -->
+                <div class="language-selector" id="languageSelector">
+                    <button type="button" class="language-btn" id="languageBtn" aria-label="تغيير اللغة">
+                        <i class="fa-solid fa-globe"></i>
+                        <span id="currentLanguage">العربية</span>
+                        <i class="fa-solid fa-chevron-down arrow"></i>
+                    </button>
+                    <div class="language-menu" id="languageMenu">
+                        <button type="button" class="language-option active" data-lang="ar">
+                            <span>العربية</span>
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+                        <button type="button" class="language-option" data-lang="en">
+                            <span>English</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- الرئيسية -->
+                <a href="index.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-house"></i>
+                    <span data-i18n="nav_home">الرئيسية</span>
+                </a>
+
+                <!-- الكتب -->
+                <a href="books.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-book"></i>
+                    <span data-i18n="nav_books">الكتب</span>
+                </a>
+
+                <!-- الفعاليات -->
+                <a href="events.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span data-i18n="nav_events">الفعاليات</span>
+                </a>
+
+                <!-- اسأل المثقف -->
+                <a href="culture-quiz.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-brain"></i>
+                    <span data-i18n="nav_quiz">اسأل المثقف</span>
+                </a>
+
+                <!-- الوضع الداكن -->
+                <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="تبديل الوضع">
+                    <i class="fa-solid fa-moon"></i>
+                    <span data-i18n="dark">داكن</span>
+                </button>
+
+                <!-- الإشعارات -->
+                <a href="notifications.html" class="notification-link" aria-label="الإشعارات">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="notificationCount" class="notif-badge">0</span>
+                </a>
+
+                <!-- زر القائمة للجوال -->
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- القائمة الجانبية للشاشات الصغيرة -->
+        <div class="mobile-nav-drawer" id="mobileNavDrawer">
+            <a href="index.html" class="mobile-nav-item"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">الرئيسية</span></a>
+            <a href="books.html" class="mobile-nav-item"><i class="fa-solid fa-book"></i> <span data-i18n="nav_books">الكتب</span></a>
+            <a href="events.html" class="mobile-nav-item"><i class="fa-solid fa-calendar-days"></i> <span data-i18n="nav_events">الفعاليات</span></a>
+            <a href="culture-quiz.html" class="mobile-nav-item"><i class="fa-solid fa-brain"></i> <span data-i18n="nav_quiz">اسأل المثقف</span></a>
+            <a href="services.html" class="mobile-nav-item"><i class="fa-solid fa-concierge-bell"></i> <span data-i18n="nav_services">خدمات الزوار</span></a>
+            <a href="dalil.html" class="mobile-nav-item"><i class="fa-solid fa-map-location-dot"></i> <span data-i18n="nav_map">دليل المعرض</span></a>
+            <a href="authors.html" class="mobile-nav-item"><i class="fa-solid fa-feather"></i> <span data-i18n="nav_authors">المؤلفون</span></a>
+            <a href="booking.html" class="mobile-nav-item"><i class="fa-solid fa-ticket"></i> <span data-i18n="nav_booking">حجز تذكرة</span></a>
+        </div>
+    </nav>
+
+<section class="booking-container">
+
+    <div class="booking-title">
+        <h1 data-i18n="booking_title">معلومات الحجز</h1>
+        <p data-i18n="booking_subtitle">أدخل معلوماتك لإتمام حجز التذكرة</p>
+    </div>
+
+    <form id="bookingForm" class="booking-form">
+
+        <div class="form-group">
+            <label for="fullName" data-i18n="booking_fullname">الاسم الكامل</label>
+            <input
+                type="text"
+                id="fullName"
+                placeholder="أدخل اسمك الكامل"
+                data-i18n-placeholder="booking_fullname_ph"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="phone" data-i18n="booking_phone">رقم الهاتف</label>
+            <input
+                type="tel"
+                id="phone"
+                placeholder="أدخل رقم الهاتف"
+                data-i18n-placeholder="booking_phone_ph"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="email" data-i18n="booking_email">البريد الإلكتروني</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="example@email.com"
+                data-i18n-placeholder="booking_email_ph"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="visitDate" data-i18n="booking_date">تاريخ الزيارة</label>
+            <input
+                type="date"
+                id="visitDate"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="ticketCount" data-i18n="booking_count">عدد التذاكر</label>
+            <select id="ticketCount" required>
+                <option value="" data-i18n="booking_count_select">اختر عدد التذاكر</option>
+                <option value="1" data-i18n="ticket_1">تذكرة واحدة</option>
+                <option value="2" data-i18n="ticket_2">تذكرتان</option>
+                <option value="3" data-i18n="ticket_3">3 تذاكر</option>
+                <option value="4" data-i18n="ticket_4">4 تذاكر</option>
+                <option value="5" data-i18n="ticket_5">5 تذاكر</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="ticketType" data-i18n="booking_type">نوع التذكرة</label>
+            <select id="ticketType" required>
+                <option value="" data-i18n="booking_type_select">اختر نوع التذكرة</option>
+                <option value="عادية" data-i18n="ticket_regular">تذكرة عادية</option>
+                <option value="طالب" data-i18n="ticket_student">تذكرة طالب</option>
+                <option value="عائلية" data-i18n="ticket_family">تذكرة عائلية</option>
+            </select>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <button
+            type="submit"
+            id="confirmBtn"
+            class="confirm-btn">
+            <span data-i18n="booking_submit">✓ تأكيد حجز التذكرة</span>
+        </button>
+
+    </form>
+
+</section>
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <!-- =========================
+             الجانب الأيسر - الشعار
+        ========================== -->
+
+        <div class="footer-brand">
+
+            <div class="footer-logo">
+
+                <img
+                    src="images/logo.png"
+                    alt="شعار معرض الكتاب الدمشقي"
+                >
+
+            </div>
+
+            <h2>
+                معرض الكتاب الدمشقي
+            </h2>
+
+            <span class="footer-subtitle">
+                للثقافة والمعرفة
+            </span>
+
+            <p>
+                مساحة تجمع القراء والكتّاب والمثقفين
+                في تجربة ثقافية ومعرفية مميزة.
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             الجانب الأيمن - تواصل معنا
+        ========================== -->
+
+        <div class="footer-contact">
+
+            <h3>
+                تواصل معنا
+            </h3>
+
+            <p class="contact-description">
+                يسعدنا تواصلكم معنا والاستفسار
+                عن كل ما يخص معرض الكتاب الدمشقي.
+            </p>
+
+
+            <!-- البريد الإلكتروني -->
+
+            <a
+                href="mailto:info@damascusbookfair.com"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </span>
+
+                <span>
+                    info@damascusbookfair.com
+                </span>
+
+            </a>
+
+
+            <!-- الهاتف -->
+
+            <a
+                href="tel:+963000000000"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-phone"></i>
+                </span>
+
+                <span>
+                    +963 00 000 0000
+                </span>
+
+            </a>
+
+
+            <!-- وسائل التواصل -->
+
+            <div class="footer-social">
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Telegram">
+
+                    <i class="fa-brands fa-telegram"></i>
+
+                    <span>
+                        Telegram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Instagram">
+
+                    <i class="fa-brands fa-instagram"></i>
+
+                    <span>
+                        Instagram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Facebook">
+
+                    <i class="fa-brands fa-facebook-f"></i>
+
+                    <span>
+                        Facebook
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Twitter">
+
+                    <i class="fa-brands fa-x-twitter"></i>
+
+                    <span>
+                        Twitter
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         أسفل الفوتر
+    ========================== -->
+
+    <div class="footer-bottom">
+
+        <div class="copyright">
+
+            <span>
+                © 2026 معرض الكتاب الدمشقي
+            </span>
+
+            <span class="copyright-separator">
+                |
+            </span>
+
+            <span>
+                جميع الحقوق محفوظة
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script src="js/notifications.js"></script>
+<script src="js/dark-mode.js"></script>
+<script src="js/language.js"></script>
+<script src="js/navbar.js"></script>
+<script src="js/booking.js"></script>
+<script src="js/server.js"></script>
+
+</body>
+</html>

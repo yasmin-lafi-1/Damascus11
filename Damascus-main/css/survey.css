@@ -1,0 +1,1134 @@
+/* =========================================
+   إعدادات عامة
+========================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Cairo", sans-serif;
+    direction: rtl;
+    background: #fbf8f2;
+    color: #1f160f;
+}
+
+
+/* =========================================
+   خلفية الصفحة
+========================================= */
+
+.survey-page {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px 15px;
+
+    background:
+        linear-gradient(
+            rgba(246, 248, 255, 0.94),
+            rgba(246, 248, 255, 0.94)
+        ),
+        radial-gradient(
+            circle at top left,
+            #dbe6ff,
+            transparent 40%
+        );
+}
+
+
+/* =========================================
+   صندوق الاستبيان
+========================================= */
+
+.survey-box {
+    position: relative;
+
+    width: 100%;
+    max-width: 470px;
+
+    background: #ffffff;
+
+    border-radius: 22px;
+
+    padding: 35px 32px 25px;
+
+    box-shadow:
+        0 20px 60px rgba(25, 55, 110, 0.12);
+
+    border: 1px solid rgba(40, 90, 180, 0.08);
+}
+
+
+/* =========================================
+   زر الإغلاق
+========================================= */
+
+.close-btn {
+    position: absolute;
+
+    top: 18px;
+    left: 18px;
+
+    width: 30px;
+    height: 30px;
+
+    border: none;
+    background: transparent;
+
+    color: #2860c8;
+
+    font-size: 17px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.close-btn:hover {
+    transform: rotate(90deg);
+    color: #17469b;
+}
+
+
+/* =========================================
+   رأس الاستبيان
+========================================= */
+
+.survey-header {
+    text-align: center;
+
+    margin-bottom: 25px;
+}
+
+
+.survey-icon {
+    width: 55px;
+    height: 55px;
+
+    margin: 0 auto 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #edf3ff;
+
+    color: #2864cf;
+
+    font-size: 23px;
+}
+
+
+.survey-header h1 {
+    font-size: 25px;
+
+    font-weight: 800;
+
+    color: #17233c;
+
+    margin-bottom: 7px;
+}
+
+
+.survey-header p {
+    font-size: 12px;
+
+    line-height: 1.9;
+
+    color: #777f91;
+}
+
+
+/* =========================================
+   الأسئلة
+========================================= */
+
+.question {
+    margin-bottom: 18px;
+}
+
+
+.question h3 {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    color: #202b40;
+
+    margin-bottom: 12px;
+}
+
+
+.question h3 span {
+    color: #1e61c9;
+}
+
+
+.question h3 small {
+    font-size: 10px;
+
+    color: #9299a7;
+
+    font-weight: 400;
+}
+
+
+/* =========================================
+   التقييم
+========================================= */
+
+.rating-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+
+.rating-item {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 35px;
+
+    padding: 4px 5px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.rating-item:hover {
+    background: #f7f9fd;
+}
+
+
+.rating-item input {
+    position: absolute;
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+
+.rating-emoji {
+    width: 32px;
+
+    font-size: 17px;
+
+    text-align: center;
+}
+
+
+.radio-custom {
+    width: 17px;
+    height: 17px;
+
+    border: 1.5px solid #bfc6d3;
+
+    border-radius: 50%;
+
+    margin: 0 8px;
+
+    position: relative;
+
+    transition: 0.2s;
+}
+
+
+.rating-item input:checked + .radio-custom {
+    border-color: #2865d1;
+}
+
+
+.rating-item input:checked + .radio-custom::after {
+    content: "";
+
+    position: absolute;
+
+    width: 8px;
+    height: 8px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background: #2865d1;
+}
+
+
+.rating-name {
+    width: 70px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    color: #343c4c;
+}
+
+
+.stars {
+    margin-right: auto;
+
+    direction: ltr;
+
+    letter-spacing: 2px;
+
+    font-size: 16px;
+
+    color: #f3bd21;
+}
+
+
+.empty-star {
+    color: #d5d9e0;
+}
+
+
+/* =========================================
+   الخط الفاصل
+========================================= */
+
+.divider {
+    width: 100%;
+
+    height: 1px;
+
+    background: #e7eaf0;
+
+    margin: 14px 0 18px;
+}
+
+
+/* =========================================
+   الاختيارات
+========================================= */
+
+.choices-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 7px;
+}
+
+
+.choice {
+    cursor: pointer;
+}
+
+
+.choice input {
+    display: none;
+}
+
+
+.choice-content {
+    min-height: 38px;
+
+    padding: 7px 9px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    border: 1px solid #e0e4eb;
+
+    border-radius: 7px;
+
+    background: #fff;
+
+    font-size: 10px;
+
+    color: #3c4555;
+
+    transition: 0.25s;
+}
+
+
+.choice-content i {
+    color: #2864c9;
+
+    font-size: 12px;
+}
+
+
+.choice:hover .choice-content {
+    border-color: #2864c9;
+
+    background: #f7faff;
+}
+
+
+.choice input:checked + .choice-content {
+    background: #edf4ff;
+
+    border-color: #2864c9;
+
+    color: #1d58b1;
+
+    box-shadow: 0 3px 10px rgba(40, 100, 201, 0.08);
+}
+
+
+/* =========================================
+   textarea
+========================================= */
+
+.textarea {
+    width: 100%;
+
+    height: 65px;
+
+    resize: vertical;
+
+    border: 1px solid #dfe3ea;
+
+    border-radius: 8px;
+
+    padding: 10px 12px;
+
+    outline: none;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 11px;
+
+    color: #333;
+
+    transition: 0.25s;
+}
+
+
+textarea::placeholder {
+    color: #a4aab5;
+}
+
+
+textarea:focus {
+    border-color: #2864cf;
+
+    box-shadow:
+        0 0 0 3px rgba(40, 100, 207, 0.08);
+}
+
+
+/* =========================================
+   حقل التعليق
+========================================= */
+
+.comment-input {
+    width: 100%;
+
+    height: 40px;
+
+    border: 1px solid #dfe3ea;
+
+    border-radius: 8px;
+
+    padding: 8px 12px;
+
+    outline: none;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 11px;
+
+    color: #333;
+
+    transition: 0.25s;
+}
+
+
+.comment-input::placeholder {
+    color: #a4aab5;
+}
+
+
+.comment-input:focus {
+    border-color: #2864cf;
+
+    box-shadow:
+        0 0 0 3px rgba(40, 100, 207, 0.08);
+}
+
+
+/* =========================================
+   زر الإرسال
+========================================= */
+
+.submit-btn {
+    width: 100%;
+
+    height: 43px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #2865d1;
+
+    color: white;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 7px 18px rgba(40, 101, 209, 0.22);
+
+    transition: 0.25s;
+}
+
+
+.submit-btn:hover {
+    background: #1f55b6;
+
+    transform: translateY(-1px);
+}
+
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   رسالة الشكر
+========================================= */
+
+.thank-message {
+    text-align: center;
+
+    margin-top: 10px;
+
+    font-size: 10px;
+
+    color: #777f8d;
+}
+
+
+.thank-message span {
+    font-size: 12px;
+}
+
+
+/* =========================================
+   رسالة النجاح
+========================================= */
+
+.success-message {
+    text-align: center;
+
+    padding: 25px 10px;
+}
+
+
+.success-message .success-icon {
+    width: 65px;
+    height: 65px;
+
+    margin: 0 auto 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #eaf8ef;
+
+    color: #26a65b;
+
+    font-size: 27px;
+}
+
+
+.success-message h2 {
+    font-size: 21px;
+
+    margin-bottom: 7px;
+
+    color: #1e2b40;
+}
+
+
+.success-message p {
+    font-size: 12px;
+
+    line-height: 1.8;
+
+    color: #777f8d;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.main-footer {
+    width: 100%;
+    background: #0c0a15;
+    border-top: 1px solid rgba(162, 118, 34, 0.25);
+    margin-top: 80px;
+    direction: rtl;
+}
+
+
+/* =====================================================
+   CONTAINER
+===================================================== */
+
+.footer-container {
+
+    width: min(1150px, 92%);
+
+    margin: 0 auto;
+
+    padding: 55px 0;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 90px;
+}
+
+
+/* =====================================================
+   BRAND - الشعار
+===================================================== */
+
+.footer-brand {
+
+    text-align: center;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+/* صورة الشعار */
+
+.footer-logo {
+
+    width: 120px;
+    height: 120px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 18px;
+}
+
+
+.footer-logo img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+}
+
+
+/* اسم المعرض */
+
+.footer-brand h2 {
+
+    margin: 0;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    color: #99883a;
+
+    line-height: 1.5;
+}
+
+
+/* العنوان الفرعي */
+
+.footer-subtitle {
+
+    margin-top: 3px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #b58a38;
+}
+
+
+/* وصف المعرض */
+
+.footer-brand p {
+
+    max-width: 430px;
+
+    margin: 15px auto 0;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 2;
+
+    color: #ad9630;
+
+}
+
+
+/* =====================================================
+   CONTACT - تواصل معنا
+===================================================== */
+
+.footer-contact {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    text-align: right;
+}
+
+
+/* العنوان */
+
+.footer-contact h3 {
+
+    position: relative;
+
+    margin: 0 0 10px;
+
+    padding-bottom: 8px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 23px;
+
+    font-weight: 800;
+
+    color: #6d4b1b;
+}
+
+
+/* الخط الذهبي */
+
+.footer-contact h3::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+
+    bottom: 0;
+
+    width: 55px;
+
+    height: 3px;
+
+    background: #b58a38;
+
+    border-radius: 20px;
+}
+
+
+/* النص */
+
+.contact-description {
+
+    margin: 0 0 18px;
+
+    max-width: 420px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+    color: #7e5e27;
+}
+
+
+/* =====================================================
+   CONTACT ITEMS
+===================================================== */
+
+.contact-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 12px;
+
+    text-decoration: none;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #878c8c;
+
+    transition: 0.3s ease;
+}
+
+
+.contact-item:hover {
+
+    color: #b58a38;
+
+    transform: translateX(-4px);
+}
+
+
+/* أيقونة البريد والهاتف */
+
+.contact-icon {
+
+    width: 38px;
+
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(144, 142, 139, 0.12);
+
+    color: #b58a38;
+
+    font-size: 15px;
+
+    transition: 0.3s ease;
+}
+
+
+.contact-item:hover .contact-icon {
+
+    background: #b58a38;
+
+    color: #fff;
+}
+
+
+/* =====================================================
+   SOCIAL MEDIA
+===================================================== */
+
+.footer-social {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 15px;
+
+    flex-wrap: wrap;
+}
+
+
+.footer-social-item {
+
+    min-width: 40px;
+
+    height: 40px;
+
+    padding: 0 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    border: 1px solid rgba(181, 138, 56, 0.28);
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.45);
+
+    color: #151313;
+
+    text-decoration: none;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+}
+
+
+.footer-social-item i {
+
+    font-size: 15px;
+
+    color: #b58a38;
+
+    transition: 0.3s ease;
+}
+
+
+.footer-social-item:hover {
+
+    background: #b58a38;
+
+    color: #fff;
+
+    border-color: #b58a38;
+
+    transform: translateY(-3px);
+}
+
+
+.footer-social-item:hover i {
+
+    color: #fff;
+}
+
+
+/* =====================================================
+   FOOTER BOTTOM
+===================================================== */
+
+.footer-bottom {
+
+    width: 100%;
+
+    border-top: 1px solid rgba(180, 124, 20, 0.18);
+
+    padding: 18px 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: (183, 139, 7, 0.25);
+}
+
+
+/* الحقوق */
+
+.copyright {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 12px;
+
+    color: #090606;
+
+    text-align: center;
+}
+
+
+.copyright-separator {
+
+    color: #b58a38;
+
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   RESPONSIVE - TABLET
+===================================================== */
+
+@media (max-width: 850px) {
+
+    .footer-container {
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 40px;
+
+        padding: 45px 0;
+    }
+
+
+    .footer-brand h2 {
+
+        font-size: 22px;
+    }
+
+
+    .footer-brand p {
+
+        font-size: 13px;
+    }
+
+
+    .footer-contact h3 {
+
+        font-size: 21px;
+    }
+
+}
+
+
+/* =====================================================
+   RESPONSIVE - MOBILE
+===================================================== */
+
+@media (max-width: 650px) {
+
+    .footer-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+
+        padding: 45px 20px;
+    }
+
+
+    .footer-brand {
+
+        order: 1;
+    }
+
+
+    .footer-contact {
+
+        order: 2;
+
+        align-items: center;
+
+        text-align: center;
+    }
+
+
+    .footer-contact h3::after {
+
+        right: 50%;
+
+        transform: translateX(50%);
+    }
+
+
+    .contact-description {
+
+        text-align: center;
+    }
+
+
+    .contact-item {
+
+        justify-content: center;
+    }
+
+
+    .footer-social {
+
+        justify-content: center;
+    }
+
+
+    .footer-logo {
+
+        width: 105px;
+
+        height: 105px;
+    }
+
+
+    .footer-brand h2 {
+
+        font-size: 21px;
+    }
+
+
+    .footer-bottom {
+
+        padding: 16px 12px;
+    }
+
+
+    .copyright {
+
+        font-size: 11px;
+
+        gap: 7px;
+    }
+
+}

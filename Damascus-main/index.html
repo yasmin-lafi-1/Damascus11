@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <title>معرض الكتاب الدمشقي</title>
+
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         شريط التقدم
+    ====================================================== -->
+
+    <div id="progress-bar"></div>
+
+
+
+    <!-- =====================================================
+         HEADER / NAVBAR
+    ====================================================== -->
+
+    <!-- =====================================================
+         HEADER / NAVBAR (شريط التنقل الموحد الاحترافي)
+    ====================================================== -->
+    <nav class="top-header">
+        <div class="header-container">
+            <!-- الشعار -->
+            <a href="index.html" class="logo" title="معرض الكتاب الدمشقي">
+                <img src="images/logo.png" alt="شعار معرض الكتاب الدمشقي">
+            </a>
+
+            <!-- عناصر الشريط وأزرار التنقل -->
+            <div class="nav-actions">
+                <!-- قائمة اللغات -->
+                <div class="language-selector" id="languageSelector">
+                    <button type="button" class="language-btn" id="languageBtn" aria-label="تغيير اللغة">
+                        <i class="fa-solid fa-globe"></i>
+                        <span id="currentLanguage">العربية</span>
+                        <i class="fa-solid fa-chevron-down arrow"></i>
+                    </button>
+                    <div class="language-menu" id="languageMenu">
+                        <button type="button" class="language-option active" data-lang="ar">
+                            <span>العربية</span>
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+                        <button type="button" class="language-option" data-lang="en">
+                            <span>English</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- الرئيسية -->
+                <a href="index.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-house"></i>
+                    <span data-i18n="nav_home">الرئيسية</span>
+                </a>
+
+                <!-- الكتب -->
+                <a href="books.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-book"></i>
+                    <span data-i18n="nav_books">الكتب</span>
+                </a>
+
+                <!-- الفعاليات -->
+                <a href="events.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span data-i18n="nav_events">الفعاليات</span>
+                </a>
+
+                <!-- اسأل المثقف -->
+                <a href="culture-quiz.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-brain"></i>
+                    <span data-i18n="nav_quiz">اسأل المثقف</span>
+                </a>
+
+                <!-- الوضع الداكن -->
+                <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="تبديل الوضع">
+                    <i class="fa-solid fa-moon"></i>
+                    <span data-i18n="dark">داكن</span>
+                </button>
+
+                <!-- الإشعارات -->
+                <a href="notifications.html" class="notification-link" aria-label="الإشعارات">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="notificationCount" class="notif-badge">0</span>
+                </a>
+
+                <!-- زر القائمة للجوال -->
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- القائمة الجانبية للشاشات الصغيرة -->
+        <div class="mobile-nav-drawer" id="mobileNavDrawer">
+            <a href="index.html" class="mobile-nav-item"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">الرئيسية</span></a>
+            <a href="books.html" class="mobile-nav-item"><i class="fa-solid fa-book"></i> <span data-i18n="nav_books">الكتب</span></a>
+            <a href="events.html" class="mobile-nav-item"><i class="fa-solid fa-calendar-days"></i> <span data-i18n="nav_events">الفعاليات</span></a>
+            <a href="culture-quiz.html" class="mobile-nav-item"><i class="fa-solid fa-brain"></i> <span data-i18n="nav_quiz">اسأل المثقف</span></a>
+            <a href="services.html" class="mobile-nav-item"><i class="fa-solid fa-concierge-bell"></i> <span data-i18n="nav_services">خدمات الزوار</span></a>
+            <a href="dalil.html" class="mobile-nav-item"><i class="fa-solid fa-map-location-dot"></i> <span data-i18n="nav_map">دليل المعرض</span></a>
+            <a href="authors.html" class="mobile-nav-item"><i class="fa-solid fa-feather"></i> <span data-i18n="nav_authors">المؤلفون</span></a>
+            <a href="booking.html" class="mobile-nav-item"><i class="fa-solid fa-ticket"></i> <span data-i18n="nav_booking">حجز تذكرة</span></a>
+        </div>
+    </nav>
+
+
+
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+
+    <section class="hero">
+
+
+        <!-- صورة الهيرو -->
+
+        <div class="hero-image">
+
+            <img
+                src="images/hero.png"
+                alt="دمشق"
+                class="hero-img"
+            >
+
+        </div>
+
+
+
+        <!-- محتوى الهيرو -->
+
+        <div class="hero-content">
+
+
+            <span
+                data-aos="fade-down"
+                data-i18n="hero_small"
+            >
+                معرض الكتاب الدمشقي
+            </span>
+
+
+
+            <h1>
+
+                <span
+                    class="line"
+                    data-i18n="hero_title1"
+                >
+                    حيث تبدأ الحكاية
+                </span>
+
+
+                <span class="line">
+
+                    <strong
+                        class="gold-text"
+                        data-i18n="hero_title2"
+                    >
+                        وتستمر المعرفة
+                    </strong>
+
+                </span>
+
+            </h1>
+
+
+
+            <p
+                data-aos="fade-up"
+                data-aos-delay="300"
+                data-i18n="hero_description"
+            >
+                ملتقى الثقافة والفكر والإبداع في قلب دمشق،
+                يجمع دور النشر والقراء في تجربة ثقافية فريدة.
+            </p>
+
+
+
+            <!-- الأزرار -->
+
+            <div
+                class="buttons"
+                data-aos="fade-up"
+                data-aos-delay="400"
+            >
+
+                <a
+                    href="exhibition.html"
+                    class="btn gold btn-shine"
+                    data-i18n="explore_exhibition"
+                >
+                    استكشف المعرض
+                </a>
+
+
+                <a
+                    href="booking.html"
+                    class="btn dark btn-shine"
+                    data-i18n="book_ticket"
+                >
+                    احجز تذكرتك
+                </a>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 معلومات المعرض
+            ================================================== -->
+
+            <div
+                class="explore-info"
+                data-aos="fade-up"
+                data-aos-delay="500"
+            >
+
+
+                <!-- المكان -->
+
+                <div class="info-item">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <div>
+
+                        <span data-i18n="location">
+                            المكان
+                        </span>
+
+                        <strong data-i18n="location_value">
+                            مدينة المعارض - دمشق
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- التاريخ -->
+
+                <div class="info-item">
+
+                    <i class="fa-solid fa-calendar-days"></i>
+
+                    <div>
+
+                        <span data-i18n="date">
+                            التاريخ
+                        </span>
+
+                        <strong data-i18n="date_value">
+                            10 - 18 أيار 2025
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ساعات العمل -->
+
+                <div class="info-item">
+
+                    <i class="fa-regular fa-clock"></i>
+
+                    <div>
+
+                        <span data-i18n="working_hours">
+                            ساعات العمل
+                        </span>
+
+                        <strong data-i18n="working_hours_value">
+                            10:00 ص - 9:00 م
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             الإحصائيات
+        ================================================== -->
+
+        <div
+            class="stats-container"
+            data-aos="fade-up"
+            data-aos-delay="200"
+        >
+
+
+            <!-- الزوار -->
+
+            <div class="stat-item">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <div class="stat-number">
+
+                    <span
+                        class="count"
+                        data-target="500"
+                    >
+                        0
+                    </span>+
+
+                </div>
+
+                <div
+                    class="stat-label"
+                    data-i18n="stat_visitors"
+                >
+                    ألف زائر متوقع
+                </div>
+
+            </div>
+
+
+
+            <!-- الكتب -->
+
+            <div class="stat-item">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+
+                <div class="stat-number">
+
+                    <span
+                        class="count"
+                        data-target="50000"
+                    >
+                        0
+                    </span>+
+
+                </div>
+
+                <div
+                    class="stat-label"
+                    data-i18n="stat_books"
+                >
+                    عنوان كتاب
+                </div>
+
+            </div>
+
+
+
+            <!-- دور النشر -->
+
+            <div class="stat-item">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-store"></i>
+                </div>
+
+                <div class="stat-number">
+
+                    <span
+                        class="count"
+                        data-target="200"
+                    >
+                        0
+                    </span>+
+
+                </div>
+
+                <div
+                    class="stat-label"
+                    data-i18n="stat_publishers"
+                >
+                    دار نشر محلية وعالمية
+                </div>
+
+            </div>
+
+
+
+            <!-- الفعاليات -->
+
+            <div class="stat-item">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-microphone"></i>
+                </div>
+
+                <div class="stat-number">
+
+                    <span
+                        class="count"
+                        data-target="60"
+                    >
+                        0
+                    </span>+
+
+                </div>
+
+                <div
+                    class="stat-label"
+                    data-i18n="stat_events"
+                >
+                    فعالية ثقافية
+                </div>
+
+            </div>
+
+
+
+            <!-- المؤلفون -->
+
+            <div class="stat-item">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-feather-pointed"></i>
+                </div>
+
+                <div class="stat-number">
+
+                    <span
+                        class="count"
+                        data-target="150"
+                    >
+                        0
+                    </span>+
+
+                </div>
+
+                <div
+                    class="stat-label"
+                    data-i18n="stat_authors"
+                >
+                    مؤلف ومبدع
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         أحدث الإصدارات
+    ====================================================== -->
+
+    <section class="home-sections">
+
+
+        <div class="latest-books">
+
+
+            <div
+                class="section-title"
+                data-aos="fade-up"
+            >
+
+                <h2 data-i18n="latest_books">
+                    أحدث الإصدارات
+                </h2>
+
+                <a
+                    href="books.html"
+                    data-i18n="all_books"
+                >
+                    عرض كل الكتب ←
+                </a>
+
+            </div>
+
+
+
+            <div class="books-grid">
+
+
+                <!-- الكتاب الأول -->
+
+                <div
+                    class="book-card"
+                    data-aos="fade-up"
+                >
+
+                    <img
+                        src="images/book1.png"
+                        alt="كتاب"
+                    >
+
+                    <h3 data-i18n="book1_title">
+                        الداء والدواء
+                    </h3>
+
+                    <p data-i18n="book1_author">
+                        ابن القيم
+                    </p>
+
+                    <span>
+                        22,000 ل.س
+                    </span>
+
+                </div>
+
+
+
+                <!-- الكتاب الثاني -->
+
+                <div
+                    class="book-card"
+                    data-aos="fade-up"
+                >
+
+                    <img
+                        src="images/book2.png"
+                        alt="كتاب"
+                    >
+
+                    <h3 data-i18n="book2_title">
+                        دمشق
+                    </h3>
+
+                    <p data-i18n="book2_author">
+                        علي الطنطاوي
+                    </p>
+
+                    <span>
+                        18,000 ل.س
+                    </span>
+
+                </div>
+
+
+
+                <!-- الكتاب الثالث -->
+
+                <div
+                    class="book-card"
+                    data-aos="fade-up"
+                >
+
+                    <img
+                        src="images/book3.png"
+                        alt="كتاب"
+                    >
+
+                    <h3 data-i18n="book3_title">
+                        عقدك النفسية سجينك الابدي
+                    </h3>
+
+                    <p data-i18n="book3_author">
+                        يوسف الحسيني
+                    </p>
+
+                    <span>
+                        20,000 ل.س
+                    </span>
+
+                </div>
+
+
+
+                <!-- الكتاب الرابع -->
+
+                <div
+                    class="book-card"
+                    data-aos="fade-up"
+                >
+
+                    <img
+                        src="images/book4.png"
+                        alt="كتاب"
+                    >
+
+                    <h3 data-i18n="book4_title">
+                        فن اللامبالاة
+                    </h3>
+
+                    <p data-i18n="book4_author">
+                        مارك مانسون
+                    </p>
+
+                    <span>
+                        25,000 ل.س
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             الفعاليات
+        ================================================== -->
+
+        <div class="events-section">
+
+
+            <div
+                class="section-title"
+                data-aos="fade-up"
+            >
+
+                <h2 data-i18n="lectures">
+                    المحاضرات
+                </h2>
+
+                <a
+                    href="events.html"
+                    data-i18n="all_events"
+                >
+                    عرض جميع الفعاليات ←
+                </a>
+
+            </div>
+
+
+
+            <div class="event-list">
+
+
+                <!-- الفعالية الأولى -->
+
+                <div
+                    class="event-card"
+                    data-aos="fade-up"
+                >
+
+                    <img
+                        src="images/event1.jpg"
+                        alt="ندوة"
+                        class="event-image"
+                    >
+
+                    <div class="event-date">
+
+                        <strong>
+                            10
+                        </strong>
+
+                        <span data-i18n="may">
+                            أيار
+                        </span>
+
+                    </div>
+
+                    <div class="event-info">
+
+                        <h3 data-i18n="event1">
+                            تاريخ الكتابة في الحضارات القديمة
+                        </h3>
+
+                        <span
+                            class="event-doctor"
+                            data-i18n="event1_doctor"
+                        >
+                            د. نبيل العبدالله
+                        </span>
+
+                        <p data-i18n="event1_time">
+                            السبت 10 أيار - 10:00 صباحاً
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- الفعالية الثانية -->
+
+                <div
+                    class="event-card"
+                    data-aos="fade-up"
+                >
+
+                    <img
+                        src="images/event2.jpg"
+                        alt="ورشة"
+                        class="event-image"
+                    >
+
+                    <div class="event-date">
+
+                        <strong>
+                            11
+                        </strong>
+
+                        <span data-i18n="may">
+                            أيار
+                        </span>
+
+                    </div>
+
+                    <div class="event-info">
+
+                        <h3 data-i18n="event2">
+                            الترجمة جسر بين الثقافات
+                        </h3>
+
+                        <span
+                            class="event-doctor"
+                            data-i18n="event2_doctor"
+                        >
+                            د. يارا الصالح
+                        </span>
+
+                        <p data-i18n="event2_time">
+                            الأحد 11 أيار - 12:00 ظهراً
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- الفعالية الثالثة -->
+
+                <div
+                    class="event-card"
+                    data-aos="fade-up"
+                >
+
+                    <img
+                        src="images/event3.jpg"
+                        alt="فعالية"
+                        class="event-image"
+                    >
+
+                    <div class="event-date">
+
+                        <strong>
+                            12
+                        </strong>
+
+                        <span data-i18n="may">
+                            أيار
+                        </span>
+
+                    </div>
+
+                    <div class="event-info">
+
+                        <h3 data-i18n="event3">
+                            الذكاء الاصطناعي ومستقبل القراءة
+                        </h3>
+
+                        <span
+                            class="event-doctor"
+                            data-i18n="event3_doctor"
+                        >
+                            د. علاء الدين ماضي
+                        </span>
+
+                        <p data-i18n="event3_time">
+                            الإثنين 12 أيار - 11:00 صباحاً
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <a
+                href="events.html"
+                class="events-btn btn-shine"
+                data-i18n="all_lectures"
+            >
+                استكشف جميع المحاضرات
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         خدمات الزوار
+    ====================================================== -->
+
+    <section
+        class="visitor-services"
+        id="visitor-services"
+    >
+
+
+        <div class="services-header">
+
+            <span
+                class="services-label"
+                data-i18n="visitor_services"
+            >
+                خدمات الزوار
+            </span>
+
+            <h2 data-i18n="visitor_title">
+                كل ما تحتاجه في مكان واحد
+            </h2>
+
+        </div>
+
+
+
+        <div class="services-container">
+
+
+            <!-- =========================
+                 المؤلفين
+            ========================== -->
+
+            <div class="service-card">
+
+                <div class="service-icon">
+
+                    <i class="fa-solid fa-pen-nib"></i>
+
+                </div>
+
+                <h3 data-i18n="authors_info">
+                    معلومات المؤلفين
+                </h3>
+
+                <p data-i18n="authors_description">
+                    تعرف على الكتاب والمؤلفين المشاركين
+                    في معرض دمشق الدولي للكتاب.
+                </p>
+
+                <a
+                    href="authors.html"
+                    class="service-btn"
+                >
+
+                    <span data-i18n="discover_authors">
+                        اكتشف المؤلفين
+                    </span>
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                </a>
+
+            </div>
+
+
+
+            <!-- =========================
+                 دليل المعرض
+            ========================== -->
+
+            <div class="service-card">
+
+                <div class="service-icon">
+
+                    <i class="fa-solid fa-map"></i>
+
+                </div>
+
+                <h3 data-i18n="exhibition_guide">
+                    دليل المعرض
+                </h3>
+
+                <p data-i18n="map_description">
+                    اكتشف الأجنحة والقاعات ومواقع
+                    الفعاليات داخل المعرض.
+                </p>
+
+                <a
+                    href="dalil.html"
+                    class="service-btn"
+                >
+
+                    <span data-i18n="discover_map">
+                        استكشف الخريطة
+                    </span>
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                </a>
+
+            </div>
+
+
+
+            <!-- =========================
+                 خدمات الزوار
+            ========================== -->
+
+            <div class="service-card">
+
+                <div class="service-icon">
+
+                    <i class="fa-solid fa-users"></i>
+
+                </div>
+
+                <h3 data-i18n="visitorServices">
+                    خدمات الزوار
+                </h3>
+
+                <p data-i18n="services_description">
+                    معلومات عن المواصلات والمطاعم
+                    والدخول والخدمات المتوفرة.
+                </p>
+
+                <a
+                    href="services.html"
+                    class="service-btn"
+                >
+
+                    <span data-i18n="discover_services">
+                        اكتشف الخدمات
+                    </span>
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <!-- =========================
+             الجانب الأيسر - الشعار
+        ========================== -->
+
+        <div class="footer-brand">
+
+            <div class="footer-logo">
+
+                <img
+                    src="images/logo.png"
+                    alt="شعار معرض الكتاب الدمشقي"
+                >
+
+            </div>
+
+            <h2>
+                معرض الكتاب الدمشقي
+            </h2>
+
+            <span class="footer-subtitle">
+                للثقافة والمعرفة
+            </span>
+
+            <p>
+                مساحة تجمع القراء والكتّاب والمثقفين
+                في تجربة ثقافية ومعرفية مميزة.
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             الجانب الأيمن - تواصل معنا
+        ========================== -->
+
+        <div class="footer-contact">
+
+            <h3>
+                تواصل معنا
+            </h3>
+
+            <p class="contact-description">
+                يسعدنا تواصلكم معنا والاستفسار
+                عن كل ما يخص معرض الكتاب الدمشقي.
+            </p>
+
+
+            <!-- البريد الإلكتروني -->
+
+            <a
+                href="mailto:info@damascusbookfair.com"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </span>
+
+                <span>
+                    info@damascusbookfair.com
+                </span>
+
+            </a>
+
+
+            <!-- الهاتف -->
+
+            <a
+                href="tel:+963000000000"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-phone"></i>
+                </span>
+
+                <span>
+                    +963 00 000 0000
+                </span>
+
+            </a>
+
+
+            <!-- وسائل التواصل -->
+
+            <div class="footer-social">
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Telegram">
+
+                    <i class="fa-brands fa-telegram"></i>
+
+                    <span>
+                        Telegram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Instagram">
+
+                    <i class="fa-brands fa-instagram"></i>
+
+                    <span>
+                        Instagram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Facebook">
+
+                    <i class="fa-brands fa-facebook-f"></i>
+
+                    <span>
+                        Facebook
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Twitter">
+
+                    <i class="fa-brands fa-x-twitter"></i>
+
+                    <span>
+                        Twitter
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         أسفل الفوتر
+    ========================== -->
+
+    <div class="footer-bottom">
+
+        <div class="copyright">
+
+            <span>
+                © 2026 معرض الكتاب الدمشقي
+            </span>
+
+            <span class="copyright-separator">
+                |
+            </span>
+
+            <span>
+                جميع الحقوق محفوظة
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+    <!-- =====================================================
+         AOS
+    ====================================================== -->
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+
+
+    <!-- =====================================================
+         ملفات JavaScript
+    ====================================================== -->
+
+    <script src="js/notifications.js"></script>
+    <script src="js/dark-mode.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/survey.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

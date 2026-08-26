@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <!-- =========================================
+         BASIC SETTINGS
+    ========================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="معرض اللوحات الفنية - معرض الكتاب الدمشقي"
+    >
+
+    <title>معرض اللوحات الفنية | معرض الكتاب الدمشقي</title>
+
+
+    <!-- =========================================
+         GOOGLE FONT
+    ========================================== -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =========================================
+         FONT AWESOME
+    ========================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+
+    <!-- =========================================
+         PAGE CSS
+    ========================================== -->
+
+    <link rel="stylesheet" href="css/paintings.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         HEADER / NAVBAR (شريط التنقل الموحد الاحترافي)
+    ====================================================== -->
+    <nav class="top-header">
+        <div class="header-container">
+            <!-- الشعار -->
+            <a href="index.html" class="logo" title="معرض الكتاب الدمشقي">
+                <img src="images/logo.png" alt="شعار معرض الكتاب الدمشقي">
+            </a>
+
+            <!-- عناصر الشريط وأزرار التنقل -->
+            <div class="nav-actions">
+                <!-- قائمة اللغات -->
+                <div class="language-selector" id="languageSelector">
+                    <button type="button" class="language-btn" id="languageBtn" aria-label="تغيير اللغة">
+                        <i class="fa-solid fa-globe"></i>
+                        <span id="currentLanguage">العربية</span>
+                        <i class="fa-solid fa-chevron-down arrow"></i>
+                    </button>
+                    <div class="language-menu" id="languageMenu">
+                        <button type="button" class="language-option active" data-lang="ar">
+                            <span>العربية</span>
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+                        <button type="button" class="language-option" data-lang="en">
+                            <span>English</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- الرئيسية -->
+                <a href="index.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-house"></i>
+                    <span data-i18n="nav_home">الرئيسية</span>
+                </a>
+
+                <!-- الكتب -->
+                <a href="books.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-book"></i>
+                    <span data-i18n="nav_books">الكتب</span>
+                </a>
+
+                <!-- الفعاليات -->
+                <a href="events.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span data-i18n="nav_events">الفعاليات</span>
+                </a>
+
+                <!-- اسأل المثقف -->
+                <a href="culture-quiz.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-brain"></i>
+                    <span data-i18n="nav_quiz">اسأل المثقف</span>
+                </a>
+
+                <!-- الوضع الداكن -->
+                <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="تبديل الوضع">
+                    <i class="fa-solid fa-moon"></i>
+                    <span data-i18n="dark">داكن</span>
+                </button>
+
+                <!-- الإشعارات -->
+                <a href="notifications.html" class="notification-link" aria-label="الإشعارات">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="notificationCount" class="notif-badge">0</span>
+                </a>
+
+                <!-- زر القائمة للجوال -->
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- القائمة الجانبية للشاشات الصغيرة -->
+        <div class="mobile-nav-drawer" id="mobileNavDrawer">
+            <a href="index.html" class="mobile-nav-item"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">الرئيسية</span></a>
+            <a href="books.html" class="mobile-nav-item"><i class="fa-solid fa-book"></i> <span data-i18n="nav_books">الكتب</span></a>
+            <a href="events.html" class="mobile-nav-item"><i class="fa-solid fa-calendar-days"></i> <span data-i18n="nav_events">الفعاليات</span></a>
+            <a href="culture-quiz.html" class="mobile-nav-item"><i class="fa-solid fa-brain"></i> <span data-i18n="nav_quiz">اسأل المثقف</span></a>
+            <a href="services.html" class="mobile-nav-item"><i class="fa-solid fa-concierge-bell"></i> <span data-i18n="nav_services">خدمات الزوار</span></a>
+            <a href="dalil.html" class="mobile-nav-item"><i class="fa-solid fa-map-location-dot"></i> <span data-i18n="nav_map">دليل المعرض</span></a>
+            <a href="authors.html" class="mobile-nav-item"><i class="fa-solid fa-feather"></i> <span data-i18n="nav_authors">المؤلفون</span></a>
+            <a href="booking.html" class="mobile-nav-item"><i class="fa-solid fa-ticket"></i> <span data-i18n="nav_booking">حجز تذكرة</span></a>
+        </div>
+    </nav>
+
+    <!-- =========================================
+         ART GALLERY
+    ========================================== -->
+
+    <main class="art-gallery" id="paintings">
+
+
+        <!-- =====================================
+             HEADER
+        ====================================== -->
+
+        <header class="art-gallery-header">
+
+            <span class="art-eyebrow" data-i18n="paintings_eyebrow">
+
+                <i class="fa-solid fa-palette"></i>
+
+                من ذاكرة الفن
+
+            </span>
+
+
+            <h1>
+
+                <span data-i18n="paintings_title_main">لوحات</span>
+
+                <span data-i18n="paintings_title_sub">خالدة</span>
+
+            </h1>
+
+
+            <p data-i18n="paintings_desc">
+
+                مجموعة مختارة من الأعمال الفنية
+                التي تحمل حكايات من التاريخ
+                والجمال والهوية.
+
+            </p>
+
+        </header>
+
+
+
+        <!-- =====================================
+             PAINTINGS
+        ====================================== -->
+
+        <section class="paintings-grid"
+                 aria-label="معرض اللوحات الفنية">
+
+
+            <!-- =================================
+                 PAINTING 01
+            ================================== -->
+
+            <article class="painting-card painting-large">
+
+                <div class="painting-frame">
+
+                    <img
+                        src="images/painting/painting-1.jpg"
+                        alt="لوحة فنية تراثية من دمشق"
+                        loading="lazy"
+                    >
+
+
+                    <div class="painting-overlay">
+
+                        <div class="painting-info">
+
+                            <span>01</span>
+
+                            <h2 data-i18n="paint_1_title">
+                                حكاية من دمشق
+                            </h2>
+
+                            <p data-i18n="paint_1_cat">
+                                لوحة تراثية
+                            </p>
+
+                            <button
+                                type="button"
+                                class="view-painting"
+                            >
+
+                                <span data-i18n="paint_view_btn">اكتشف اللوحة</span>
+
+                                <i class="fa-solid fa-arrow-left"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- =================================
+                 PAINTING 02
+            ================================== -->
+
+            <article class="painting-card">
+
+                <div class="painting-frame">
+
+                    <img
+                        src="images/painting/painting-2.jpg"
+                        alt="لوحة فنية شرقية"
+                        loading="lazy"
+                    >
+
+
+                    <div class="painting-overlay">
+
+                        <div class="painting-info">
+
+                            <span>02</span>
+
+                            <h2 data-i18n="paint_2_title">
+                                عبق الياسمين
+                            </h2>
+
+                            <p data-i18n="paint_2_cat">
+                                فن شرقي
+                            </p>
+
+                            <button
+                                type="button"
+                                class="view-painting"
+                            >
+
+                                <span data-i18n="paint_view_btn">اكتشف اللوحة</span>
+
+                                <i class="fa-solid fa-arrow-left"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- =================================
+                 PAINTING 03
+            ================================== -->
+
+            <article class="painting-card">
+
+                <div class="painting-frame">
+
+                    <img
+                        src="images/painting/painting-3.jpg"
+                        alt="لوحة فنية قديمة"
+                        loading="lazy"
+                    >
+
+
+                    <div class="painting-overlay">
+
+                        <div class="painting-info">
+
+                            <span>03</span>
+
+                            <h2 data-i18n="paint_3_title">
+                                ذاكرة المكان
+                            </h2>
+
+                            <p data-i18n="paint_3_cat">
+                                لوحة شرقية
+                            </p>
+
+                            <button
+                                type="button"
+                                class="view-painting"
+                            >
+
+                                <span data-i18n="paint_view_btn">اكتشف اللوحة</span>
+
+                                <i class="fa-solid fa-arrow-left"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- =================================
+                 PAINTING 04
+            ================================== -->
+
+            <article class="painting-card painting-tall">
+
+                <div class="painting-frame">
+
+                    <img
+                        src="images/painting/painting-4.jpg"
+                        alt="لوحة فنية تراثية"
+                        loading="lazy"
+                    >
+
+
+                    <div class="painting-overlay">
+
+                        <div class="painting-info">
+
+                            <span>04</span>
+
+                            <h2 data-i18n="paint_4_title">
+                                أصالة الشام
+                            </h2>
+
+                            <p data-i18n="paint_4_cat">
+                                فن تراثي
+                            </p>
+
+                            <button
+                                type="button"
+                                class="view-painting"
+                            >
+
+                                <span data-i18n="paint_view_btn">اكتشف اللوحة</span>
+
+                                <i class="fa-solid fa-arrow-left"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- =================================
+                 PAINTING 05
+            ================================== -->
+
+            <article class="painting-card">
+
+                <div class="painting-frame">
+
+                    <img
+                        src="images/painting/painting-5.jpg"
+                        alt="لوحة فنية كلاسيكية"
+                        loading="lazy"
+                    >
+
+
+                    <div class="painting-overlay">
+
+                        <div class="painting-info">
+
+                            <span>05</span>
+
+                            <h2 data-i18n="paint_5_title">
+                                ظلال الماضي
+                            </h2>
+
+                            <p data-i18n="paint_5_cat">
+                                فن كلاسيكي
+                            </p>
+
+                            <button
+                                type="button"
+                                class="view-painting"
+                            >
+
+                                <span data-i18n="paint_view_btn">اكتشف اللوحة</span>
+
+                                <i class="fa-solid fa-arrow-left"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+        </section>
+
+
+
+        <!-- =====================================
+             QUOTE
+        ====================================== -->
+
+        <footer class="gallery-bottom">
+
+            <span></span>
+
+            <p data-i18n="paintings_quote">
+                الفن يحفظ ما لا تستطيع الكلمات وصفه
+            </p>
+
+            <span></span>
+
+        </footer>
+
+
+    </main>
+<!-- =====================================================
+     PAINTING LIGHTBOX
+===================================================== -->
+
+<div class="painting-lightbox" id="paintingLightbox">
+
+    <div class="lightbox-content">
+
+        <!-- زر الإغلاق -->
+        <button
+            class="lightbox-close"
+            id="lightboxClose"
+            type="button"
+            aria-label="إغلاق"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+
+        <!-- الصورة الكبيرة -->
+        <div class="lightbox-image-box">
+
+            <img
+                id="lightboxImage"
+                src=""
+                alt=""
+            >
+
+        </div>
+
+
+        <!-- معلومات اللوحة -->
+        <div class="lightbox-details">
+
+            <span id="lightboxNumber">
+                01
+            </span>
+
+            <h2 id="lightboxTitle">
+                حكاية من دمشق
+            </h2>
+
+            <p id="lightboxCategory">
+                لوحة تراثية
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     LIGHTBOX JAVASCRIPT
+===================================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const buttons =
+        document.querySelectorAll(".view-painting");
+
+    const lightbox =
+        document.getElementById("paintingLightbox");
+
+    const closeButton =
+        document.getElementById("lightboxClose");
+
+    const lightboxImage =
+        document.getElementById("lightboxImage");
+
+    const lightboxTitle =
+        document.getElementById("lightboxTitle");
+
+    const lightboxCategory =
+        document.getElementById("lightboxCategory");
+
+    const lightboxNumber =
+        document.getElementById("lightboxNumber");
+
+
+    /* ==========================================
+       فتح اللوحة
+    ========================================== */
+
+    buttons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const card =
+                button.closest(".painting-card");
+
+            const image =
+                card.querySelector("img");
+
+            const title =
+                card.querySelector("h2");
+
+            const category =
+                card.querySelector(".painting-info p");
+
+            const number =
+                card.querySelector(".painting-info span");
+
+
+            lightboxImage.src = image.src;
+
+            lightboxImage.alt = image.alt;
+
+            lightboxTitle.textContent =
+                title.textContent;
+
+            lightboxCategory.textContent =
+                category.textContent;
+
+            lightboxNumber.textContent =
+                number.textContent;
+
+
+            lightbox.classList.add("active");
+
+            document.body.classList.add("lightbox-open");
+
+        });
+
+    });
+
+
+    /* ==========================================
+       إغلاق
+    ========================================== */
+
+    closeButton.addEventListener("click", closeLightbox);
+
+
+    /* الضغط على الخلفية للإغلاق */
+
+    lightbox.addEventListener("click", function (event) {
+
+        if (event.target === lightbox) {
+
+            closeLightbox();
+
+        }
+
+    });
+
+
+    /* زر ESC */
+
+    document.addEventListener("keydown", function (event) {
+
+        if (
+            event.key === "Escape" &&
+            lightbox.classList.contains("active")
+        ) {
+
+            closeLightbox();
+
+        }
+
+    });
+
+
+    function closeLightbox() {
+
+        lightbox.classList.remove("active");
+
+        document.body.classList.remove("lightbox-open");
+
+    }
+
+});
+
+</script>
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <!-- =========================
+             الجانب الأيسر - الشعار
+        ========================== -->
+
+        <div class="footer-brand">
+
+            <div class="footer-logo">
+
+                <img
+                    src="images/logo.png"
+                    alt="شعار معرض الكتاب الدمشقي"
+                >
+
+            </div>
+
+            <h2>
+                معرض الكتاب الدمشقي
+            </h2>
+
+            <span class="footer-subtitle">
+                للثقافة والمعرفة
+            </span>
+
+            <p>
+                مساحة تجمع القراء والكتّاب والمثقفين
+                في تجربة ثقافية ومعرفية مميزة.
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             الجانب الأيمن - تواصل معنا
+        ========================== -->
+
+        <div class="footer-contact">
+
+            <h3>
+                تواصل معنا
+            </h3>
+
+            <p class="contact-description">
+                يسعدنا تواصلكم معنا والاستفسار
+                عن كل ما يخص معرض الكتاب الدمشقي.
+            </p>
+
+
+            <!-- البريد الإلكتروني -->
+
+            <a
+                href="mailto:info@damascusbookfair.com"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </span>
+
+                <span>
+                    info@damascusbookfair.com
+                </span>
+
+            </a>
+
+
+            <!-- الهاتف -->
+
+            <a
+                href="tel:+963000000000"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-phone"></i>
+                </span>
+
+                <span>
+                    +963 00 000 0000
+                </span>
+
+            </a>
+
+
+            <!-- وسائل التواصل -->
+
+            <div class="footer-social">
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Telegram">
+
+                    <i class="fa-brands fa-telegram"></i>
+
+                    <span>
+                        Telegram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Instagram">
+
+                    <i class="fa-brands fa-instagram"></i>
+
+                    <span>
+                        Instagram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Facebook">
+
+                    <i class="fa-brands fa-facebook-f"></i>
+
+                    <span>
+                        Facebook
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Twitter">
+
+                    <i class="fa-brands fa-x-twitter"></i>
+
+                    <span>
+                        Twitter
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         أسفل الفوتر
+    ========================== -->
+
+    <div class="footer-bottom">
+
+        <div class="copyright">
+
+            <span>
+                © 2026 معرض الكتاب الدمشقي
+            </span>
+
+            <span class="copyright-separator">
+                |
+            </span>
+
+            <span>
+                جميع الحقوق محفوظة
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script src="js/notifications.js"></script>
+<script src="js/dark-mode.js"></script>
+<script src="js/language.js"></script>
+<script src="js/navbar.js"></script>
+<script src="js/paintings.js"></script>
+</body>
+
+</html>

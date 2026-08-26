@@ -1,0 +1,2813 @@
+:root {
+    --primary: #1f160f;
+    --secondary: #a87928;
+    --secondary-hover: #c49133;
+    --text: #3d2d1e;
+    --text-muted: #6b5744;
+    --bg-light: #fbf8f2;
+    --card-bg: #ffffff;
+    --border-color: #e5dcd0;
+    --gold: #a87928;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Cairo", sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text);
+    overflow-x: hidden;
+    font-family: "Cairo", sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* =========================================
+   2. الشريط العلوي (يتم التحكم به في navbar.css)
+   ========================================= */
+
+/* =========================================
+   6. المحتوى الرئيسي
+   ========================================= */
+
+.main {
+    width: 100%;
+    min-height: 100vh;
+}
+/* تنسيق الزر في الوضع الفاتح */
+#theme-toggle {
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    background-color: #b19a28;
+    color: white;
+    transition: background-color 0.3s ease;
+}
+
+#theme-toggle:hover {
+    background-color: #bb9e37;
+}
+
+
+
+/* ========================================
+   قائمة اللغات
+======================================== */
+
+.language-selector {
+    position: relative;
+    display: inline-block;
+    z-index: 10000;
+}
+
+
+/* ========================================
+   زر اللغة
+======================================== */
+
+.language-btn {
+    height: 42px;
+    min-width: 105px;
+
+    padding: 0 14px;
+
+    border: 1px solid rgba(9, 9, 8, 0.25);
+    border-radius: 25px;
+
+    background: rgba(4, 4, 4, 0.04);
+
+    color: #11100e;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    font-family: "Cairo", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+
+.language-btn i:first-child {
+    color: #c99a3d;
+    font-size: 17px;
+}
+
+
+.language-btn .arrow {
+    font-size: 10px;
+    color: #c99a3d;
+
+    transition: transform 0.3s ease;
+}
+
+
+/* ========================================
+   القائمة
+======================================== */
+
+.language-menu {
+    position: absolute;
+
+    top: calc(100% + 12px);
+    right: 0;
+
+    width: 210px;
+
+    padding: 10px;
+
+    background: #ebe9e6;
+
+    border: 1px solid rgba(212, 166, 72, 0.805);
+
+    border-radius: 22px;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(-10px);
+
+    transition: all 0.3s ease;
+
+    /* مهم */
+    display: block;
+}
+
+
+/* ========================================
+   عندما تفتح القائمة
+======================================== */
+
+.language-menu.show {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+
+/* ========================================
+   خيارات اللغات
+======================================== */
+
+.language-option {
+    width: 100%;
+
+    padding: 16px 18px;
+
+    border: none;
+
+    background: transparent;
+
+    border-radius: 14px;
+
+    color: #24343a;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+
+.language-option:hover {
+    background: #9c7c3b;
+    color: #0e0d0b;
+}
+
+
+/* اللغة المختارة */
+
+.language-option.active {
+    color: #123c35;
+    background: #faf6ed;
+}
+
+
+.language-option.active i {
+    color: #c99a3d;
+}
+
+
+
+/*==============================
+        Variables
+==============================*/
+
+:root{
+
+    --primary:#4b3827;
+    --secondary:#C89B4A;
+    --light:#F7F3EC;
+    --white:#ffffff;
+    --text:#555;
+    --shadow:0 15px 35px rgba(0,0,0,.15);
+
+}
+
+/* ========================================
+   الهيدر - Header
+======================================== */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 15px 40px;
+
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(189, 11, 11, 0.05);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+
+/* ========================================
+   الشعار
+======================================== */
+
+.logo h2 {
+    color: var(--primary);
+    font-size: 30px;
+    font-weight: 800;
+}
+
+
+/* ========================================
+   القائمة
+======================================== */
+
+.nav ul {
+    display: flex;
+    gap: 35px;
+
+    list-style: none;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ========================================
+   روابط القائمة
+======================================== */
+
+.nav a {
+    color: var(--primary);
+    text-decoration: none;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    transition: .3s;
+}
+
+
+.nav a:hover {
+    color: var(--secondary);
+}
+
+
+
+/* =====================================================
+   الوضع الداكن - الصفحة الرئيسية
+===================================================== */
+body.dark-mode {
+    background-color: #0f0f14 !important;
+    color: #e4decb !important;
+}
+
+body.dark-mode .hero {
+    background: transparent !important;
+}
+
+body.dark-mode .home-sections,
+body.dark-mode .visitor-services,
+body.dark-mode .events-section,
+body.dark-mode section {
+    background-color: transparent !important;
+    color: #e4decb !important;
+}
+
+body.dark-mode .book-card,
+body.dark-mode .event-card,
+body.dark-mode .service-card,
+body.dark-mode .stats-container {
+    background-color: #1a1a23 !important;
+    border: 1px solid rgba(212, 175, 55, 0.2) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+    color: #e4decb !important;
+}
+
+body.dark-mode .book-card:hover,
+body.dark-mode .event-card:hover,
+body.dark-mode .service-card:hover {
+    border-color: #d4af37 !important;
+    box-shadow: 0 12px 30px rgba(212, 175, 55, 0.18) !important;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6 {
+    color: #f7f3eb !important;
+}
+
+body.dark-mode p,
+body.dark-mode span:not(.notif-badge):not(.badge):not(.nav-actions span) {
+    color: #dcd4c3 !important;
+}
+
+body.dark-mode .gold-text,
+body.dark-mode strong.gold-text {
+    color: #d4af37 !important;
+}
+
+body.dark-mode #progress-bar {
+    background-color: #ffd700 !important;
+}
+
+
+/* زر الدرجة */
+body.dark-mode [class*="grade"],
+body.dark-mode [class*="score"] {
+    background-color: #2d2d2d !important;
+    color: #ffd700 !important;
+}
+
+/* شريط النافبار نفسه */
+body.dark-mode .top-header,
+body.dark-mode nav.top-header {
+    background-color: #1f1f1f !important;
+    border-bottom: 1px solid #404040 !important;
+}
+/* =====================================================
+   الشعار البصري - الشريط العلوي
+===================================================== */
+
+.header-container > .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    margin-right: 15px;
+    margin-left: 0;
+    padding: 0;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.header-container > .logo img {
+    height: 46px;
+    max-height: 46px;
+    width: auto;
+    max-width: 160px;
+    object-fit: contain;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .header-container > .logo {
+        margin-right: 8px;
+    }
+    .header-container > .logo img {
+        height: 38px;
+        max-height: 38px;
+        max-width: 125px;
+    }
+}
+
+@media (max-width: 380px) {
+    .header-container > .logo {
+        margin-right: 4px;
+    }
+    .header-container > .logo img {
+        height: 32px;
+        max-height: 32px;
+        max-width: 100px;
+    }
+}
+/* =========================
+   Hero
+========================= */
+.hero {
+    width: 90%;
+    margin: auto;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: row-reverse;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 60px;
+
+    position: relative;
+    overflow: hidden;
+
+}
+
+/* طبقة الخلفية */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to left,
+        rgba(248, 245, 239, 0.95),
+        rgba(248, 245, 239, 0.3),
+        transparent
+    );
+
+    z-index: 0;
+}
+
+/* محتوى الـ Hero */
+.hero > * {
+    position: relative;
+    z-index: 2;
+}
+
+
+.hero-image::after{
+    bottom:0;
+    background:linear-gradient(
+        to top,
+        #a3742e,
+        transparent
+    );
+}
+
+/* زخرفة الخلفية */
+
+.hero::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-250px;
+    left:-250px;
+
+    width:700px;
+    height:700px;
+
+    background:#917746;
+
+    opacity:.08;
+
+    border-radius:50%;
+
+   filter:blur(100px);
+
+}
+.hero p,
+.hero-content p {
+    margin-bottom: 35px;   /* المسافة بين الكتابة والزرّين */
+}
+.hero .buttons,
+.hero-content .buttons {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+/*==============================
+        Hero Image
+==============================*/
+
+.hero-image{
+
+    flex:1;
+
+    display:flex;
+
+    justify-content:center;
+
+    position:relative;
+
+}
+/* ========================================
+   صورة الـ Hero
+======================================== */
+.hero-image img {
+    width: 115%;
+    max-width: 620px;
+    border-radius: 25px;
+    object-fit: cover;
+    mix-blend-mode: multiply;      /* ← أضف هذا السطر */
+    animation: float 5s ease-in-out infinite;
+}
+
+
+/* ========================================
+   تأثير صورة الـ Hero
+======================================== */
+
+.hero img {
+    filter:
+        brightness(0.9)
+        contrast(1.1)
+        drop-shadow(
+            0 30px 40px rgba(0, 0, 0, 0.25)
+        );
+
+    animation: heroImageIntro 2.5s ease-out 1;
+}
+
+
+/* ========================================
+   حركة دخول صورة خريطة سوريا
+======================================== */
+
+@keyframes heroImageIntro {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+/* ========================================
+   تدرج أطراف صورة الـ Hero
+======================================== */
+
+.hero img {
+    mask-image: linear-gradient(
+        to left,
+        transparent,
+        black 15%,
+        black 85%,
+        transparent
+    );
+
+    -webkit-mask-image: linear-gradient(
+        to left,
+        transparent,
+        black 15%,
+        black 85%,
+        transparent
+    );
+}
+
+
+/*==============================
+        Hero Content
+==============================*/
+
+.hero-content{
+
+    flex:1;
+
+    z-index:5;
+
+}
+
+.hero-content span{
+
+    color:var(--secondary);
+
+    font-size:20px;
+
+    font-weight:700;
+
+}
+
+.hero-content h1{
+
+    margin:30px 0;
+
+    font-size:72px;
+
+    line-height:1.2;
+
+    color:var(--primary);
+
+}
+
+
+.hero-content strong{
+
+    color:var(--secondary);
+
+}
+
+.hero-content p{
+
+    max-width:550px;
+
+    line-height:2;
+
+    color:var(--text);
+
+    font-size:19px;
+
+}
+.explore-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 45px;
+    width: 100%;
+    margin-top: 30px;
+    direction: rtl;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.info-item i {
+    font-size: 21px;
+    color: var(--secondary);
+}
+
+.info-item div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+}
+
+.info-item span {
+    font-size: 12px;
+    color: var(--secondary);
+}
+
+.info-item strong {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+
+}  
+/* =========================================
+   شريط الإحصائيات في أسفل الـ Hero
+========================================= */
+.stats-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 60px auto 0;
+
+    padding: 28px 30px;
+
+    background: rgba(255, 253, 247, 0.96);
+    border-radius: 18px;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;   /* توسيط العناصر */
+    align-items: center;       /* توسيط عمودي */
+
+    gap: 20px;
+
+    direction: rtl;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+
+    grid-column: 1 / -1;
+}
+.stats-container {
+    width: 100%;
+    max-width: 880px;
+
+    margin: 45px auto 0;
+
+    padding: 18px 25px;
+
+    background: rgba(255, 253, 247, 0.96);
+
+    border-radius: 18px;
+
+    display: flex;
+    flex-direction: row;
+
+    justify-content: space-between;
+    align-items: stretch;
+
+    direction: rtl;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+
+    box-sizing: border-box;
+
+
+    grid-column: 1 / -1;   /* في حال كان الـ Hero شبكة Grid */
+    flex-basis: 100%;      /* في حال كان الـ Hero مرونة Flex */
+}
+/* =========================================
+   الخط الفاصل
+========================================= */
+.stats-container .stat-item:not(:last-child)::after {
+    content: "";
+
+    position: absolute;
+
+    inset-inline-end: 0;   /* بدلاً عن left: 0 — أدق وأكثر أماناً مع RTL */
+
+    top: 10%;
+
+    width: 1px;
+    height: 80%;
+
+    background-color: #e4dccd;
+}
+
+/* =========================================
+   الأيقونة
+========================================= */
+.stats-container .stat-icon {
+    width: 42px;
+    height: 42px;
+
+    margin-bottom: 7px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    color: #b8963e;
+
+    font-size: 23px;
+}
+
+/* =========================================
+   الرقم
+========================================= */
+.stats-container .stat-number {
+    font-size: 18px;
+
+    font-weight: 700;
+
+    color: #222;
+
+    line-height: 1.3;
+
+    margin-bottom: 3px;
+}
+
+/* =========================================
+   اسم الإحصائية
+========================================= */
+.stats-container .stat-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #5c4734;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px 38px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 700;
+    transition: .35s;
+    box-sizing: border-box;
+}
+
+.gold{
+
+    background:var(--secondary);
+
+    color:white;
+
+}
+
+.gold:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 15px 35px rgba(200,155,74,.4);
+
+}
+
+.dark{
+
+    background:var(--primary);
+
+    color:white;
+
+}
+
+.dark:hover{
+
+    transform:translateY(-5px);
+
+}
+/* ========================================
+   أحدث الإصدارات + الفعاليات
+======================================== */
+
+.home-sections {
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 70px auto;
+    padding: 0 20px;
+
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+
+    gap: 35px;
+
+    direction: rtl;
+}
+
+
+/* العناوين */
+
+.section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+}
+
+.section-title h2 {
+    margin: 0;
+
+    color: var(--primary);
+
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.section-title a {
+    color: var(--secondary);
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   أحدث الإصدارات
+======================================== */
+
+.books-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 15px;
+}
+
+.book-card {
+    background: #fff;
+
+    border-radius: 14px;
+
+    padding: 12px;
+
+    text-align: center;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+
+    transition: 0.3s;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+}
+
+.book-card img {
+    width: 100%;
+    height: 190px;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+}
+
+.book-card h3 {
+    margin: 10px 0 5px;
+
+    font-size: 15px;
+
+    color: var(--primary);
+}
+
+.book-card p {
+    margin: 0 0 8px;
+
+    color: #888;
+
+    font-size: 13px;
+}
+
+.book-card span {
+    color: var(--secondary);
+
+    font-size: 14px;
+
+    font-weight: 700;
+}
+/* ========================================
+   المحاضرات والفعاليات
+======================================== */
+
+/* حاوية المحاضرات */
+.events-section {
+    width: 100%;
+    background: #fff;
+
+    padding: 25px;
+
+    border-radius: 18px;
+
+    box-shadow: 0 5px 25px rgba(231, 166, 3, 0.06);
+
+    z-index: 1 !important;
+
+    filter: none !important;
+    opacity: 1 !important;
+
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   قائمة المحاضرات
+   المحاضرات الثلاث تحت بعضها
+======================================== */
+
+.event-list {
+
+    width: 100%;
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    gap: 15px;
+
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   بطاقة المحاضرة
+   البطاقة نفسها أفقية
+======================================== */
+
+.event-card {
+
+    width: 100%;
+
+    display: flex !important;
+
+    flex-direction: row !important;
+
+    align-items: center !important;
+
+    gap: 15px;
+
+    padding: 12px;
+
+    border-bottom: 1px solid #eee;
+
+    box-sizing: border-box;
+
+    background: transparent;
+
+    min-height: 110px;
+}
+
+
+/* ========================================
+   صورة المحاضرة
+======================================== */
+
+.event-image {
+
+    width: 160px !important;
+
+    height: 110px !important;
+
+    flex: 0 0 160px !important;
+
+    object-fit: cover !important;
+
+    object-position: center;
+
+    border-radius: 12px;
+
+    display: block !important;
+
+    opacity: 1 !important;
+
+    filter: none !important;
+}
+
+
+/* ========================================
+   معلومات المحاضرة
+======================================== */
+
+.event-info {
+
+    flex: 1;
+
+    min-width: 0;
+
+    text-align: right;
+}
+
+
+/* عنوان المحاضرة */
+
+.event-info h3 {
+
+    margin: 0 0 6px;
+
+    font-size: 15px;
+
+    color: var(--primary);
+
+    line-height: 1.6;
+}
+
+
+/* وصف المحاضرة */
+
+.event-info p {
+
+    margin: 0;
+
+    font-size: 12px;
+
+    color: #888;
+
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   تاريخ المحاضرة
+======================================== */
+
+.event-date {
+
+    min-width: 55px;
+
+    flex: 0 0 55px;
+
+    text-align: center;
+
+    padding: 8px;
+
+    background: #f8f3e6;
+
+    border-radius: 10px;
+
+    box-sizing: border-box;
+}
+
+
+.event-date strong {
+
+    display: block;
+
+    font-size: 22px;
+
+    color: var(--secondary);
+}
+
+
+.event-date span {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #5c4734;
+}
+
+
+/* ========================================
+   زر الفعاليات
+======================================== */
+
+.events-btn {
+
+    display: block;
+
+    width: fit-content;
+
+    margin: 20px auto 0;
+
+    padding: 10px 20px;
+
+    background: var(--primary);
+
+    color: #fff;
+
+    text-decoration: none;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    transition: 0.3s ease;
+}
+
+
+.events-btn:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+ /* ========================================
+   خدمات الزوار
+======================================== */
+
+.visitor-services {
+    width: 100%;
+    padding: 90px 7%;
+    background: transparent;
+    direction: rtl;
+}
+
+
+/* ========================================
+   عنوان القسم
+======================================== */
+
+.services-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.services-label {
+    display: block;
+    color: #b8872f;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.services-header h2 {
+    margin: 0;
+    color: #1f160f;
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+
+/* ========================================
+   الحاوية
+======================================== */
+
+.services-container {
+    max-width: 1250px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 32px;
+}
+
+
+/* ========================================
+   البطاقات
+======================================== */
+
+.service-card {
+    min-height: 520px;
+
+    background: #ffffff;
+
+    border-radius: 22px;
+
+    padding: 48px 38px 40px;
+
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    box-shadow:
+        0 8px 30px rgba(35, 45, 55, 0.07);
+
+    border: 1px solid rgba(184, 135, 47, 0.08);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+
+/* حركة البطاقة */
+
+.service-card:hover {
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 18px 40px rgba(35, 45, 55, 0.12);
+}
+
+
+/* ========================================
+   الأيقونة
+======================================== */
+
+.service-icon {
+    width: 105px;
+    height: 105px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 35px;
+
+    background: #fffdf8;
+
+    border: 2px solid rgba(184, 135, 47, 0.18);
+
+    box-shadow:
+        0 5px 15px rgba(184, 135, 47, 0.06);
+}
+
+
+.service-icon i {
+    color: #b8872f;
+
+    font-size: 42px;
+
+    font-weight: 400;
+}
+
+
+/* ========================================
+   عنوان البطاقة
+======================================== */
+
+.service-card h3 {
+    color: #1f160f;
+    font-size: 25px;
+    font-weight: 800;
+    margin: 0 0 18px;
+    line-height: 1.4;
+}
+
+.service-card p {
+    color: #4a3828;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 2;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+
+/* ========================================
+   الزر
+======================================== */
+
+.service-btn {
+    width: 100%;
+
+    min-height: 72px;
+
+    margin-top: auto;
+
+    padding: 0 28px;
+
+    background: #c18d2d;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+.service-btn:hover {
+    background: #a97821;
+
+    transform: translateY(-3px);
+}
+
+
+.service-btn i {
+    font-size: 18px;
+
+    transition:
+        transform 0.3s ease;
+}
+
+
+.service-btn:hover i {
+    transform: translateX(-5px);
+}
+/* ========================================
+   إصلاح أيقونات خدمات الزوار
+======================================== */
+
+.service-icon i {
+    font-family: "Font Awesome 6 Free" !important;
+    font-weight: 900 !important;
+    font-style: normal !important;
+
+    color: #b8872f !important;
+    font-size: 38px !important;
+
+    display: inline-block;
+    line-height: 1;
+}
+
+/* ========================================
+   NAVBAR
+======================================== */
+
+
+.header nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header nav ul {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.header nav ul li {
+    list-style: none;
+}
+
+.header nav ul li a {
+    text-decoration: none;
+    color: #4b3827;
+    font-family: "Cairo", sans-serif;
+    font-weight: 600;
+}
+/* =====================================================
+   ✨ طبقة الحركة المضافة — معرض الكتاب الدمشقي
+   (هذه الإضافات تعمل مع التعديلات الجديدة في index.html)
+   ===================================================== */
+
+/* 1) شريط تقدم القراءة أعلى الصفحة */
+#progress-bar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 4px;
+    width: 0;
+    z-index: 9999;
+    background: linear-gradient(90deg, #C89B4A, #f3d789);
+    box-shadow: 0 1px 8px rgba(200, 155, 74, 0.45);
+    transition: width 0.1s linear;
+}
+
+/* 2) تفاعل الهيدر عند التمرير (يضيف ظل عند النزول) */
+.header {
+    transition: box-shadow 0.35s ease,
+                backdrop-filter 0.35s ease,
+                background-color 0.35s ease;
+}
+
+.header.scrolled {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* 3) لمعان ذهبي متحرك على نص "وتستمر المعرفة" */
+.gold-text {
+    background: linear-gradient(90deg, #a97c1f, #f3d789, #C89B4A, #f3d789, #a97c1f);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: shine 5s linear infinite;
+}
+
+@keyframes shine {
+    to { background-position: 200% center; }
+}
+
+/* 4) صعود سطور العنوان تباعاً عند التحميل */
+.hero-content h1 .line {
+    display: block;
+    opacity: 0;
+    transform: translateY(35px);
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
+.hero-content h1 .line:nth-child(2) {
+    animation-delay: 0.25s;
+}
+
+@keyframes rise {
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* 5) تأثير hover محسّن لبطاقات الكتب (ظل أعمق) */
+.book-card:hover {
+    box-shadow: 0 22px 45px rgba(0, 0, 0, 0.15);
+}
+
+.book-card img {
+    transition: transform 0.6s ease;
+}
+
+.book-card:hover img {
+    transform: scale(1.07) rotate(-1.5deg);
+}
+
+/* 6) لمعان يعبر الأزرار الذهبية والداكنة عند المرور */
+.btn-shine {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        120deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.55) 50%,
+        transparent 70%
+    );
+    transform: translateX(-130%);
+    transition: transform 0.7s ease;
+    pointer-events: none;
+}
+
+.btn-shine:hover::after {
+    transform: translateX(130%);
+}
+
+/* 7) تحسين حركة بطاقات الخدمات والفعاليات */
+.event-card,
+.service-card {
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease,
+                border-color 0.4s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.10);
+}
+
+/* 8) انتقال ناعم بين الوضع الفاتح والداكن */
+body,
+.header,
+section,
+.book-card,
+.event-card,
+.service-card,
+.events-section,
+.stats-container {
+    transition: background-color 0.4s ease,
+                color 0.4s ease,
+                border-color 0.4s ease;
+}
+
+/* 9) احترام المستخدمين الذين يفضّلون تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    html { scroll-behavior: auto; }
+
+    #progress-bar { display: none; }
+}
+/* ===== إصلاح: إظهار صورة الهيرو من جديد ===== */
+
+/* إلغاء القناع من على صورة الهيرو فقط */
+.hero-image .hero-img {
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+    
+    /* إعادة الفلاتر الأصلية بوضوح */
+    filter: brightness(1) contrast(1.05) drop-shadow(0 35px 45px rgba(0, 0, 0, 0.25)) !important;
+    
+    /* التأكد من ظهور الصورة بحجم مناسب */
+    width: 100%;
+    max-width: 620px;
+    height: auto;
+    min-height: 400px;
+    display: block;
+    object-fit: contain;
+}
+
+/* إصلاح ترتيب stats-container داخل flex */
+.stats-container {
+    flex-basis: 100% !important;
+    width: 100% !important;
+    order: 3; /* ترتيب ظهور الإحصائيات في الأسفل */
+}
+
+/* التأكد أن الـ hero يحتوي على العناصر بشكل صحيح */
+.hero {
+    flex-wrap: wrap;
+}
+
+.hero-image,
+.hero-content {
+    flex: 1;
+    min-width: 300px;
+}
+
+/* إعادة حجم ولون العنوان (كما ذكرنا سابقاً) */
+.hero-content h1 .line {
+    font-size: inherit;
+    color: inherit;
+    font-weight: inherit;
+}
+
+.hero-content h1 .line strong {
+    font-weight: 800;
+}
+/* =====================================================
+   ANIMATIONS
+   جميع حركات المشروع
+===================================================== */
+
+
+/* الحالة الابتدائية */
+
+.hero-content,
+.hero-image,
+.info-item,
+.stat-item,
+.section-title,
+.book-card,
+.event-card,
+.section-heading,
+.service-card,
+.events-btn {
+
+    opacity: 0;
+    
+    transform: translateY(50px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(.25,.8,.25,1);
+
+}
+
+
+/* الحالة النهائية */
+
+.animation-show {
+
+    opacity: 1;
+
+    transform:
+        translateY(0);
+
+}
+
+
+/* =====================================================
+   حركة الصورة
+===================================================== */
+
+.hero-image {
+
+    transform:
+        translateX(-60px);
+
+}
+
+.hero-image.animation-show {
+
+    transform:
+        translateX(0);
+
+}
+
+
+/* =====================================================
+   حركة عناصر المعلومات
+===================================================== */
+
+.info-item {
+
+    transform:
+        translateY(30px);
+
+}
+
+
+/* =====================================================
+   حركة الإحصائيات
+===================================================== */
+
+.stat-item {
+
+    transform:
+        scale(0.85);
+
+}
+
+.stat-item.animation-show {
+
+    transform:
+        scale(1);
+
+}
+
+
+/* =====================================================
+   حركة بطاقات الكتب
+===================================================== */
+
+.book-card {
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease,
+        box-shadow 0.3s ease;
+
+}
+
+.book-card.animation-show {
+
+    transform:
+        translateY(0);
+
+}
+
+
+/* حركة الكتاب عند الماوس */
+
+.book-card.book-card-hover {
+
+    transform:
+        perspective(900px)
+        rotateX(var(--rotate-x))
+        rotateY(var(--rotate-y))
+        translateY(-8px);
+
+}
+
+
+/* =====================================================
+   حركة بطاقات الفعاليات
+===================================================== */
+
+.event-card {
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease,
+        box-shadow 0.3s ease;
+
+}
+
+.event-card:hover {
+
+    transform:
+        translateY(-8px);
+
+}
+
+
+/* =====================================================
+   حركة خدمات الزوار
+===================================================== */
+
+.service-card {
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease,
+        box-shadow 0.3s ease;
+
+}
+
+.service-card:hover {
+
+    transform:
+        translateY(-10px);
+
+}
+
+
+/* ========================================
+   SERVICE BUTTONS
+======================================== */
+
+.service-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-width: 170px;
+    padding: 12px 20px;
+    margin-top: 20px;
+
+    background: #b58b45;
+    color: #ffffff;
+
+    text-decoration: none;
+
+    border: none;
+    border-radius: 12px;
+
+    font-family: "Cairo", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.service-btn i {
+    font-size: 13px;
+    transition: transform 0.3s ease;
+}
+
+.service-btn:hover {
+    background: #4b3827;
+    color: #ffffff;
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 20px rgba(47, 93, 70, 0.18);
+}
+
+.service-btn:hover i {
+    transform: translateX(-5px);
+}
+
+.service-btn:visited {
+    color: #ffffff;
+}
+
+/* =====================================================
+   تأخير العناصر
+===================================================== */
+
+.stat-item:nth-child(2),
+.book-card:nth-child(2),
+.event-card:nth-child(2),
+.service-card:nth-child(2) {
+
+    transition-delay:
+        0.1s;
+
+}
+
+
+.stat-item:nth-child(3),
+.book-card:nth-child(3),
+.event-card:nth-child(3),
+.service-card:nth-child(3) {
+
+    transition-delay:
+        0.2s;
+
+}
+
+
+.stat-item:nth-child(4),
+.book-card:nth-child(4),
+.service-card:nth-child(4) {
+
+    transition-delay:
+        0.3s;
+
+}
+
+
+.stat-item:nth-child(5) {
+
+    transition-delay:
+        0.4s;
+
+}
+
+
+/* =====================================================
+   حركة الأزرار
+===================================================== */
+
+.btn,
+.events-btn,
+.more-btn {
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+
+}
+
+.btn:hover,
+.events-btn:hover,
+.more-btn:hover {
+
+    transform:
+        translateY(-3px);
+
+}
+
+
+/* =====================================================
+   شريط التقدم
+===================================================== */
+
+#progress-bar {
+
+    transition:
+        width 0.1s linear;
+
+}
+/* دمج الصورة مع الخلفية */
+.hero img {
+    mix-blend-mode: multiply;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+.lang-switcher { display: flex; gap: 6px; margin-inline-start: 12px; }
+.lang-btn {
+  padding: 6px 12px; border: none; border-radius: 8px;
+  background: #2c3e50; color: #fff; cursor: pointer; font-weight: bold;
+}
+.lang-btn.active { background: #c9a227; } /* نفس اللون الذهبي في موقعك */
+
+
+/* ===== شعار الموقع ===== */
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.logo{width:56px;height:56px;flex:none}
+.brand-text{display:flex;flex-direction:column;line-height:1.35}
+.brand-text strong{color:#F7F1E1;font-size:26px;font-weight:800}
+.brand-text small{color:#E3D9BE;font-size:14px;font-weight:700}
+.brand-text strong{ font-family:"Noto Kufi Arabic", sans-serif !important; }
+.brand-text strong{ color:#4b3827 !important; font-size:26px !important; font-weight:900 !important; }
+.brand-text small{ color:#B9892E !important; font-weight:700 !important; }
+ 
+
+/* =====================================================
+   شريط التنقل الموحد - يتم التحكم به عبر css/navbar.css
+===================================================== */
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.main-footer {
+    width: 100%;
+    background: #0c0a15;
+    border-top: 1px solid rgba(162, 118, 34, 0.25);
+    margin-top: 80px;
+    direction: rtl;
+}
+
+
+/* =====================================================
+   CONTAINER
+===================================================== */
+
+.footer-container {
+
+    width: min(1150px, 92%);
+
+    margin: 0 auto;
+
+    padding: 55px 0;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 90px;
+}
+
+
+/* =====================================================
+   BRAND - الشعار
+===================================================== */
+
+.footer-brand {
+
+    text-align: center;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+/* صورة الشعار */
+
+.footer-logo {
+
+    width: 120px;
+    height: 120px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 18px;
+}
+
+
+.footer-logo img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+}
+
+
+/* اسم المعرض */
+
+.footer-brand h2 {
+
+    margin: 0;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    color: #99883a;
+
+    line-height: 1.5;
+}
+
+
+/* العنوان الفرعي */
+
+.footer-subtitle {
+
+    margin-top: 3px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #b58a38;
+}
+
+
+/* وصف المعرض */
+
+.footer-brand p {
+
+    max-width: 430px;
+
+    margin: 15px auto 0;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 2;
+
+    color: #ad9630;
+
+}
+
+
+/* =====================================================
+   CONTACT - تواصل معنا
+===================================================== */
+
+.footer-contact {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    text-align: right;
+}
+
+
+/* العنوان */
+
+.footer-contact h3 {
+
+    position: relative;
+
+    margin: 0 0 10px;
+
+    padding-bottom: 8px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 23px;
+
+    font-weight: 800;
+
+    color: #6d4b1b;
+}
+
+
+/* الخط الذهبي */
+
+.footer-contact h3::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+
+    bottom: 0;
+
+    width: 55px;
+
+    height: 3px;
+
+    background: #b58a38;
+
+    border-radius: 20px;
+}
+
+
+/* النص */
+
+.contact-description {
+
+    margin: 0 0 18px;
+
+    max-width: 420px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+    color: #7e5e27;
+}
+
+
+/* =====================================================
+   CONTACT ITEMS
+===================================================== */
+
+.contact-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 12px;
+
+    text-decoration: none;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #878c8c;
+
+    transition: 0.3s ease;
+}
+
+
+.contact-item:hover {
+
+    color: #b58a38;
+
+    transform: translateX(-4px);
+}
+
+
+/* أيقونة البريد والهاتف */
+
+.contact-icon {
+
+    width: 38px;
+
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(144, 142, 139, 0.12);
+
+    color: #b58a38;
+
+    font-size: 15px;
+
+    transition: 0.3s ease;
+}
+
+
+.contact-item:hover .contact-icon {
+
+    background: #b58a38;
+
+    color: #fff;
+}
+
+
+/* =====================================================
+   SOCIAL MEDIA
+===================================================== */
+
+.footer-social {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 15px;
+
+    flex-wrap: wrap;
+}
+
+
+.footer-social-item {
+
+    min-width: 40px;
+
+    height: 40px;
+
+    padding: 0 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    border: 1px solid rgba(181, 138, 56, 0.28);
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.45);
+
+    color: #151313;
+
+    text-decoration: none;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+}
+
+
+.footer-social-item i {
+
+    font-size: 15px;
+
+    color: #b58a38;
+
+    transition: 0.3s ease;
+}
+
+
+.footer-social-item:hover {
+
+    background: #b58a38;
+
+    color: #fff;
+
+    border-color: #b58a38;
+
+    transform: translateY(-3px);
+}
+
+
+.footer-social-item:hover i {
+
+    color: #fff;
+}
+
+
+/* =====================================================
+   FOOTER BOTTOM
+===================================================== */
+
+.footer-bottom {
+
+    width: 100%;
+
+    border-top: 1px solid rgba(180, 124, 20, 0.18);
+
+    padding: 18px 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: (183, 139, 7, 0.25);
+}
+
+
+/* الحقوق */
+
+.copyright {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 12px;
+
+    color: #090606;
+
+    text-align: center;
+}
+
+
+.copyright-separator {
+
+    color: #b58a38;
+
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   RESPONSIVE - TABLET
+===================================================== */
+
+@media (max-width: 850px) {
+
+    .footer-container {
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 40px;
+
+        padding: 45px 0;
+    }
+
+
+    .footer-brand h2 {
+
+        font-size: 22px;
+    }
+
+
+    .footer-brand p {
+
+        font-size: 13px;
+    }
+
+
+    .footer-contact h3 {
+
+        font-size: 21px;
+    }
+
+}
+
+
+/* =====================================================
+   RESPONSIVE - MOBILE
+===================================================== */
+
+@media (max-width: 650px) {
+
+    .footer-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+
+        padding: 45px 20px;
+    }
+
+
+    .footer-brand {
+
+        order: 1;
+    }
+
+
+    .footer-contact {
+
+        order: 2;
+
+        align-items: center;
+
+        text-align: center;
+    }
+
+
+    .footer-contact h3::after {
+
+        right: 50%;
+
+        transform: translateX(50%);
+    }
+
+
+    .contact-description {
+
+        text-align: center;
+    }
+
+
+    .contact-item {
+
+        justify-content: center;
+    }
+
+
+    .footer-social {
+
+        justify-content: center;
+    }
+
+
+    .footer-logo {
+
+        width: 105px;
+
+        height: 105px;
+    }
+
+
+    .footer-brand h2 {
+
+        font-size: 21px;
+    }
+
+
+    .footer-bottom {
+
+        padding: 16px 12px;
+    }
+
+
+    .copyright {
+
+        font-size: 11px;
+
+        gap: 7px;
+    }
+
+}
+
+/* =====================================================
+   FINAL FIX
+   إصلاح ارتفاع الـ Hero + شعار الصورة + المحاضرات
+===================================================== */
+
+
+/* =====================================================
+   1. تثبيت بداية الصفحة أسفل الهيدر
+===================================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding-top: 90px !important;
+}
+
+
+/* =====================================================
+   2. إصلاح الـ HERO
+===================================================== */
+
+.hero {
+    width: 90%;
+    max-width: 1400px;
+
+    min-height: auto !important;
+
+    margin: 0 auto !important;
+
+    padding-top: 45px !important;
+    padding-bottom: 60px !important;
+
+    display: flex;
+
+    flex-direction: row-reverse;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 40px;
+
+    position: relative;
+}
+
+
+/* =====================================================
+   3. رفع الصورة والشعار بصريًا بدون رفع الصفحة
+===================================================== */
+
+.hero-image {
+    flex: 1 1 48%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    transform: translateY(-20px);
+}
+
+
+/* صورة الواجهة */
+
+.hero-image img,
+.hero-image .hero-img {
+
+    width: 100% !important;
+
+    max-width: 620px !important;
+
+    height: auto !important;
+
+    min-height: 0 !important;
+
+    object-fit: contain !important;
+
+    display: block;
+
+    margin: 0 auto;
+
+}
+
+
+/* =====================================================
+   4. محتوى النص
+===================================================== */
+
+.hero-content {
+
+    flex: 1 1 45%;
+
+    position: relative;
+
+    z-index: 5;
+
+    transform: translateY(-15px);
+}
+
+
+/* العنوان */
+
+.hero-content h1 {
+
+    margin-top: 15px !important;
+
+    margin-bottom: 25px !important;
+
+}
+
+
+/* النص */
+
+.hero-content p {
+
+    margin-top: 0;
+
+    margin-bottom: 30px !important;
+
+}
+
+
+/* =====================================================
+   5. الإحصائيات تبقى أسفل الـ Hero
+===================================================== */
+
+.stats-container {
+    width: 100% !important;
+    max-width: 900px !important;
+    flex-basis: 100% !important;
+    order: 3;
+    margin: 10px auto 0 !important;
+}
+
+/* =====================================================
+   6. التجاوب الكامل للأقسام الرئيسية (Home Sections Responsive)
+===================================================== */
+
+@media (max-width: 992px) {
+    .home-sections {
+        grid-template-columns: 1fr !important;
+        gap: 40px !important;
+        padding: 0 16px !important;
+        margin: 45px auto !important;
+    }
+
+    .books-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 16px !important;
+    }
+
+    .book-card {
+        padding: 12px !important;
+        min-width: 0 !important;
+    }
+
+    .book-card img {
+        height: 180px !important;
+        object-fit: contain !important;
+        background: #faf7f2 !important;
+    }
+
+    .services-container {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 16px !important;
+    }
+
+    .stats-container {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 12px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        padding: 30px 14px 40px !important;
+    }
+
+    .hero-content h1 {
+        font-size: 32px !important;
+        text-align: center !important;
+    }
+
+    .hero-content p {
+        font-size: 14px !important;
+        text-align: center !important;
+        margin-bottom: 22px !important;
+    }
+
+    .hero .buttons,
+    .hero-content .buttons {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        gap: 12px !important;
+        margin-bottom: 25px !important;
+    }
+
+    .hero .buttons .btn,
+    .hero-content .buttons .btn,
+    .hero-content .buttons a {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 52px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        margin: 0 !important;
+        padding: 14px 20px !important;
+        border-radius: 14px !important;
+        font-size: 16px !important;
+        font-weight: 700 !important;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+    }
+
+    .explore-info {
+        flex-direction: column !important;
+        gap: 10px !important;
+        width: 100% !important;
+    }
+
+    .info-item {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        padding: 12px 16px !important;
+        border-radius: 12px !important;
+    }
+
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+        padding: 15px !important;
+    }
+
+    .stats-container .stat-item::after {
+        display: none !important;
+    }
+
+    .books-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .book-card {
+        padding: 8px !important;
+    }
+
+    .book-card img {
+        height: 140px !important;
+    }
+
+    .book-card h3 {
+        font-size: 13px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+
+    .book-card p {
+        font-size: 11.5px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+
+    .event-card {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 10px !important;
+        padding: 10px 0 !important;
+    }
+
+    .event-image {
+        width: 75px !important;
+        height: 70px !important;
+        flex: 0 0 75px !important;
+        min-width: 75px !important;
+        border-radius: 8px !important;
+        object-fit: cover !important;
+    }
+
+    .event-date {
+        min-width: 42px !important;
+        flex: 0 0 42px !important;
+        padding: 4px !important;
+        font-size: 11px !important;
+    }
+
+    .event-date strong {
+        font-size: 14px !important;
+    }
+
+    .event-info h3 {
+        font-size: 13px !important;
+        line-height: 1.4 !important;
+    }
+
+    .event-info .event-doctor,
+    .event-info p {
+        font-size: 11px !important;
+    }
+
+    .services-container {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+    }
+
+    .visitor-services {
+        padding: 35px 14px !important;
+    }
+}

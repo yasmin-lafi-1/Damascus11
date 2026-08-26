@@ -1,0 +1,934 @@
+/* ========================================
+   GENERAL
+======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: "Cairo", sans-serif;
+    background: #fbf8f2;
+    color: #1f160f;
+}
+/* ========================================
+   AUTHORS SECTION
+======================================== */
+.authors-section {
+    width: 100%;
+    padding: 90px 7%;
+}
+.authors-container {
+    max-width: 1250px;
+    margin: auto;
+}
+/* ========================================
+   HEADING
+======================================== */
+.authors-heading {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 55px;
+}
+.section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #a87928;
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+.authors-heading h1 {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 15px;
+    color: #1f160f;
+}
+.authors-heading h1 span {
+    color: #a87928;
+}
+.authors-heading p {
+    color: #4a3828;
+    line-height: 1.9;
+    font-size: 16px;
+    font-weight: 500;
+}
+/* ========================================
+   AUTHORS GRID
+======================================== */
+.authors-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+/* ========================================
+   AUTHOR CARD
+======================================== */
+.author-card {
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #e5dcd0;
+    box-shadow: 0 6px 20px rgba(60, 45, 25, 0.06);
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+.author-card:hover {
+    transform: translateY(-8px);
+    box-shadow:
+        0 18px 38px rgba(60, 45, 25, 0.12);
+}
+/* ========================================
+   AUTHOR IMAGE
+======================================== */
+.author-image {
+    position: relative;
+    height: 320px;
+    overflow: hidden;
+    background: #f0e9df;
+}
+.author-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.4s ease;
+}
+.author-card:hover .author-image img {
+    transform: scale(1.04);
+}
+.author-category {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #ffffff;
+    color: #8f6723;
+    border: 1px solid #e5dcd0;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 12.5px;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+/* ========================================
+   AUTHOR INFO
+======================================== */
+.author-info {
+    padding: 24px;
+}
+.author-info h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #1f160f;
+    margin-bottom: 8px;
+}
+.author-specialty {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #a87928;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+.author-description {
+    color: #4a3828;
+    font-size: 14.5px;
+    line-height: 1.9;
+    min-height: 80px;
+    font-weight: 500;
+}
+/* ========================================
+   BUTTON
+======================================== */
+.author-btn {
+    width: 100%;
+    border: none;
+    background: linear-gradient(135deg, #a87928, #7d5718);
+    color: #ffffff;
+    padding: 13px 18px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+    box-shadow: 0 4px 12px rgba(168, 121, 40, 0.25);
+    transition: 0.3s ease;
+}
+.author-btn:hover {
+    background: linear-gradient(135deg, #ba8932, #8f641e);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(168, 121, 40, 0.35);
+}
+/* ========================================
+   MODAL
+======================================== */
+.author-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.author-modal.active {
+    display: flex;
+}
+.modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(25, 35, 30, 0.7);
+    backdrop-filter: blur(5px);
+}
+/* ========================================
+   MODAL CONTENT
+======================================== */
+.author-modal-content {
+    position: relative;
+    z-index: 2;
+    width: min(850px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 25px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 30px;
+    padding: 30px;
+}
+/* ========================================
+   CLOSE BUTTON
+======================================== */
+.close-modal {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: #f3f1ec;
+    color: #333;
+    cursor: pointer;
+    font-size: 17px;
+    z-index: 5;
+    transition: 0.3s ease;
+}
+.close-modal:hover {
+    background: #4b3827;
+    color: #ffffff;
+}
+/* ========================================
+   MODAL IMAGE
+======================================== */
+.modal-author-image {
+    height: 350px;
+    border-radius: 18px;
+    overflow: hidden;
+}
+.modal-author-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+/* ========================================
+   MODAL INFO
+======================================== */
+.modal-author-info {
+    padding: 10px 0;
+}
+.modal-author-info > span {
+    display: inline-block;
+    background: #eef3ef;
+    color: #4b3827;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+.modal-author-info h2 {
+    font-size: 30px;
+    margin-bottom: 7px;
+}
+.modal-specialty {
+    color: #b58b45;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+.modal-author-info > p:not(.modal-specialty) {
+    color: #666;
+    line-height: 2;
+    font-size: 14px;
+}
+/* ========================================
+   BOOKS & EVENTS
+======================================== */
+.author-books,
+.author-events {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+.author-books h3,
+.author-events h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #4b3827;
+}
+.author-books ul {
+    list-style: none;
+}
+.author-books li {
+    position: relative;
+    padding-right: 18px;
+    margin-bottom: 8px;
+    color: #666;
+    font-size: 14px;
+}
+.author-books li::before {
+    content: "•";
+    position: absolute;
+    right: 0;
+    color: #b58b45;
+    font-size: 20px;
+}
+.author-events p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* ========================================
+   AUTHOR CARD ANIMATION
+======================================== */
+
+.author-card {
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.author-card:hover {
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.10);
+}
+
+
+/* ========================================
+   AUTHOR IMAGE ANIMATION
+======================================== */
+
+.author-image {
+    overflow: hidden;
+}
+
+.author-image img {
+    width: 100%;
+    display: block;
+
+    transition:
+        transform 0.6s ease;
+}
+
+.author-card:hover .author-image img {
+    transform: scale(1.05);
+}
+
+
+/* ========================================
+   AUTHOR BUTTON ANIMATION
+======================================== */
+
+.author-btn {
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.author-btn:hover {
+    transform: translateX(-4px);
+}
+.author-card {
+    opacity: 0;
+    transform: translateY(40px);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+.author-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.main-footer {
+    width: 100%;
+    background: #0c0a15;
+    border-top: 1px solid rgba(162, 118, 34, 0.25);
+    margin-top: 80px;
+    direction: rtl;
+}
+
+
+/* =====================================================
+   CONTAINER
+===================================================== */
+
+.footer-container {
+
+    width: min(1150px, 92%);
+
+    margin: 0 auto;
+
+    padding: 55px 0;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 90px;
+}
+
+
+/* =====================================================
+   BRAND - الشعار
+===================================================== */
+
+.footer-brand {
+
+    text-align: center;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+/* صورة الشعار */
+
+.footer-logo {
+
+    width: 120px;
+    height: 120px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 18px;
+}
+
+
+.footer-logo img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+}
+
+
+/* اسم المعرض */
+
+.footer-brand h2 {
+
+    margin: 0;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    color: #99883a;
+
+    line-height: 1.5;
+}
+
+
+/* العنوان الفرعي */
+
+.footer-subtitle {
+
+    margin-top: 3px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #b58a38;
+}
+
+
+/* وصف المعرض */
+
+.footer-brand p {
+
+    max-width: 430px;
+
+    margin: 15px auto 0;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 2;
+
+    color: #ad9630;
+
+}
+
+
+/* =====================================================
+   CONTACT - تواصل معنا
+===================================================== */
+
+.footer-contact {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    text-align: right;
+}
+
+
+/* العنوان */
+
+.footer-contact h3 {
+
+    position: relative;
+
+    margin: 0 0 10px;
+
+    padding-bottom: 8px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 23px;
+
+    font-weight: 800;
+
+    color: #6d4b1b;
+}
+
+
+/* الخط الذهبي */
+
+.footer-contact h3::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+
+    bottom: 0;
+
+    width: 55px;
+
+    height: 3px;
+
+    background: #b58a38;
+
+    border-radius: 20px;
+}
+
+
+/* النص */
+
+.contact-description {
+
+    margin: 0 0 18px;
+
+    max-width: 420px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+    color: #7e5e27;
+}
+
+
+/* =====================================================
+   CONTACT ITEMS
+===================================================== */
+
+.contact-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 12px;
+
+    text-decoration: none;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #878c8c;
+
+    transition: 0.3s ease;
+}
+
+
+.contact-item:hover {
+
+    color: #b58a38;
+
+    transform: translateX(-4px);
+}
+
+
+/* أيقونة البريد والهاتف */
+
+.contact-icon {
+
+    width: 38px;
+
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(144, 142, 139, 0.12);
+
+    color: #b58a38;
+
+    font-size: 15px;
+
+    transition: 0.3s ease;
+}
+
+
+.contact-item:hover .contact-icon {
+
+    background: #b58a38;
+
+    color: #fff;
+}
+
+
+/* =====================================================
+   SOCIAL MEDIA
+===================================================== */
+
+.footer-social {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 15px;
+
+    flex-wrap: wrap;
+}
+
+
+.footer-social-item {
+
+    min-width: 40px;
+
+    height: 40px;
+
+    padding: 0 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    border: 1px solid rgba(181, 138, 56, 0.28);
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.45);
+
+    color: #151313;
+
+    text-decoration: none;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+}
+
+
+.footer-social-item i {
+
+    font-size: 15px;
+
+    color: #b58a38;
+
+    transition: 0.3s ease;
+}
+
+
+.footer-social-item:hover {
+
+    background: #b58a38;
+
+    color: #fff;
+
+    border-color: #b58a38;
+
+    transform: translateY(-3px);
+}
+
+
+.footer-social-item:hover i {
+
+    color: #fff;
+}
+
+
+/* =====================================================
+   FOOTER BOTTOM
+===================================================== */
+
+.footer-bottom {
+
+    width: 100%;
+
+    border-top: 1px solid rgba(180, 124, 20, 0.18);
+
+    padding: 18px 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: (183, 139, 7, 0.25);
+}
+
+
+/* الحقوق */
+
+.copyright {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 12px;
+
+    color: #090606;
+
+    text-align: center;
+}
+
+
+.copyright-separator {
+
+    color: #b58a38;
+
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   RESPONSIVE - TABLET & MOBILE
+===================================================== */
+
+@media (max-width: 992px) {
+    .authors-section {
+        padding: 50px 5%;
+    }
+
+    .authors-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+    }
+}
+
+@media (max-width: 650px) {
+    .authors-section {
+        padding: 25px 14px 45px !important;
+    }
+
+    .authors-heading h1 {
+        font-size: 26px !important;
+    }
+
+    .authors-heading p {
+        font-size: 13.5px !important;
+        line-height: 1.7 !important;
+    }
+
+    .authors-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+    }
+
+    .author-card {
+        border-radius: 18px !important;
+        box-shadow: 0 4px 18px rgba(60, 45, 25, 0.08) !important;
+    }
+
+    .author-image {
+        height: 320px !important;
+    }
+
+    .author-image img {
+        object-fit: cover !important;
+        object-position: top center !important;
+    }
+
+    .author-info {
+        padding: 20px 16px !important;
+    }
+
+    .author-info h2 {
+        font-size: 20px !important;
+        margin-bottom: 6px !important;
+    }
+
+    .author-specialty {
+        font-size: 13px !important;
+        margin-bottom: 10px !important;
+    }
+
+    .author-description {
+        min-height: auto !important;
+        font-size: 13.5px !important;
+        line-height: 1.7 !important;
+    }
+
+    .author-btn {
+        padding: 11px 16px !important;
+        font-size: 14px !important;
+        margin-top: 14px !important;
+    }
+
+    .author-modal-content {
+        grid-template-columns: 1fr !important;
+        padding: 20px !important;
+        gap: 16px !important;
+    }
+
+    .modal-author-image {
+        height: 240px !important;
+    }
+
+    .modal-author-image img {
+        object-position: top center !important;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding: 45px 20px;
+    }
+
+    .footer-brand {
+        order: 1;
+    }
+
+    .footer-contact {
+        order: 2;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-contact h3::after {
+        right: 50%;
+        transform: translateX(50%);
+    }
+
+    .contact-description {
+        text-align: center;
+    }
+
+    .contact-item {
+        justify-content: center;
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+
+    .footer-logo {
+        width: 105px;
+        height: 105px;
+    }
+
+    .footer-brand h2 {
+        font-size: 21px;
+    }
+
+    .footer-bottom {
+        padding: 16px 12px;
+    }
+
+    .copyright {
+        font-size: 11px;
+        gap: 7px;
+    }
+}

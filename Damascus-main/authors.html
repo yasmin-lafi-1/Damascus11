@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>المؤلفون | معرض دمشق الدولي للكتاب</title>
+
+
+    <!-- ========================================
+         GOOGLE FONT
+    ========================================= -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+
+    <!-- ========================================
+         FONT AWESOME
+    ========================================= -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+    <!-- ========================================
+         AUTHORS CSS
+    ========================================= -->
+
+    <link rel="stylesheet" href="css/authors.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         HEADER / NAVBAR (شريط التنقل الموحد الاحترافي)
+    ====================================================== -->
+    <nav class="top-header">
+        <div class="header-container">
+            <!-- الشعار -->
+            <a href="index.html" class="logo" title="معرض الكتاب الدمشقي">
+                <img src="images/logo.png" alt="شعار معرض الكتاب الدمشقي">
+            </a>
+
+            <!-- عناصر الشريط وأزرار التنقل -->
+            <div class="nav-actions">
+                <!-- قائمة اللغات -->
+                <div class="language-selector" id="languageSelector">
+                    <button type="button" class="language-btn" id="languageBtn" aria-label="تغيير اللغة">
+                        <i class="fa-solid fa-globe"></i>
+                        <span id="currentLanguage">العربية</span>
+                        <i class="fa-solid fa-chevron-down arrow"></i>
+                    </button>
+                    <div class="language-menu" id="languageMenu">
+                        <button type="button" class="language-option active" data-lang="ar">
+                            <span>العربية</span>
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+                        <button type="button" class="language-option" data-lang="en">
+                            <span>English</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- الرئيسية -->
+                <a href="index.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-house"></i>
+                    <span data-i18n="nav_home">الرئيسية</span>
+                </a>
+
+                <!-- الكتب -->
+                <a href="books.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-book"></i>
+                    <span data-i18n="nav_books">الكتب</span>
+                </a>
+
+                <!-- الفعاليات -->
+                <a href="events.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span data-i18n="nav_events">الفعاليات</span>
+                </a>
+
+                <!-- اسأل المثقف -->
+                <a href="culture-quiz.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-brain"></i>
+                    <span data-i18n="nav_quiz">اسأل المثقف</span>
+                </a>
+
+                <!-- الوضع الداكن -->
+                <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="تبديل الوضع">
+                    <i class="fa-solid fa-moon"></i>
+                    <span data-i18n="dark">داكن</span>
+                </button>
+
+                <!-- الإشعارات -->
+                <a href="notifications.html" class="notification-link" aria-label="الإشعارات">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="notificationCount" class="notif-badge">0</span>
+                </a>
+
+                <!-- زر القائمة للجوال -->
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- القائمة الجانبية للشاشات الصغيرة -->
+        <div class="mobile-nav-drawer" id="mobileNavDrawer">
+            <a href="index.html" class="mobile-nav-item"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">الرئيسية</span></a>
+            <a href="books.html" class="mobile-nav-item"><i class="fa-solid fa-book"></i> <span data-i18n="nav_books">الكتب</span></a>
+            <a href="events.html" class="mobile-nav-item"><i class="fa-solid fa-calendar-days"></i> <span data-i18n="nav_events">الفعاليات</span></a>
+            <a href="culture-quiz.html" class="mobile-nav-item"><i class="fa-solid fa-brain"></i> <span data-i18n="nav_quiz">اسأل المثقف</span></a>
+            <a href="services.html" class="mobile-nav-item"><i class="fa-solid fa-concierge-bell"></i> <span data-i18n="nav_services">خدمات الزوار</span></a>
+            <a href="dalil.html" class="mobile-nav-item"><i class="fa-solid fa-map-location-dot"></i> <span data-i18n="nav_map">دليل المعرض</span></a>
+            <a href="authors.html" class="mobile-nav-item"><i class="fa-solid fa-feather"></i> <span data-i18n="nav_authors">المؤلفون</span></a>
+            <a href="booking.html" class="mobile-nav-item"><i class="fa-solid fa-ticket"></i> <span data-i18n="nav_booking">حجز تذكرة</span></a>
+        </div>
+    </nav>
+
+    <!-- ========================================
+         AUTHORS SECTION
+    ========================================= -->
+
+    <section class="authors-section"
+             id="authors">
+
+
+        <div class="authors-container">
+
+
+            <!-- ====================================
+                 العنوان
+            ===================================== -->
+
+            <div class="authors-heading">
+
+                <span class="section-label" data-i18n="authors_label">
+
+                    <i class="fa-solid fa-pen-nib"></i>
+
+                    ضيوف الكلمة
+
+                </span>
+
+
+                <h1>
+
+                    <span data-i18n="authors_meet">تعرّف على</span>
+
+                    <span data-i18n="authors_title_highlight">المؤلفين</span>
+
+                </h1>
+
+
+                <p data-i18n="authors_hero_desc">
+
+                    اكتشف نخبة من المؤلفين والكتّاب المشاركين
+                    في معرض دمشق الدولي للكتاب، وتعرّف على
+                    أعمالهم وإصداراتهم.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- ====================================
+                 بطاقات المؤلفين
+            ===================================== -->
+
+            <div class="authors-grid">
+
+
+                <!-- ==================================
+                     المؤلف الأول
+                =================================== -->
+
+                <article class="author-card">
+
+                    <div class="author-image">
+
+                        <img src="images/book/author1.jpg"
+                             alt="ادهم شرقاوي">
+
+                        <span class="author-category">
+                            أدب
+                        </span>
+
+                    </div>
+
+
+                    <div class="author-info">
+
+                        <h2>
+                           ادهم شرقاوي
+                        </h2>
+
+
+                        <p class="author-specialty">
+
+                            <i class="fa-solid fa-book-open"></i>
+
+                            كاتب وروائي
+
+                        </p>
+
+
+                        <p class="author-description">
+
+                            كاتب وروائي يهتم بالأدب العربي والرواية
+                            المعاصرة وله العديد من الإصدارات الأدبية.
+
+                        </p>
+
+
+                        <button class="author-btn"
+                                onclick="openAuthor(0)">
+
+                            عرض الملف
+
+                            <i class="fa-solid fa-arrow-left"></i>
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- ==================================
+                     المؤلف الثاني
+                =================================== -->
+
+                <article class="author-card">
+
+                    <div class="author-image">
+
+                        <img src="images/book/author2.jpg"
+                             alt="صورة المؤلف نزار قباني ">
+
+                        <span class="author-category">
+                            شعر
+                        </span>
+
+                    </div>
+
+
+                    <div class="author-info">
+
+                        <h2>
+                            نزار قباني
+                        </h2>
+
+
+                        <p class="author-specialty">
+
+                            <i class="fa-solid fa-feather"></i>
+
+                            شاعرة وكاتبة
+
+                        </p>
+
+
+                        <p class="author-description">
+
+                            شاعرة وكاتبة تهتم بالشعر العربي
+                            والنصوص الأدبية والثقافية.
+
+                        </p>
+
+
+                        <button class="author-btn"
+                                onclick="openAuthor(1)">
+
+                            عرض الملف
+
+                            <i class="fa-solid fa-arrow-left"></i>
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- ==================================
+                     المؤلف الثالث
+                =================================== -->
+
+                <article class="author-card">
+
+                    <div class="author-image">
+
+                        <img src="images/book/author3.jpg"
+                             alt="صورة المؤلف علي الطنطاوي">
+
+                        <span class="author-category">
+                            تاريخ
+                        </span>
+
+                    </div>
+
+
+                    <div class="author-info">
+
+                        <h2>
+                           علي الطنطاوي
+                        </h2>
+
+
+                        <p class="author-specialty">
+
+                            <i class="fa-solid fa-landmark"></i>
+
+                            باحث ومؤلف
+
+                        </p>
+
+
+                        <p class="author-description">
+
+                            باحث في التاريخ والتراث العربي وله
+                            مجموعة من المؤلفات والدراسات.
+
+                        </p>
+
+
+                        <button class="author-btn"
+                                onclick="openAuthor(2)">
+
+                            عرض الملف
+
+                            <i class="fa-solid fa-arrow-left"></i>
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- ==================================
+                     المؤلف الرابع
+                =================================== -->
+
+                <article class="author-card">
+
+                    <div class="author-image">
+
+                        <img src="images/book/author4.jpg"
+                         alt="يوسف الحسني ">
+
+                        <span class="author-category">
+                          علم النفس 
+                        </span>
+
+                    </div>
+
+
+                    <div class="author-info">
+
+                        <h2>
+                           يوسف الحسني
+                        </h2>
+
+
+                        <p class="author-specialty">
+
+                            <i class="fa-solid fa-child"></i>
+
+                          كاتب موالف اداب النفس
+
+
+                        </p>
+
+
+                        <p class="author-description">
+
+                          باحث اخصائي في اداب  النفس يشرح علم الفس بالتفصير 
+
+                        </p>
+
+
+                        <button class="author-btn"
+                                onclick="openAuthor(3)">
+
+                            عرض الملف
+
+                            <i class="fa-solid fa-arrow-left"></i>
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- ==================================
+                     المؤلف الخامس
+                =================================== -->
+
+                <article class="author-card">
+
+                    <div class="author-image">
+
+                        <img src="images/book/author5.jpg"
+                             alt="صورة المؤلف براين ترايسي">
+
+                        <span class="author-category">
+                            إدارة
+                        </span>
+
+                    </div>
+
+
+                    <div class="author-info">
+
+                        <h2>
+                           براين ترايسي
+                        </h2>
+
+
+                        <p class="author-specialty">
+
+                            <i class="fa-solid fa-chart-line"></i>
+
+                            كاتب في الإدارة
+
+                        </p>
+
+
+                        <p class="author-description">
+
+                            متخصص في الإدارة وتطوير الأعمال وله
+                            مجموعة من الكتب في القيادة والإدارة.
+
+                        </p>
+
+
+                        <button class="author-btn"
+                                onclick="openAuthor(4)">
+
+                            عرض الملف
+
+                            <i class="fa-solid fa-arrow-left"></i>
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- ==================================
+                     المؤلف السادس
+                =================================== -->
+
+                <article class="author-card">
+
+                    <div class="author-image">
+
+                        <img src="images/book/author6.jpg"
+                             alt="صورة المؤلفة رنا الدجاني">
+
+                        <span class="author-category">
+                            أكاديمي
+                        </span>
+
+                    </div>
+
+
+                    <div class="author-info">
+
+                        <h2>
+                           رنا الدجاني
+                        </h2>
+
+
+                        <p class="author-specialty">
+
+                            <i class="fa-solid fa-graduation-cap"></i>
+
+                            كاتبة وباحثة
+
+                        </p>
+
+
+                        <p class="author-description">
+
+                            باحثة في المجالات الأكاديمية والتعليمية
+                            ومؤلفة لعدد من الكتب والدراسات.
+
+                        </p>
+
+
+                        <button class="author-btn"
+                                onclick="openAuthor(5)">
+
+                            عرض الملف
+
+                            <i class="fa-solid fa-arrow-left"></i>
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ========================================
+         AUTHOR MODAL
+    ========================================= -->
+
+    <div class="author-modal"
+         id="authorModal">
+
+
+        <!-- الخلفية -->
+
+        <div class="modal-overlay"
+             onclick="closeAuthor()">
+        </div>
+
+
+
+        <!-- محتوى النافذة -->
+
+        <div class="author-modal-content">
+
+
+            <!-- زر الإغلاق -->
+
+            <button class="close-modal"
+                    onclick="closeAuthor()">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+
+
+            <!-- صورة المؤلف -->
+
+            <div class="modal-author-image">
+
+                <img id="modalImage"
+                     src=""
+                     alt="صورة المؤلف">
+
+            </div>
+
+
+
+            <!-- معلومات المؤلف -->
+
+            <div class="modal-author-info">
+
+
+                <span id="modalCategory">
+                </span>
+
+
+                <h2 id="modalName">
+                </h2>
+
+
+                <p class="modal-specialty"
+                   id="modalSpecialty">
+                </p>
+
+
+                <p id="modalBio">
+                </p>
+
+
+
+                <!-- ====================================
+                     أبرز المؤلفات
+                ===================================== -->
+
+                <div class="author-books">
+
+                    <h3>
+
+                        <i class="fa-solid fa-book"></i>
+
+                        <span data-i18n="authors_top_books">أبرز المؤلفات</span>
+
+                    </h3>
+
+
+                    <ul id="modalBooks">
+                    </ul>
+
+                </div>
+
+
+
+                <!-- ====================================
+                     المشاركة في المعرض
+                ===================================== -->
+
+                <div class="author-events">
+
+                    <h3>
+
+                        <i class="fa-solid fa-calendar-days"></i>
+
+                        <span data-i18n="authors_participation">المشاركة في المعرض</span>
+
+                    </h3>
+
+
+                    <p id="modalEvent">
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <!-- =========================
+             الجانب الأيسر - الشعار
+        ========================== -->
+
+        <div class="footer-brand">
+
+            <div class="footer-logo">
+
+                <img
+                    src="images/logo.png"
+                    alt="شعار معرض الكتاب الدمشقي"
+                >
+
+            </div>
+
+            <h2>
+                معرض الكتاب الدمشقي
+            </h2>
+
+            <span class="footer-subtitle">
+                للثقافة والمعرفة
+            </span>
+
+            <p>
+                مساحة تجمع القراء والكتّاب والمثقفين
+                في تجربة ثقافية ومعرفية مميزة.
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             الجانب الأيمن - تواصل معنا
+        ========================== -->
+
+        <div class="footer-contact">
+
+            <h3>
+                تواصل معنا
+            </h3>
+
+            <p class="contact-description">
+                يسعدنا تواصلكم معنا والاستفسار
+                عن كل ما يخص معرض الكتاب الدمشقي.
+            </p>
+
+
+            <!-- البريد الإلكتروني -->
+
+            <a
+                href="mailto:info@damascusbookfair.com"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </span>
+
+                <span>
+                    info@damascusbookfair.com
+                </span>
+
+            </a>
+
+
+            <!-- الهاتف -->
+
+            <a
+                href="tel:+963000000000"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-phone"></i>
+                </span>
+
+                <span>
+                    +963 00 000 0000
+                </span>
+
+            </a>
+
+
+            <!-- وسائل التواصل -->
+
+            <div class="footer-social">
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Telegram">
+
+                    <i class="fa-brands fa-telegram"></i>
+
+                    <span>
+                        Telegram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Instagram">
+
+                    <i class="fa-brands fa-instagram"></i>
+
+                    <span>
+                        Instagram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Facebook">
+
+                    <i class="fa-brands fa-facebook-f"></i>
+
+                    <span>
+                        Facebook
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Twitter">
+
+                    <i class="fa-brands fa-x-twitter"></i>
+
+                    <span>
+                        Twitter
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         أسفل الفوتر
+    ========================== -->
+
+    <div class="footer-bottom">
+
+        <div class="copyright">
+
+            <span>
+                © 2026 معرض الكتاب الدمشقي
+            </span>
+
+            <span class="copyright-separator">
+                |
+            </span>
+
+            <span>
+                جميع الحقوق محفوظة
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+    <!-- ========================================
+         AUTHORS JAVASCRIPT
+    ========================================= -->
+
+    <script src="js/notifications.js"></script>
+    <script src="js/dark-mode.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/authors.js"></script>
+
+</body>
+
+</html>

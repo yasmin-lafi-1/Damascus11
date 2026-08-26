@@ -1,0 +1,3617 @@
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+
+:root{
+  --bg:#fdfaf5;      --panel:#ffffff;   --ink:#1c140d;
+  --muted:#574534;   --gold:#9e7220;    --green:#3b291a;
+  --brown:#875f32;   --blue:#3b291a;    --purple:#78527b;
+  --line:#e2d6c5;    --danger:#b3403a;  --radius:14px;
+}
+
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--ink);padding-bottom:20px}
+button{font-family:'Cairo',sans-serif}
+svg{display:block}
+
+/* ================= الهيدر ================= */
+.site-header{text-align:center;padding:34px 16px 8px}
+.site-header h1{font-family:'Amiri',serif;font-size:46px;color:#33291f;display:flex;align-items:center;justify-content:center;gap:16px}
+.orn{color:var(--gold);font-size:26px;transform:translateY(4px)}
+.site-header p{color:var(--muted);font-size:16px;margin-top:2px}
+
+main{max-width:1680px;margin:auto;padding:0 24px}
+
+.section-title{display:flex;justify-content:center;align-items:center;gap:10px;font-size:25px;font-weight:800;margin:26px 0 18px}
+.section-title svg{width:27px;height:27px;color:var(--gold)}
+.gold{color:var(--gold)} .green{color:var(--green)}
+
+/* ================= بطاقات الأقسام ================= */
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.cat-card{background:var(--tint);border:1px solid var(--edge);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 2px 6px rgba(60,50,30,.05)}
+.cat-head{display:flex;align-items:center;justify-content:center;gap:12px}
+.cat-icon{width:54px;height:54px;border-radius:50%;background:var(--cat);color:#fff;display:grid;place-items:center;flex-shrink:0}
+.cat-icon svg{width:26px;height:26px}
+.cat-head h3{font-size:24px;font-weight:800;color:var(--cat)}
+.cat-desc{text-align:center;color:var(--muted);font-size:14px;line-height:1.9}
+
+.featured{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:12px;display:flex;align-items:center;gap:12px}
+.featured-info{flex:1;display:flex;flex-direction:column;gap:6px}
+.featured-info h4{color:var(--cat);font-size:16px}
+.featured-info .author{color:var(--muted);font-size:13px}
+.feat-row{display:flex;align-items:center;gap:10px;margin-top:4px}
+.price{font-weight:800;color:var(--cat);font-size:14px}
+
+.add-btn{width:34px;height:34px;border:1px solid var(--edge);background:#fff;color:var(--cat);border-radius:9px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s;flex-shrink:0}
+.add-btn svg{width:16px;height:16px}
+.add-btn:hover{background:var(--cat);border-color:var(--cat);color:#fff}
+.add-btn.wide{width:auto;padding:8px 14px;gap:8px;font-size:13px;font-weight:700}
+
+.more-btn{margin-top:auto;padding:10px;border-radius:10px;border:1px solid var(--cat);color:var(--cat);background:transparent;font-size:15px;font-weight:700;cursor:pointer;transition:.2s}
+.more-btn:hover{background:var(--cat);color:#fff}
+
+/* ================= أغلفة الكتب ================= */
+.cover{width:104px;height:146px;flex-shrink:0;border-radius:5px 8px 8px 5px;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 12px 22px rgba(0,0,0,.18);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 8px;text-align:center}
+.cover::before{content:"";position:absolute;inset-inline-start:7px;top:8px;bottom:8px;width:2px;background:rgba(255,255,255,.35);border-radius:2px}
+.cover::after{content:"";position:absolute;inset:6px;border:1px solid var(--frame,rgba(255,255,255,.35));border-radius:4px;pointer-events:none}
+.cover-deco{font-size:22px}
+.cover-title{font-size:12px;font-weight:800;line-height:1.5}
+.cover-author{font-size:9px;opacity:.85}
+.featured .cover{width:92px;height:130px}
+.cover.large{width:170px;height:240px}
+.cover.large .cover-deco{font-size:34px}
+.cover.large .cover-title{font-size:16px}
+.cover.large .cover-author{font-size:11px}
+.cover.thumb{width:38px;height:52px;border-radius:3px;box-shadow:none}
+.cover.thumb::before,.cover.thumb::after,.cover.thumb .cover-deco,.cover.thumb .cover-author,.cover.thumb .cover-title{display:none}
+
+/* ================= صفحة القسم ================= */
+.back-btn{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 16px;color:var(--ink);font-size:14px;cursor:pointer;transition:.2s}
+.back-btn:hover{border-color:var(--gold);color:var(--gold)}
+.back-btn svg{width:16px;height:16px}
+.cat-page-desc{text-align:center;color:var(--muted);margin:-8px 0 20px}
+
+.books-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:18px}
+.book-card{background:#fff;border:1px solid var(--edge,var(--line));border-radius:14px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px;transition:.2s}
+.book-card:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(60,50,30,.12)}
+.book-cover-btn{border:none;background:none;cursor:pointer;transition:.2s;border-radius:8px}
+.book-cover-btn:hover{transform:scale(1.04)}
+.book-card h4{font-size:16px;color:var(--cat)}
+.book-card .author{color:var(--muted);font-size:13px}
+.book-foot{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:auto;padding-top:8px;gap:8px}
+
+/* ================= السلة والملخص ================= */
+.cart-area{display:grid;grid-template-columns:1fr 390px;gap:22px;margin:28px 0}
+.cart-box,.summary-box{background:#ffffff;border:1px solid #e5dcd0;border-radius:var(--radius);padding:22px;box-shadow:0 4px 18px rgba(60,45,25,.06)}
+.box-title{display:flex;justify-content:center;align-items:center;gap:10px;font-size:21px;font-weight:800;margin-bottom:16px;color:#2c1e13}
+.box-title svg{width:22px;height:22px;color:#a87928}
+
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+thead th{background:#f5eee4;color:#2c1e13;font-size:14px;font-weight:800;padding:12px 14px;text-align:right;border-bottom:2px solid #e5dcd0}
+tbody td{padding:14px 12px;border-bottom:1px solid #eee7de;font-size:14.5px;color:#241a12;vertical-align:middle}
+.cell-book{display:flex;align-items:center;gap:12px;font-weight:700;color:#1f160f}
+.cell-book span{color:#1f160f}
+.cat-label{font-weight:700;color:#4a3828}
+
+.qty{display:inline-flex;align-items:center;gap:8px;border:1px solid #dcd1c2;background:#faf8f5;border-radius:8px;padding:4px 8px}
+.qty button{width:22px;height:22px;border:none;background:transparent;color:#3d2b1c;font-size:16px;font-weight:800;cursor:pointer;line-height:1}
+.qty button:hover{color:#000}
+.qty span{min-width:18px;text-align:center;font-weight:800;color:#1f160f}
+.line-total{display:block;margin-top:6px;font-size:12.5px;color:#5c4633;font-weight:700}
+
+.remove-btn{background:none;border:none;color:var(--danger);cursor:pointer;padding:6px;border-radius:8px;transition:.2s}
+.remove-btn:hover{background:#f7e6e4}
+.remove-btn svg{width:18px;height:18px}
+.empty-msg{text-align:center;color:#6b5a4b;padding:26px 10px!important;font-size:15px;font-weight:600}
+
+.cart-actions{display:flex;justify-content:flex-end;margin-top:16px}
+.empty-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid #d9cabb;background:#faf7f2;border-radius:10px;padding:9px 18px;font-size:13.5px;font-weight:700;color:#423020;cursor:pointer;transition:.2s}
+.empty-btn svg{width:15px;height:15px;color:#b3403a}
+.empty-btn:hover{color:#b3403a;border-color:#b3403a;background:#fff5f5}
+
+.sum-row{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;border-bottom:1px solid #eee7de;font-size:15px;color:#2e2015;font-weight:600}
+.sum-row span{color:#3d2c1e;font-weight:700}
+.sum-row .val{font-weight:800;color:#1f160f;font-size:15.5px}
+.sum-row.total{border-bottom:none;border-top:2px solid #e5dcd0;padding-top:16px;margin-top:4px;font-size:18px;font-weight:800;color:#1a110a}
+.sum-row.total span{color:#1a110a;font-weight:800}
+.sum-row.total .val{color:#a87928;font-size:21px;font-weight:800}
+
+.checkout-btn{width:100%;margin-top:14px;background:linear-gradient(135deg, #a87928, #7d5718);color:#fff;border:none;border-radius:10px;padding:14px;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 4px 14px rgba(168,121,40,.3);transition:.2s}
+.checkout-btn:hover{background:linear-gradient(135deg, #ba8932, #8f641e);transform:translateY(-2px);box-shadow:0 6px 18px rgba(168,121,40,.4)}
+.checkout-btn svg{width:18px;height:18px}
+
+/* ================= المميزات ================= */
+.features{max-width:1680px;margin:6px auto 30px;padding:0 24px}
+.features-inner{display:grid;grid-template-columns:repeat(4,1fr);background:#ffffff;border:1px solid #e5dcd0;border-radius:14px;padding:18px;box-shadow:0 4px 16px rgba(60,45,25,.04)}
+.feature{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 10px}
+.feature:not(:last-child){border-inline-end:1px solid #e5dcd0}
+.feature svg{width:30px;height:30px;color:#a87928;flex-shrink:0}
+.feature h4{font-size:15px;color:#241a12;font-weight:800}
+.feature p{font-size:12.5px;color:#6b5a4b;font-weight:600}
+
+/* ================= النافذة المنبثقة ================= */
+.modal{position:fixed;inset:0;background:rgba(30,25,18,.5);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal-card{background:#fff;border-radius:18px;max-width:680px;width:100%;padding:26px;position:relative;animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.modal-close{position:absolute;top:14px;inset-inline-end:14px;border:none;background:#f2ece2;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:14px;transition:.2s}
+.modal-close:hover{background:var(--danger);color:#fff}
+.modal-body{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.modal-info{flex:1;min-width:240px;display:flex;flex-direction:column;gap:10px}
+.chip{align-self:flex-start;border:1px solid;border-radius:999px;padding:2px 14px;font-size:12px;font-weight:700}
+.modal-info h3{font-size:24px}
+.modal-info .author{color:var(--muted);font-size:14px}
+.modal-info .desc{color:#917247;font-size:14px;line-height:1.9}
+.modal-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.price.big{font-size:20px}
+
+/* ================= توست ================= */
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:#957d36;color:#fff;padding:11px 26px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:99}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ================= صور الكتب الحقيقية ================= */
+.cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;}
+.cover.has-img::before,.cover.has-img::after{display:none}
+/* =====================================================
+   الإعدادات العامة
+===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    width: 100%;
+    min-height: 100vh;
+
+    background: #f4f3f1;
+
+    font-family: "Cairo", sans-serif;
+
+    direction: rtl;
+
+    overflow-x: hidden;
+}
+
+
+/* =====================================================
+   الحاويات العامة
+===================================================== */
+
+main,
+.main-content,
+.page-content,
+.content-wrapper,
+.main-wrapper,
+.page-wrapper {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+
+    background: transparent !important;
+}
+
+
+/* =====================================================
+   زر المفضلات أعلى الشاشة
+.top-favorites-button {
+    display: none !important;
+}
+
+
+/* =====================================================
+   الأقسام الرئيسية
+===================================================== */
+
+.best-selling-section,
+.offers-section,
+.most-requested-section {
+
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    padding: 70px 20px;
+
+    background: transparent;
+
+    direction: rtl;
+}
+
+
+/* =====================================================
+   عناوين الأقسام
+===================================================== */
+
+.best-selling-header,
+.offers-header,
+.most-requested-header {
+
+    width: 100%;
+
+    margin: 0 auto 40px;
+
+    text-align: center;
+}
+
+
+.section-label,
+.offers-header > span {
+
+    display: inline-block;
+
+    margin-bottom: 8px;
+
+    color: #a77c2c;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+.best-selling-title h2,
+.offers-header h2,
+.most-requested-header h2 {
+
+    margin: 0 0 12px;
+
+    color: #4b3520;
+
+    font-size: 32px;
+    font-weight: 800;
+
+    line-height: 1.5;
+}
+
+
+.best-selling-title p,
+.offers-header p,
+.most-requested-header p {
+
+    max-width: 650px;
+
+    margin: 0 auto;
+
+    color: #766554;
+
+    font-size: 14px;
+
+    line-height: 1.9;
+}
+
+
+/* =====================================================
+   زر عرض جميع الكتب
+===================================================== */
+
+.view-all-books {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    margin-top: 15px;
+
+    padding: 11px 18px;
+
+    border: 1px solid #d8c39a;
+    border-radius: 10px;
+
+    background: #fffaf0;
+
+    color: #80602e;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.view-all-books:hover {
+    background: #a77c2c;
+    color: #fff;
+
+    transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   الشبكات
+===================================================== */
+
+.best-selling-books,
+.offers-grid,
+.most-requested-books {
+
+    width: 100%;
+    max-width: 1100px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 24px;
+
+    align-items: stretch;
+}
+
+
+/* =====================================================
+   البطاقات
+===================================================== */
+
+.best-book-card,
+.book-offer,
+.requested-book-card {
+
+    position: relative;
+
+    width: 100%;
+    max-width: 260px;
+
+    margin: 0 auto;
+
+    overflow: hidden;
+
+    background: #fffefd;
+
+    border: 1px solid #e5d5b8;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 25px rgba(92, 67, 35, 0.10);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+.best-book-card:hover,
+.book-offer:hover,
+.requested-book-card:hover {
+
+    transform: translateY(-7px);
+
+    box-shadow:
+        0 15px 35px rgba(92, 67, 35, 0.18);
+}
+
+
+/* =====================================================
+   صور الكتب داخل البطاقات
+   مهم جداً: لا تجعل الصورة خارج البطاقة
+===================================================== */
+
+.best-book-image,
+.book-offer .book-image,
+.requested-book-image {
+
+    position: relative;
+
+    width: 100%;
+    height: 270px;
+
+    padding: 12px;
+
+    overflow: hidden;
+
+    background: #f7f0e2;
+}
+
+
+/* =====================================================
+   الصور نفسها
+===================================================== */
+
+.best-book-image img,
+.book-offer .book-image img,
+.requested-book-image img {
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    border-radius: 12px;
+
+    transition: transform 0.4s ease;
+}
+
+
+.best-book-card:hover .best-book-image img,
+.book-offer:hover .book-image img,
+.requested-book-card:hover .requested-book-image img {
+
+    transform: scale(1.04);
+}
+
+
+/* =====================================================
+   شارات الكتب
+===================================================== */
+
+.best-badge,
+.requested-badge,
+.discount {
+
+    position: absolute;
+
+    top: 18px;
+    right: 18px;
+
+    z-index: 10;
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    background: #fff3e8;
+
+    color: #a66b00;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.10);
+}
+
+
+.discount {
+
+    background: #b8860b;
+
+    color: #fff;
+
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   زر المفضلة داخل البطاقة
+===================================================== */
+
+.best-book-card .favorite-btn {
+
+    position: absolute;
+
+    top: 18px;
+    left: 18px;
+
+    z-index: 20;
+
+    width: 38px;
+    height: 38px;
+
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #e2d2b5;
+    border-radius: 50%;
+
+    background: rgba(255, 253, 248, 0.95);
+
+    color: #8a6a42;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+
+.best-book-card .favorite-btn:hover,
+.best-book-card .favorite-btn.active {
+
+    color: #c62828;
+
+    border-color: #c62828;
+
+    background: #fff1f1;
+
+    transform: scale(1.05);
+}
+
+
+/* =====================================================
+   معلومات الكتب
+===================================================== */
+
+.best-book-info,
+.book-offer .book-info,
+.requested-book-info {
+
+    width: 100%;
+
+    padding: 18px;
+
+    text-align: center;
+}
+
+
+.book-category {
+
+    display: inline-block;
+
+    margin-bottom: 8px;
+
+    color: #7a6f35;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+.best-book-info h3,
+.book-offer .book-info h3,
+.requested-book-info h3 {
+
+    margin: 0 0 8px;
+
+    min-height: 54px;
+
+    color: #4b3827;
+
+    font-size: 16px;
+    font-weight: 800;
+
+    line-height: 1.7;
+}
+
+
+.book-author,
+.book-offer .book-info p,
+.requested-author {
+
+    margin: 0 0 14px;
+
+    color: #8a745d;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+
+/* =====================================================
+   السعر
+===================================================== */
+
+.book-bottom,
+.requested-book-footer {
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-top: 10px;
+}
+
+
+.book-price,
+.requested-price {
+
+    color: #a66b00;
+
+    font-size: 15px;
+    font-weight: 800;
+
+    white-space: nowrap;
+}
+
+
+/* =====================================================
+   أسعار العروض
+===================================================== */
+
+.book-offer .price {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-bottom: 15px;
+}
+
+
+.old-price {
+
+    color: #999;
+
+    font-size: 12px;
+
+    text-decoration: line-through;
+}
+
+
+.new-price {
+
+    color: #a66b00;
+
+    font-size: 16px;
+    font-weight: 800;
+}
+
+
+/* =====================================================
+   زر السلة
+===================================================== */
+
+.book-cart {
+
+    width: 40px;
+    height: 40px;
+
+    min-width: 40px;
+
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #ddc99f;
+    border-radius: 50%;
+
+    background: #fffaf0;
+
+    color: #80602e;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+
+.book-cart:hover {
+
+    background: #a77b28;
+
+    color: #fff;
+
+    border-color: #a77b28;
+
+    transform: translateY(-3px);
+}
+
+
+/* =====================================================
+   أزرار الكتب
+===================================================== */
+
+.book-actions,
+.requested-book-actions {
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    margin-top: 15px;
+}
+
+
+.book-actions button,
+.requested-book-actions button {
+
+    width: 40px;
+    height: 40px;
+
+    min-width: 40px;
+
+    padding: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #ddc99f;
+
+    border-radius: 50%;
+
+    background: #fffaf0;
+
+    color: #80602e;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+
+.book-actions .cart-btn:hover,
+.book-actions .share-btn:hover,
+.requested-cart-button:hover,
+.requested-share-button:hover {
+
+    background: #a77b28;
+
+    color: #fff;
+
+    border-color: #a77b28;
+
+    transform: translateY(-3px);
+}
+
+
+.book-actions .favorite-btn:hover,
+.book-actions .favorite-btn.active,
+.requested-favorite-button:hover,
+.requested-favorite-button.active {
+
+    background: #fff1f1;
+
+    color: #c62828;
+
+    border-color: #c62828;
+
+    transform: translateY(-3px);
+}
+
+
+/* =====================================================
+   زر عرض الكتاب
+===================================================== */
+
+.best-view-book,
+.offer-view-book,
+.requested-view-book {
+
+    width: 100%;
+
+    margin-top: 14px;
+
+    padding: 10px 12px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    border: 1px solid #c8ad70;
+
+    border-radius: 10px;
+
+    background: #fffaf0;
+
+    color: #80602e;
+
+    font-family: inherit;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+
+.best-view-book:hover,
+.offer-view-book:hover,
+.requested-view-book:hover {
+
+    background: #a77c2c;
+
+    color: #fff;
+
+    transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   =====================================================
+   نافذة عرض الكتاب الحقيقية
+   =====================================================
+===================================================== */
+
+/*
+   هذه المنطقة مهمة جداً.
+   تمنع محتوى الكتاب من أن يصبح مجرد زاوية صغيرة.
+*/
+
+.book-view-modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 999999;
+
+    width: 100%;
+    height: 100vh;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+
+    background:
+        rgba(38, 29, 20, 0.72);
+
+    backdrop-filter: blur(7px);
+
+    overflow-y: auto;
+}
+
+
+/* عندما تكون النافذة مفتوحة */
+
+.book-view-modal.active,
+.book-view-modal.show {
+
+    display: flex;
+}
+
+
+/* =====================================================
+   صندوق الكتاب
+===================================================== */
+
+.book-view-content {
+
+    position: relative;
+
+    width: min(1100px, 94vw);
+
+    max-height: 90vh;
+
+    margin: auto;
+
+    padding: 35px;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(300px, 0.85fr)
+        minmax(450px, 1.15fr);
+
+    gap: 45px;
+
+    align-items: center;
+
+    background: #fffdf8;
+
+    border: 1px solid #e1c995;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.30);
+
+    overflow-y: auto;
+}
+
+
+/* =====================================================
+   زر إغلاق عرض الكتاب
+===================================================== */
+
+.book-view-close {
+
+    position: absolute;
+
+    top: 18px;
+    left: 18px;
+
+    z-index: 50;
+
+    width: 42px;
+    height: 42px;
+
+    padding: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #dfc99f;
+
+    border-radius: 50%;
+
+    background: #fffaf0;
+
+    color: #80602e;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+
+.book-view-close:hover {
+
+    background: #a77c2c;
+
+    color: #fff;
+
+    transform: rotate(90deg);
+}
+
+
+/* =====================================================
+   جهة الغلاف
+===================================================== */
+
+.book-view-cover {
+
+    position: relative;
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+/* =====================================================
+   الغلاف الحقيقي
+===================================================== */
+
+.book-view-cover img {
+
+    width: auto;
+
+    max-width: 100%;
+
+    height: auto;
+
+    max-height: 600px;
+
+    display: block;
+
+    object-fit: contain;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 18px 40px rgba(55, 38, 20, 0.22);
+}
+
+
+/* =====================================================
+   زر المفضلة داخل الكتاب
+   في زاوية الغلاف من الأعلى
+===================================================== */
+
+.book-view-favorite {
+
+    position: absolute;
+
+    top: 15px;
+    right: 15px;
+
+    z-index: 30;
+
+    width: 48px;
+    height: 48px;
+
+    padding: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #ddc99f;
+
+    border-radius: 50%;
+
+    background: rgba(255, 250, 240, 0.96);
+
+    color: #8a6a42;
+
+    font-size: 19px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.12);
+
+    transition: all 0.3s ease;
+}
+
+
+.book-view-favorite:hover {
+
+    color: #c62828;
+
+    border-color: #c62828;
+
+    background: #fff1f1;
+
+    transform: scale(1.08);
+}
+
+
+.book-view-favorite.active {
+
+    color: #c62828;
+
+    border-color: #c62828;
+
+    background: #fff1f1;
+}
+
+
+/* =====================================================
+   معلومات عرض الكتاب
+===================================================== */
+
+.book-view-details {
+
+    width: 100%;
+
+    text-align: right;
+}
+
+
+.book-view-details h2 {
+
+    margin: 0 0 15px;
+
+    color: #4b3520;
+
+    font-size: 30px;
+
+    font-weight: 800;
+
+    line-height: 1.6;
+}
+
+
+.book-view-details .book-view-author {
+
+    margin: 0 0 20px;
+
+    color: #8a745d;
+
+    font-size: 15px;
+}
+
+
+.book-view-details .book-view-description {
+
+    margin: 0 0 25px;
+
+    color: #665748;
+
+    font-size: 14px;
+
+    line-height: 2;
+}
+
+
+/* =====================================================
+   صفحات الكتاب الداخلية
+===================================================== */
+
+.book-pages {
+
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+
+    margin-top: 25px;
+}
+
+
+.book-page {
+
+    width: 100%;
+
+    padding: 8px;
+
+    background: #f5ecdc;
+
+    border: 1px solid #dfcda9;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 8px 20px rgba(92, 67, 35, 0.08);
+}
+
+
+.book-page img {
+
+    width: 100%;
+    height: 260px;
+
+    display: block;
+
+    object-fit: cover;
+
+    border-radius: 8px;
+}
+
+
+/* =====================================================
+   معلومات إضافية للكتاب
+===================================================== */
+
+.book-view-meta {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+
+.book-view-meta span {
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    background: #f7f0e2;
+
+    color: #80602e;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   الأغلفة العامة
+===================================================== */
+
+.cover {
+
+    width: 150px;
+    height: 210px;
+
+    overflow: hidden;
+
+    border-radius: 8px;
+
+    background: #f3f1ed;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.14);
+}
+
+
+.cover img {
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+.cover.large {
+
+    width: 220px;
+    height: 310px;
+}
+
+
+.cover.thumb {
+
+    width: 45px;
+    height: 65px;
+
+    flex-shrink: 0;
+
+    border-radius: 5px;
+}
+
+
+/* =====================================================
+   زر الغلاف
+===================================================== */
+
+.book-cover-btn {
+
+    display: block;
+
+    width: 100%;
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    cursor: pointer;
+}
+
+
+.book-cover-btn .cover {
+
+    margin: 0 auto;
+}
+
+
+/* =====================================================
+   زر واتساب
+===================================================== */
+
+.whatsapp-floating {
+
+    position: fixed !important;
+
+    left: 25px;
+    bottom: 25px;
+
+    z-index: 999999 !important;
+
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #25D366;
+
+    color: #fff;
+
+    text-decoration: none;
+
+    font-size: 27px;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.18);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+.whatsapp-floating:hover {
+
+    color: #fff;
+
+    transform: scale(1.1);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =====================================================
+   RESPONSIVE — اللابتوب الصغير
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .best-selling-books,
+    .offers-grid,
+    .most-requested-books {
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        max-width: 850px;
+    }
+
+
+    .book-view-content {
+
+        width: 94vw;
+
+        grid-template-columns:
+            minmax(260px, 0.8fr)
+            minmax(400px, 1.2fr);
+
+        gap: 30px;
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE — التابلت
+===================================================== */
+
+@media (max-width: 800px) {
+
+    .best-selling-section,
+    .offers-section,
+    .most-requested-section {
+
+        padding: 55px 18px;
+    }
+
+
+    .best-selling-books,
+    .offers-grid,
+    .most-requested-books {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 18px;
+
+        max-width: 600px;
+    }
+
+
+    .best-book-card,
+    .book-offer,
+    .requested-book-card {
+
+        max-width: 280px;
+    }
+
+
+    /* نافذة عرض الكتاب */
+
+    .book-view-modal {
+
+        padding: 20px;
+    }
+
+
+    .book-view-content {
+
+        width: 96vw;
+
+        max-height: 94vh;
+
+        padding: 30px 22px;
+
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+
+        text-align: center;
+    }
+
+
+    .book-view-details {
+
+        text-align: center;
+    }
+
+
+    .book-view-cover img {
+
+        max-height: 450px;
+    }
+
+
+    .book-pages {
+
+        max-width: 600px;
+
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE — الجوال
+===================================================== */
+
+@media (max-width: 520px) {
+
+
+    .best-selling-section,
+    .offers-section,
+    .most-requested-section {
+
+        padding: 45px 14px;
+    }
+
+
+    .best-selling-title h2,
+    .offers-header h2,
+    .most-requested-header h2 {
+
+        font-size: 26px;
+    }
+
+
+    .best-selling-books,
+    .offers-grid,
+    .most-requested-books {
+
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+
+        max-width: 330px;
+    }
+
+
+    .best-book-card,
+    .book-offer,
+    .requested-book-card {
+
+        width: 100%;
+
+        max-width: 300px;
+    }
+
+
+    .best-book-image,
+    .book-offer .book-image,
+    .requested-book-image {
+
+        height: 300px;
+    }
+
+
+    /* ===============================
+       عرض الكتاب على الجوال
+    =============================== */
+
+    .book-view-modal {
+
+        padding: 10px;
+
+        align-items: flex-start;
+    }
+
+
+    .book-view-content {
+
+        width: 100%;
+
+        max-height: 96vh;
+
+        margin-top: 10px;
+
+        padding: 50px 15px 25px;
+
+        border-radius: 18px;
+
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+    }
+
+
+    .book-view-close {
+
+        top: 12px;
+        left: 12px;
+
+        width: 38px;
+        height: 38px;
+    }
+
+
+    .book-view-favorite {
+
+        top: 12px;
+        right: 12px;
+
+        width: 44px;
+        height: 44px;
+
+        font-size: 17px;
+    }
+
+
+    .book-view-cover img {
+
+        width: auto;
+
+        max-width: 85%;
+
+        max-height: 400px;
+    }
+
+
+    .book-view-details {
+
+        text-align: center;
+    }
+
+
+    .book-view-details h2 {
+
+        font-size: 24px;
+    }
+
+
+    .book-view-details .book-view-description {
+
+        font-size: 13px;
+
+        line-height: 1.9;
+    }
+
+
+    .book-pages {
+
+        grid-template-columns: 1fr;
+
+        gap: 15px;
+    }
+
+
+    .book-page img {
+
+        height: 300px;
+    }
+
+
+    .requested-book-footer {
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+    }
+
+
+    .requested-price {
+
+        width: 100%;
+
+        text-align: center;
+
+        margin-bottom: 5px;
+    }
+
+
+    .whatsapp-floating {
+
+        left: 15px;
+        bottom: 15px;
+
+        width: 52px;
+        height: 52px;
+
+        font-size: 24px;
+    }
+}
+
+
+/* =====================================================
+   منع تمدد صور العرض داخل أي عنصر
+===================================================== */
+
+.book-view-content img,
+.book-view-cover img,
+.book-page img {
+
+    max-width: 100%;
+}
+
+
+/* =====================================================
+   منع الصفحة الخلفية من الحركة عند فتح الكتاب
+===================================================== */
+
+body.book-modal-open {
+
+    overflow: hidden;
+}
+
+/* =========================================================
+   BOOK PREVIEW
+   التصميم النهائي لنافذة معاينة الكتاب
+========================================================= */
+
+/* منع أي CSS قديم من تخريب النافذة */
+.book-modal,
+.book-modal *,
+.book-modal *::before,
+.book-modal *::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   النافذة الخلفية
+========================================================= */
+
+.book-modal {
+    position: fixed !important;
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    display: none !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 30px !important;
+
+    z-index: 99999 !important;
+
+    direction: rtl;
+
+    font-family: "Cairo", sans-serif;
+}
+
+
+/* عندما تفتح */
+
+.book-modal.active {
+    display: flex !important;
+}
+
+
+/* =========================================================
+   الخلفية
+========================================================= */
+
+.book-modal-overlay {
+    position: absolute !important;
+
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    background: rgba(25, 22, 18, 0.72) !important;
+
+    backdrop-filter: blur(7px);
+
+    z-index: 1 !important;
+}
+
+
+/* =========================================================
+   الصندوق الرئيسي
+========================================================= */
+
+.book-modal-content {
+    position: relative !important;
+
+    z-index: 2 !important;
+
+    width: min(1050px, 94vw) !important;
+
+    max-width: 1050px !important;
+
+    height: auto !important;
+
+    max-height: 90vh !important;
+
+    min-height: 0 !important;
+
+    margin: auto !important;
+
+    background: #fffdf8 !important;
+
+    border-radius: 26px !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.28) !important;
+
+    border: 1px solid rgba(181, 138, 56, 0.25) !important;
+
+    color: #3f3428 !important;
+
+    animation: bookModalOpen 0.3s ease;
+}
+
+
+@keyframes bookModalOpen {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+/* =========================================================
+   الشريط العلوي
+========================================================= */
+
+.book-modal-topbar {
+
+    position: sticky !important;
+
+    top: 0 !important;
+
+    z-index: 20 !important;
+
+    width: 100% !important;
+
+    min-height: 65px !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: space-between !important;
+
+    padding: 15px 25px !important;
+
+    background: #fffdf8 !important;
+
+    border-bottom: 1px solid #eadfca !important;
+
+}
+
+
+/* عنوان معاينة الكتاب */
+
+.book-modal-label {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 10px !important;
+
+    color: #b58a38 !important;
+
+    font-size: 16px !important;
+
+    font-weight: 800 !important;
+}
+
+
+.book-modal-label i {
+    color: #b58a38 !important;
+}
+
+
+/* زر الإغلاق */
+
+.book-modal-close {
+
+    width: 40px !important;
+    height: 40px !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    border: none !important;
+
+    border-radius: 50% !important;
+
+    background: #f4eee3 !important;
+
+    color: #594936 !important;
+
+    cursor: pointer !important;
+
+    font-size: 17px !important;
+
+    transition: 0.25s ease;
+}
+
+
+.book-modal-close:hover {
+
+    background: #b58a38 !important;
+
+    color: white !important;
+
+    transform: rotate(90deg);
+
+}
+
+
+/* =========================================================
+   محتوى الكتاب الأساسي
+========================================================= */
+
+.book-modal-body {
+
+    width: 100% !important;
+
+    display: grid !important;
+
+    grid-template-columns: 360px minmax(0, 1fr) !important;
+
+    gap: 45px !important;
+
+    align-items: start !important;
+
+    padding: 40px !important;
+
+    direction: ltr !important;
+}
+
+
+/* =========================================================
+   منطقة الغلاف
+========================================================= */
+
+.book-preview-cover-area {
+
+    width: 100% !important;
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    align-items: center !important;
+
+    gap: 18px !important;
+
+    direction: rtl !important;
+}
+
+
+/* الغلاف */
+
+.book-preview-cover-wrapper {
+
+    position: relative !important;
+
+    width: 270px !important;
+
+    height: 390px !important;
+
+    flex-shrink: 0 !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    background: #f4eee3 !important;
+
+    border-radius: 14px !important;
+
+    padding: 10px !important;
+
+    box-shadow:
+        0 18px 40px rgba(72, 54, 32, 0.18) !important;
+
+    overflow: visible !important;
+}
+
+
+.book-preview-cover {
+
+    display: block !important;
+
+    width: 100% !important;
+
+    height: 100% !important;
+
+    object-fit: contain !important;
+
+    border-radius: 9px !important;
+}
+
+
+/* =========================================================
+   زر المفضلة فوق الغلاف
+========================================================= */
+
+.book-preview-favorite {
+
+    position: absolute !important;
+
+    top: 14px !important;
+    right: 14px !important;
+
+    z-index: 10 !important;
+
+    width: 42px !important;
+    height: 42px !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    border: none !important;
+
+    border-radius: 50% !important;
+
+    background: rgba(255, 253, 248, 0.96) !important;
+    color: #a87928 !important;
+    box-shadow: 0 5px 15px rgba(60, 45, 25, 0.12) !important;
+
+    cursor: pointer !important;
+
+    font-size: 18px !important;
+
+    transition: 0.25s ease;
+}
+
+
+.book-preview-favorite:hover {
+
+    transform: scale(1.08);
+
+}
+
+
+.book-preview-favorite.active {
+
+    color: #c0392b !important;
+
+}
+
+
+/* =========================================================
+   الخصم
+========================================================= */
+
+.book-preview-discount {
+
+    position: absolute !important;
+
+    left: -10px !important;
+
+    top: 18px !important;
+
+    z-index: 10 !important;
+
+    padding: 7px 13px !important;
+
+    border-radius: 7px !important;
+
+    background: #b58a38 !important;
+
+    color: white !important;
+
+    font-size: 12px !important;
+
+    font-weight: 800 !important;
+
+}
+
+
+/* =========================================================
+   زر عرض الكتاب بحجم كبير
+========================================================= */
+
+.book-fullscreen-btn {
+
+    width: 270px !important;
+
+    min-height: 45px !important;
+
+    border: 1px solid #d7bd88 !important;
+
+    border-radius: 12px !important;
+
+    background: transparent !important;
+
+    color: #8c682b !important;
+
+    font-family: inherit !important;
+
+    font-size: 13px !important;
+
+    font-weight: 700 !important;
+
+    cursor: pointer !important;
+
+    transition: 0.25s ease;
+}
+
+
+.book-fullscreen-btn:hover {
+
+    background: #b58a38 !important;
+
+    color: white !important;
+
+}
+
+
+/* =========================================================
+   معلومات الكتاب
+========================================================= */
+
+.book-preview-information {
+
+    width: 100% !important;
+
+    min-width: 0 !important;
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    align-items: stretch !important;
+
+    justify-content: flex-start !important;
+
+    text-align: right !important;
+
+    direction: rtl !important;
+
+    padding-top: 5px !important;
+}
+
+
+/* التصنيف */
+
+.modal-book-category {
+
+    display: inline-flex !important;
+
+    align-self: flex-start !important;
+
+    width: auto !important;
+
+    padding: 6px 13px !important;
+
+    margin-bottom: 13px !important;
+
+    border-radius: 20px !important;
+
+    background: #f1e8d7 !important;
+
+    color: #a0772e !important;
+
+    font-size: 12px !important;
+
+    font-weight: 800 !important;
+}
+
+
+/* اسم الكتاب */
+
+.book-preview-information h2 {
+
+    margin: 0 0 10px !important;
+
+    padding: 0 !important;
+
+    font-size: clamp(26px, 3vw, 36px) !important;
+
+    line-height: 1.35 !important;
+
+    color: #3d3024 !important;
+
+    font-weight: 800 !important;
+
+    text-align: right !important;
+}
+
+
+/* المؤلف */
+
+.modal-book-author {
+
+    margin: 0 0 20px !important;
+
+    color: #806f5a !important;
+
+    font-size: 15px !important;
+
+    font-weight: 600 !important;
+}
+
+
+/* =========================================================
+   التقييم
+========================================================= */
+
+.book-rating {
+
+    width: 100% !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: flex-start !important;
+
+    gap: 10px !important;
+
+    padding: 15px 0 !important;
+
+    margin: 0 0 20px !important;
+
+    border-top: 1px solid #eee5d8 !important;
+
+    border-bottom: 1px solid #eee5d8 !important;
+
+}
+
+
+.rating-stars {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 3px !important;
+
+    direction: ltr !important;
+}
+
+
+.rating-stars i {
+
+    color: #d5a43a !important;
+
+    font-size: 16px !important;
+
+}
+
+
+#modalBookRating {
+
+    color: #4a3b2a !important;
+
+    font-weight: 800 !important;
+
+}
+
+
+.rating-text {
+
+    color: #8a7c6b !important;
+
+    font-size: 12px !important;
+}
+
+
+/* =========================================================
+   السعر
+========================================================= */
+
+.modal-book-price-area {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 15px !important;
+
+    margin-bottom: 22px !important;
+}
+
+
+.modal-new-price {
+
+    color: #a27628 !important;
+
+    font-size: 25px !important;
+
+    font-weight: 800 !important;
+}
+
+
+.modal-old-price {
+
+    color: #999 !important;
+
+    text-decoration: line-through !important;
+
+    font-size: 14px !important;
+}
+
+
+/* =========================================================
+   الوصف
+========================================================= */
+
+.book-description {
+
+    width: 100% !important;
+
+    margin-bottom: 22px !important;
+
+    padding: 18px !important;
+
+    background: #f9f5ed !important;
+
+    border-radius: 14px !important;
+
+    border-right: 3px solid #b58a38 !important;
+}
+
+
+.book-description h3 {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 8px !important;
+
+    margin: 0 0 8px !important;
+
+    color: #574633 !important;
+
+    font-size: 15px !important;
+}
+
+
+.book-description h3 i {
+
+    color: #b58a38 !important;
+}
+
+
+.book-description p {
+
+    margin: 0 !important;
+
+    color: #776957 !important;
+
+    font-size: 14px !important;
+
+    line-height: 1.9 !important;
+}
+
+
+/* =========================================================
+   زر السلة
+========================================================= */
+
+.modal-add-cart {
+
+    width: 100% !important;
+
+    min-height: 52px !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    gap: 10px !important;
+
+    border: none !important;
+
+    border-radius: 13px !important;
+
+    background: linear-gradient(
+        135deg,
+        #b58a38,
+        #d0a64c
+    ) !important;
+
+    color: white !important;
+
+    font-family: inherit !important;
+
+    font-size: 14px !important;
+
+    font-weight: 800 !important;
+
+    cursor: pointer !important;
+
+    transition: 0.25s ease;
+}
+
+
+.modal-add-cart:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 25px rgba(181, 138, 56, 0.25);
+}
+
+
+/* =========================================================
+   صفحات الكتاب
+========================================================= */
+
+.book-pages-section {
+
+    width: 100% !important;
+
+    padding: 35px 40px !important;
+
+    background: #f8f4ec !important;
+
+    border-top: 1px solid #eadfca !important;
+
+    direction: rtl !important;
+}
+
+
+.book-pages-header {
+
+    width: 100% !important;
+
+    text-align: center !important;
+
+    margin-bottom: 25px !important;
+}
+
+
+.book-pages-header span {
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    gap: 8px !important;
+
+    color: #b58a38 !important;
+
+    font-size: 13px !important;
+
+    font-weight: 800 !important;
+}
+
+
+.book-pages-header h3 {
+
+    margin: 7px 0 !important;
+
+    color: #45382b !important;
+
+    font-size: 21px !important;
+}
+
+
+.book-pages-header p {
+
+    margin: 0 !important;
+
+    color: #877968 !important;
+
+    font-size: 13px !important;
+}
+
+
+/* شبكة الصفحات */
+
+.book-pages-grid {
+
+    width: 100% !important;
+
+    display: grid !important;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+
+    gap: 22px !important;
+}
+
+
+/* بطاقة الصفحة */
+
+.book-page-card {
+
+    position: relative !important;
+
+    width: 100% !important;
+
+    height: 430px !important;
+
+    padding: 0 !important;
+
+    overflow: hidden !important;
+
+    border: 1px solid #e1d5c1 !important;
+
+    border-radius: 14px !important;
+
+    background: white !important;
+
+    cursor: pointer !important;
+
+    box-shadow:
+        0 8px 25px rgba(72, 54, 32, 0.08) !important;
+
+    transition: 0.25s ease;
+}
+
+
+.book-page-card:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 15px 35px rgba(72, 54, 32, 0.14) !important;
+}
+
+
+.book-page-card img {
+
+    display: block !important;
+
+    width: 100% !important;
+
+    height: 100% !important;
+
+    object-fit: contain !important;
+
+    background: #fff !important;
+}
+
+
+/* أيقونة التكبير */
+
+.page-zoom-icon {
+
+    position: absolute !important;
+
+    left: 15px !important;
+
+    bottom: 15px !important;
+
+    width: 40px !important;
+
+    height: 40px !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    border-radius: 50% !important;
+
+    background: rgba(181, 138, 56, 0.95) !important;
+
+    color: white !important;
+
+    font-size: 15px !important;
+}
+
+
+/* =========================================================
+   قسم التقييمات
+========================================================= */
+
+.book-reviews-section {
+
+    width: 100% !important;
+
+    padding: 35px 40px 45px !important;
+
+    background: #fffdf8 !important;
+
+    border-top: 1px solid #eadfca !important;
+
+    direction: rtl !important;
+}
+
+
+.book-reviews-header {
+
+    text-align: center !important;
+
+    margin-bottom: 25px !important;
+}
+
+
+.book-reviews-header span {
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    gap: 8px !important;
+
+    color: #b58a38 !important;
+
+    font-size: 13px !important;
+
+    font-weight: 800 !important;
+}
+
+
+.book-reviews-header h3 {
+
+    margin: 8px 0 0 !important;
+
+    color: #45382b !important;
+
+    font-size: 21px !important;
+}
+
+
+/* =========================================================
+   ملخص التقييم
+========================================================= */
+
+.book-review-summary {
+
+    width: 100% !important;
+
+    display: grid !important;
+
+    grid-template-columns: 180px minmax(0, 1fr) !important;
+
+    gap: 35px !important;
+
+    align-items: center !important;
+
+    padding: 22px !important;
+
+    margin-bottom: 25px !important;
+
+    background: #f9f5ed !important;
+
+    border-radius: 16px !important;
+}
+
+
+.review-score {
+
+    text-align: center !important;
+}
+
+
+.review-score strong {
+
+    display: block !important;
+
+    color: #4a3928 !important;
+
+    font-size: 42px !important;
+
+    line-height: 1 !important;
+}
+
+
+.review-stars {
+
+    display: flex !important;
+
+    justify-content: center !important;
+
+    gap: 3px !important;
+
+    margin: 9px 0 !important;
+
+    direction: ltr !important;
+}
+
+
+.review-stars i {
+
+    color: #d5a43a !important;
+
+    font-size: 15px !important;
+}
+
+
+.review-score span {
+
+    color: #887865 !important;
+
+    font-size: 12px !important;
+}
+
+
+/* =========================================================
+   أشرطة التقييم
+========================================================= */
+
+.review-bars {
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    gap: 10px !important;
+}
+
+
+.review-bar-row {
+
+    display: grid !important;
+
+    grid-template-columns: 15px 20px minmax(0, 1fr) !important;
+
+    align-items: center !important;
+
+    gap: 8px !important;
+}
+
+
+.review-bar-row > span {
+
+    color: #655543 !important;
+
+    font-size: 12px !important;
+
+    font-weight: 700 !important;
+}
+
+
+.review-bar-row > i {
+
+    color: #d5a43a !important;
+
+    font-size: 12px !important;
+}
+
+
+.review-bar {
+
+    height: 8px !important;
+
+    background: #e6dccb !important;
+
+    border-radius: 20px !important;
+
+    overflow: hidden !important;
+}
+
+
+.review-bar > span {
+
+    display: block !important;
+
+    height: 100% !important;
+
+    border-radius: inherit !important;
+
+    background: #b58a38 !important;
+}
+
+
+/* =========================================================
+   التعليقات
+========================================================= */
+
+.book-reviews-list {
+
+    width: 100% !important;
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    gap: 15px !important;
+}
+
+
+.book-review {
+
+    width: 100% !important;
+
+    display: grid !important;
+
+    grid-template-columns: 180px minmax(0, 1fr) !important;
+
+    gap: 20px !important;
+
+    padding: 20px !important;
+
+    background: #fff !important;
+
+    border: 1px solid #eee5d8 !important;
+
+    border-radius: 14px !important;
+}
+
+
+.review-user {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 10px !important;
+}
+
+
+.review-avatar {
+
+    width: 42px !important;
+
+    height: 42px !important;
+
+    flex-shrink: 0 !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    border-radius: 50% !important;
+
+    background: #f1e8d7 !important;
+
+    color: #9a722e !important;
+
+    font-weight: 800 !important;
+}
+
+
+.review-user strong {
+
+    display: block !important;
+
+    color: #4a3928 !important;
+
+    font-size: 13px !important;
+}
+
+
+.review-user span {
+
+    display: block !important;
+
+    margin-top: 3px !important;
+
+    color: #998876 !important;
+
+    font-size: 11px !important;
+}
+
+
+.review-content {
+
+    min-width: 0 !important;
+
+    text-align: right !important;
+}
+
+
+.review-content .review-stars {
+
+    justify-content: flex-start !important;
+
+    margin: 0 0 7px !important;
+}
+
+
+.review-content p {
+
+    margin: 0 !important;
+
+    color: #6f6253 !important;
+
+    font-size: 13px !important;
+
+    line-height: 1.8 !important;
+}
+
+
+/* =========================================================
+   عارض صورة الصفحة
+========================================================= */
+
+.page-image-viewer {
+
+    position: fixed !important;
+
+    inset: 0 !important;
+
+    z-index: 100000 !important;
+
+    display: none !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    padding: 30px !important;
+
+    background: rgba(20, 18, 15, 0.9) !important;
+}
+
+
+.page-image-viewer.active {
+
+    display: flex !important;
+}
+
+
+#largePageImage {
+
+    max-width: 90vw !important;
+
+    max-height: 90vh !important;
+
+    width: auto !important;
+
+    height: auto !important;
+
+    object-fit: contain !important;
+
+    border-radius: 8px !important;
+
+    box-shadow: 0 20px 60px rgba(0,0,0,.35) !important;
+}
+
+
+.page-viewer-close {
+
+    position: absolute !important;
+
+    top: 25px !important;
+
+    left: 25px !important;
+
+    width: 45px !important;
+
+    height: 45px !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    border: none !important;
+
+    border-radius: 50% !important;
+
+    background: white !important;
+
+    color: #4b3c2d !important;
+
+    cursor: pointer !important;
+
+    font-size: 18px !important;
+}
+
+
+/* =========================================================
+   الجوال
+========================================================= */
+
+@media (max-width: 850px) {
+
+    .book-modal {
+
+        padding: 15px !important;
+
+    }
+
+
+    .book-modal-content {
+
+        width: 96vw !important;
+
+        max-height: 94vh !important;
+
+        border-radius: 20px !important;
+
+    }
+
+
+    .book-modal-body {
+
+        grid-template-columns: 1fr !important;
+
+        gap: 30px !important;
+
+        padding: 25px 20px !important;
+
+    }
+
+
+    .book-preview-cover-wrapper {
+
+        width: 220px !important;
+
+        height: 320px !important;
+
+    }
+
+
+    .book-fullscreen-btn {
+
+        width: 220px !important;
+
+    }
+
+
+    .book-pages-section,
+    .book-reviews-section {
+
+        padding: 28px 20px !important;
+
+    }
+
+
+    .book-pages-grid {
+
+        grid-template-columns: 1fr !important;
+
+    }
+
+
+    .book-page-card {
+
+        height: 420px !important;
+
+    }
+
+
+    .book-review-summary {
+
+        grid-template-columns: 1fr !important;
+
+        gap: 20px !important;
+
+    }
+
+
+    .book-review {
+
+        grid-template-columns: 1fr !important;
+
+        gap: 12px !important;
+
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .book-modal {
+
+        padding: 8px !important;
+
+    }
+
+
+    .book-modal-content {
+
+        width: 98vw !important;
+
+        max-height: 96vh !important;
+
+    }
+
+
+    .book-modal-topbar {
+
+        padding: 12px 15px !important;
+
+    }
+
+
+    .book-modal-body {
+
+        padding: 20px 15px !important;
+
+    }
+
+
+    .book-preview-cover-wrapper {
+
+        width: 190px !important;
+
+        height: 280px !important;
+
+    }
+
+
+    .book-fullscreen-btn {
+
+        width: 190px !important;
+
+    }
+
+
+    .book-pages-section,
+    .book-reviews-section {
+
+        padding: 25px 15px !important;
+
+    }
+
+
+    .book-page-card {
+
+        height: 360px !important;
+
+    }
+
+}
+
+
+/* =========================================================
+   منع الصفحة الأصلية من التحرك أثناء فتح المعاينة
+========================================================= */
+
+body.book-modal-open {
+
+    overflow: hidden !important;
+}
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.main-footer {
+    width: 100%;
+    background: #0c0a15;
+    border-top: 1px solid rgba(162, 118, 34, 0.25);
+    margin-top: 80px;
+    direction: rtl;
+}
+
+
+/* =====================================================
+   CONTAINER
+===================================================== */
+
+.footer-container {
+
+    width: min(1150px, 92%);
+
+    margin: 0 auto;
+
+    padding: 55px 0;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 90px;
+}
+
+
+/* =====================================================
+   BRAND - الشعار
+===================================================== */
+
+.footer-brand {
+
+    text-align: center;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+/* صورة الشعار */
+
+.footer-logo {
+
+    width: 120px;
+    height: 120px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 18px;
+}
+
+
+.footer-logo img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+}
+
+
+/* اسم المعرض */
+
+.footer-brand h2 {
+
+    margin: 0;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    color: #99883a;
+
+    line-height: 1.5;
+}
+
+
+/* العنوان الفرعي */
+
+.footer-subtitle {
+
+    margin-top: 3px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #b58a38;
+}
+
+
+/* وصف المعرض */
+
+.footer-brand p {
+
+    max-width: 430px;
+
+    margin: 15px auto 0;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 2;
+
+    color: #ad9630;
+
+}
+
+
+/* =====================================================
+   CONTACT - تواصل معنا
+===================================================== */
+
+.footer-contact {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    text-align: right;
+}
+
+
+/* العنوان */
+
+.footer-contact h3 {
+
+    position: relative;
+
+    margin: 0 0 10px;
+
+    padding-bottom: 8px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 23px;
+
+    font-weight: 800;
+
+    color: #6d4b1b;
+}
+
+
+/* الخط الذهبي */
+
+.footer-contact h3::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+
+    bottom: 0;
+
+    width: 55px;
+
+    height: 3px;
+
+    background: #b58a38;
+
+    border-radius: 20px;
+}
+
+
+/* النص */
+
+.contact-description {
+
+    margin: 0 0 18px;
+
+    max-width: 420px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+    color: #7e5e27;
+}
+
+
+/* =====================================================
+   CONTACT ITEMS
+===================================================== */
+
+.contact-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 12px;
+
+    text-decoration: none;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #878c8c;
+
+    transition: 0.3s ease;
+}
+
+
+.contact-item:hover {
+
+    color: #b58a38;
+
+    transform: translateX(-4px);
+}
+
+
+/* أيقونة البريد والهاتف */
+
+.contact-icon {
+
+    width: 38px;
+
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(144, 142, 139, 0.12);
+
+    color: #b58a38;
+
+    font-size: 15px;
+
+    transition: 0.3s ease;
+}
+
+
+.contact-item:hover .contact-icon {
+
+    background: #b58a38;
+
+    color: #fff;
+}
+
+
+/* =====================================================
+   SOCIAL MEDIA
+===================================================== */
+
+.footer-social {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 15px;
+
+    flex-wrap: wrap;
+}
+
+
+.footer-social-item {
+
+    min-width: 40px;
+
+    height: 40px;
+
+    padding: 0 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    border: 1px solid rgba(181, 138, 56, 0.28);
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.45);
+
+    color: #151313;
+
+    text-decoration: none;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+}
+
+
+.footer-social-item i {
+
+    font-size: 15px;
+
+    color: #b58a38;
+
+    transition: 0.3s ease;
+}
+
+
+.footer-social-item:hover {
+
+    background: #b58a38;
+
+    color: #fff;
+
+    border-color: #b58a38;
+
+    transform: translateY(-3px);
+}
+
+
+.footer-social-item:hover i {
+
+    color: #fff;
+}
+
+
+/* =====================================================
+   FOOTER BOTTOM
+===================================================== */
+
+.footer-bottom {
+
+    width: 100%;
+
+    border-top: 1px solid rgba(180, 124, 20, 0.18);
+
+    padding: 18px 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: (183, 139, 7, 0.25);
+}
+
+
+/* الحقوق */
+
+.copyright {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 12px;
+
+    color: #090606;
+
+    text-align: center;
+}
+
+
+.copyright-separator {
+
+    color: #b58a38;
+
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   RESPONSIVE - TABLET & MOBILE
+===================================================== */
+
+@media (max-width: 992px) {
+    .cart-area {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .features-inner {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .feature:not(:last-child) {
+        border-inline-end: none;
+    }
+}
+
+@media (max-width: 650px) {
+    .books-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 12px;
+    }
+
+    .book-card {
+        padding: 12px;
+    }
+
+    .book-card h4 {
+        font-size: 14px;
+    }
+
+    .cat-bar {
+        gap: 6px;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        justify-content: flex-start;
+    }
+
+    .features {
+        padding: 0 12px;
+    }
+
+    .features-inner {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+
+    .modal-body {
+        flex-direction: column;
+    }
+
+    .modal-card {
+        padding: 18px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding: 45px 20px;
+    }
+
+    .footer-brand {
+        order: 1;
+    }
+
+    .footer-contact {
+        order: 2;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-contact h3::after {
+        right: 50%;
+        transform: translateX(50%);
+    }
+
+    .contact-description {
+        text-align: center;
+    }
+
+    .contact-item {
+        justify-content: center;
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+
+    .footer-logo {
+        width: 105px;
+        height: 105px;
+    }
+
+    .footer-brand h2 {
+        font-size: 21px;
+    }
+
+    .footer-bottom {
+        padding: 16px 12px;
+    }
+
+    .copyright {
+        font-size: 11px;
+        gap: 7px;
+    }
+}

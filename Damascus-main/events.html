@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>الفعاليات | معرض الكتاب الدمشقي</title>
+
+
+    <!-- خط Cairo -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap"
+          rel="stylesheet">
+
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/events.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         HEADER / NAVBAR (شريط التنقل الموحد الاحترافي)
+    ====================================================== -->
+    <nav class="top-header">
+        <div class="header-container">
+            <!-- الشعار -->
+            <a href="index.html" class="logo" title="معرض الكتاب الدمشقي">
+                <img src="images/logo.png" alt="شعار معرض الكتاب الدمشقي">
+            </a>
+
+            <!-- عناصر الشريط وأزرار التنقل -->
+            <div class="nav-actions">
+                <!-- قائمة اللغات -->
+                <div class="language-selector" id="languageSelector">
+                    <button type="button" class="language-btn" id="languageBtn" aria-label="تغيير اللغة">
+                        <i class="fa-solid fa-globe"></i>
+                        <span id="currentLanguage">العربية</span>
+                        <i class="fa-solid fa-chevron-down arrow"></i>
+                    </button>
+                    <div class="language-menu" id="languageMenu">
+                        <button type="button" class="language-option active" data-lang="ar">
+                            <span>العربية</span>
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+                        <button type="button" class="language-option" data-lang="en">
+                            <span>English</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- الرئيسية -->
+                <a href="index.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-house"></i>
+                    <span data-i18n="nav_home">الرئيسية</span>
+                </a>
+
+                <!-- الكتب -->
+                <a href="books.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-book"></i>
+                    <span data-i18n="nav_books">الكتب</span>
+                </a>
+
+                <!-- الفعاليات -->
+                <a href="events.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span data-i18n="nav_events">الفعاليات</span>
+                </a>
+
+                <!-- اسأل المثقف -->
+                <a href="culture-quiz.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-brain"></i>
+                    <span data-i18n="nav_quiz">اسأل المثقف</span>
+                </a>
+
+                <!-- الوضع الداكن -->
+                <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="تبديل الوضع">
+                    <i class="fa-solid fa-moon"></i>
+                    <span data-i18n="dark">داكن</span>
+                </button>
+
+                <!-- الإشعارات -->
+                <a href="notifications.html" class="notification-link" aria-label="الإشعارات">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="notificationCount" class="notif-badge">0</span>
+                </a>
+
+                <!-- زر القائمة للجوال -->
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- القائمة الجانبية للشاشات الصغيرة -->
+        <div class="mobile-nav-drawer" id="mobileNavDrawer">
+            <a href="index.html" class="mobile-nav-item"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">الرئيسية</span></a>
+            <a href="books.html" class="mobile-nav-item"><i class="fa-solid fa-book"></i> <span data-i18n="nav_books">الكتب</span></a>
+            <a href="events.html" class="mobile-nav-item"><i class="fa-solid fa-calendar-days"></i> <span data-i18n="nav_events">الفعاليات</span></a>
+            <a href="culture-quiz.html" class="mobile-nav-item"><i class="fa-solid fa-brain"></i> <span data-i18n="nav_quiz">اسأل المثقف</span></a>
+            <a href="services.html" class="mobile-nav-item"><i class="fa-solid fa-concierge-bell"></i> <span data-i18n="nav_services">خدمات الزوار</span></a>
+            <a href="dalil.html" class="mobile-nav-item"><i class="fa-solid fa-map-location-dot"></i> <span data-i18n="nav_map">دليل المعرض</span></a>
+            <a href="authors.html" class="mobile-nav-item"><i class="fa-solid fa-feather"></i> <span data-i18n="nav_authors">المؤلفون</span></a>
+            <a href="booking.html" class="mobile-nav-item"><i class="fa-solid fa-ticket"></i> <span data-i18n="nav_booking">حجز تذكرة</span></a>
+        </div>
+    </nav>
+
+    <!-- ========================================
+         عنوان الصفحة
+    ======================================== -->
+
+    <section class="events-page-header">
+
+        <span data-i18n="events_header_sub">فعاليات المعرض</span>
+
+        <h1 data-i18n="events_header_title">اكتشف فعاليات معرض الكتاب</h1>
+
+        <p data-i18n="events_header_desc">ندوات ثقافية، توقيع كتب، ورش عمل وفعاليات مميزة تجمع القراء والكتاب.</p>
+    
+    </section>
+
+
+
+    <!-- ========================================
+         الفعاليات
+    ======================================== -->
+
+    <main class="events-container">
+
+
+        <!-- فعالية 1 -->
+
+        <article class="event-card">
+
+            <div class="event-image">
+
+                <img src="images/event-1.jpg"
+                     alt="ندوة ثقافية">
+
+                <span class="event-type">
+                    <i class="fa-solid fa-microphone"></i>
+                    <span data-i18n="event1_type">ندوة ثقافية</span>
+                </span>
+
+            </div>
+
+
+            <div class="event-content">
+
+                <h2 data-i18n="event1_title">
+                    مستقبل الكتاب العربي
+                </h2>
+
+                <p data-i18n="event1_desc">
+                    ندوة ثقافية تناقش مستقبل الكتاب العربي
+                    ودور القراءة في بناء المجتمع.
+                </p>
+
+
+                <div class="event-info">
+
+                    <div>
+                        <i class="fa-regular fa-calendar"></i>
+                        <span data-i18n="event1_date">15 أغسطس 2026</span>
+                    </div>
+
+                    <div>
+                        <i class="fa-regular fa-clock"></i>
+                        <span data-i18n="event1_time">05:00 مساءً</span>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span data-i18n="event1_loc">القاعة الرئيسية</span>
+                    </div>
+
+                </div>
+
+
+                <div class="event-person">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <span>
+                        <span data-i18n="event_speaker_label">المتحدث:</span>
+                        <strong data-i18n="event1_speaker">د. أحمد محمد</strong>
+                    </span>
+
+                </div>
+
+
+                <button class="details-btn" onclick="showEventDetailsById(1)">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <span data-i18n="event_details_btn">عرض التفاصيل</span>
+
+                </button>
+
+            </div>
+
+        </article>
+
+
+
+        <!-- فعالية 2 -->
+
+        <article class="event-card">
+
+            <div class="event-image">
+
+                <img src="images/event-2.jpg"
+                     alt="توقيع كتاب">
+
+                <span class="event-type">
+
+                    <i class="fa-solid fa-pen"></i>
+
+                    <span data-i18n="event2_type">توقيع كتاب</span>
+
+                </span>
+
+            </div>
+
+
+            <div class="event-content">
+
+                <h2 data-i18n="event2_title">
+                    لقاء مع المؤلف
+                </h2>
+
+                <p data-i18n="event2_desc">
+                    لقاء مباشر مع الكاتب للتعرف على
+                    أحدث إصداراته وتجربته في عالم الكتابة.
+                </p>
+
+
+                <div class="event-info">
+
+                    <div>
+                        <i class="fa-regular fa-calendar"></i>
+                        <span data-i18n="event2_date">17 أغسطس 2026</span>
+                    </div>
+
+                    <div>
+                        <i class="fa-regular fa-clock"></i>
+                        <span data-i18n="event2_time">06:30 مساءً</span>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span data-i18n="event2_loc">منصة المؤلفين</span>
+                    </div>
+
+                </div>
+
+
+                <div class="event-person">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <span>
+                        <span data-i18n="event_author_label">المؤلف:</span>
+                        <strong data-i18n="event2_speaker">محمد خالد</strong>
+                    </span>
+
+                </div>
+
+
+                <button class="details-btn" onclick="showEventDetailsById(2)">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <span data-i18n="event_details_btn">عرض التفاصيل</span>
+
+                </button>
+
+            </div>
+
+        </article>
+
+
+
+        <!-- فعالية 3 -->
+
+        <article class="event-card">
+
+            <div class="event-image">
+
+                <img src="images/event-3.jpg"
+                     alt="ورشة كتابة">
+
+                <span class="event-type">
+
+                    <i class="fa-solid fa-pen-nib"></i>
+
+                    <span data-i18n="event3_type">ورشة عمل</span>
+
+                </span>
+
+            </div>
+
+
+            <div class="event-content">
+
+                <h2 data-i18n="event3_title">
+                    أساسيات الكتابة الإبداعية
+                </h2>
+
+                <p data-i18n="event3_desc">
+                    ورشة تدريبية تساعد المشاركين
+                    على تطوير مهارات الكتابة والتعبير.
+                </p>
+
+
+                <div class="event-info">
+
+                    <div>
+                        <i class="fa-regular fa-calendar"></i>
+                        <span data-i18n="event3_date">20 أغسطس 2026</span>
+                    </div>
+
+                    <div>
+                        <i class="fa-regular fa-clock"></i>
+                        <span data-i18n="event3_time">04:00 مساءً</span>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span data-i18n="event3_loc">قاعة الورش</span>
+                    </div>
+
+                </div>
+
+
+                <div class="event-person">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <span>
+                        <span data-i18n="event_trainer_label">المدرب:</span>
+                        <strong data-i18n="event3_speaker">سارة أحمد</strong>
+                    </span>
+
+                </div>
+
+
+                <button class="details-btn" onclick="showEventDetailsById(3)">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <span data-i18n="event_details_btn">عرض التفاصيل</span>
+
+                </button>
+
+            </div>
+
+        </article>
+
+    </main>
+
+
+
+    <!-- ========================================
+         نافذة التفاصيل
+    ======================================== -->
+
+    <div class="event-modal"
+         id="eventModal">
+
+        <div class="event-modal-content">
+
+            <button class="close-modal"
+                    onclick="closeEventDetails()">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+
+            <span class="modal-label">
+                تفاصيل الفعالية
+            </span>
+
+
+            <h2 id="modalTitle">
+                اسم الفعالية
+            </h2>
+
+
+            <p id="modalDescription">
+                وصف الفعالية
+            </p>
+
+
+            <div class="modal-info">
+
+                <div>
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="modalDate"></span>
+                </div>
+
+                <div>
+                    <i class="fa-regular fa-clock"></i>
+                    <span id="modalTime"></span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span id="modalLocation"></span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-user"></i>
+                    <span id="modalPublisher"></span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <!-- =========================
+             الجانب الأيسر - الشعار
+        ========================== -->
+
+        <div class="footer-brand">
+
+            <div class="footer-logo">
+
+                <img
+                    src="images/logo.png"
+                    alt="شعار معرض الكتاب الدمشقي"
+                >
+
+            </div>
+
+            <h2>
+                معرض الكتاب الدمشقي
+            </h2>
+
+            <span class="footer-subtitle">
+                للثقافة والمعرفة
+            </span>
+
+            <p>
+                مساحة تجمع القراء والكتّاب والمثقفين
+                في تجربة ثقافية ومعرفية مميزة.
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             الجانب الأيمن - تواصل معنا
+        ========================== -->
+
+        <div class="footer-contact">
+
+            <h3>
+                تواصل معنا
+            </h3>
+
+            <p class="contact-description">
+                يسعدنا تواصلكم معنا والاستفسار
+                عن كل ما يخص معرض الكتاب الدمشقي.
+            </p>
+
+
+            <!-- البريد الإلكتروني -->
+
+            <a
+                href="mailto:info@damascusbookfair.com"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </span>
+
+                <span>
+                    info@damascusbookfair.com
+                </span>
+
+            </a>
+
+
+            <!-- الهاتف -->
+
+            <a
+                href="tel:+963000000000"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-phone"></i>
+                </span>
+
+                <span>
+                    +963 00 000 0000
+                </span>
+
+            </a>
+
+
+            <!-- وسائل التواصل -->
+
+            <div class="footer-social">
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Telegram">
+
+                    <i class="fa-brands fa-telegram"></i>
+
+                    <span>
+                        Telegram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Instagram">
+
+                    <i class="fa-brands fa-instagram"></i>
+
+                    <span>
+                        Instagram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Facebook">
+
+                    <i class="fa-brands fa-facebook-f"></i>
+
+                    <span>
+                        Facebook
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Twitter">
+
+                    <i class="fa-brands fa-x-twitter"></i>
+
+                    <span>
+                        Twitter
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         أسفل الفوتر
+    ========================== -->
+
+    <div class="footer-bottom">
+
+        <div class="copyright">
+
+            <span>
+                © 2026 معرض الكتاب الدمشقي
+            </span>
+
+            <span class="copyright-separator">
+                |
+            </span>
+
+            <span>
+                جميع الحقوق محفوظة
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+    <!-- JavaScript -->
+    <script src="js/notifications.js"></script>
+    <script src="js/dark-mode.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/events.js"></script>
+
+</body>
+
+</html>

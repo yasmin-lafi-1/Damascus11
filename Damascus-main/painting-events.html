@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>حفلات الرسم | معرض الكتاب الدمشقي</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/painting-events.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         HEADER / NAVBAR (شريط التنقل الموحد الاحترافي)
+    ====================================================== -->
+    <nav class="top-header">
+        <div class="header-container">
+            <!-- الشعار -->
+            <a href="index.html" class="logo" title="معرض الكتاب الدمشقي">
+                <img src="images/logo.png" alt="شعار معرض الكتاب الدمشقي">
+            </a>
+
+            <!-- عناصر الشريط وأزرار التنقل -->
+            <div class="nav-actions">
+                <!-- قائمة اللغات -->
+                <div class="language-selector" id="languageSelector">
+                    <button type="button" class="language-btn" id="languageBtn" aria-label="تغيير اللغة">
+                        <i class="fa-solid fa-globe"></i>
+                        <span id="currentLanguage">العربية</span>
+                        <i class="fa-solid fa-chevron-down arrow"></i>
+                    </button>
+                    <div class="language-menu" id="languageMenu">
+                        <button type="button" class="language-option active" data-lang="ar">
+                            <span>العربية</span>
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+                        <button type="button" class="language-option" data-lang="en">
+                            <span>English</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- الرئيسية -->
+                <a href="index.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-house"></i>
+                    <span data-i18n="nav_home">الرئيسية</span>
+                </a>
+
+                <!-- الكتب -->
+                <a href="books.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-book"></i>
+                    <span data-i18n="nav_books">الكتب</span>
+                </a>
+
+                <!-- الفعاليات -->
+                <a href="events.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span data-i18n="nav_events">الفعاليات</span>
+                </a>
+
+                <!-- اسأل المثقف -->
+                <a href="culture-quiz.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-brain"></i>
+                    <span data-i18n="nav_quiz">اسأل المثقف</span>
+                </a>
+
+                <!-- الوضع الداكن -->
+                <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="تبديل الوضع">
+                    <i class="fa-solid fa-moon"></i>
+                    <span data-i18n="dark">داكن</span>
+                </button>
+
+                <!-- الإشعارات -->
+                <a href="notifications.html" class="notification-link" aria-label="الإشعارات">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="notificationCount" class="notif-badge">0</span>
+                </a>
+
+                <!-- زر القائمة للجوال -->
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- القائمة الجانبية للشاشات الصغيرة -->
+        <div class="mobile-nav-drawer" id="mobileNavDrawer">
+            <a href="index.html" class="mobile-nav-item"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">الرئيسية</span></a>
+            <a href="books.html" class="mobile-nav-item"><i class="fa-solid fa-book"></i> <span data-i18n="nav_books">الكتب</span></a>
+            <a href="events.html" class="mobile-nav-item"><i class="fa-solid fa-calendar-days"></i> <span data-i18n="nav_events">الفعاليات</span></a>
+            <a href="culture-quiz.html" class="mobile-nav-item"><i class="fa-solid fa-brain"></i> <span data-i18n="nav_quiz">اسأل المثقف</span></a>
+            <a href="services.html" class="mobile-nav-item"><i class="fa-solid fa-concierge-bell"></i> <span data-i18n="nav_services">خدمات الزوار</span></a>
+            <a href="dalil.html" class="mobile-nav-item"><i class="fa-solid fa-map-location-dot"></i> <span data-i18n="nav_map">دليل المعرض</span></a>
+            <a href="authors.html" class="mobile-nav-item"><i class="fa-solid fa-feather"></i> <span data-i18n="nav_authors">المؤلفون</span></a>
+            <a href="booking.html" class="mobile-nav-item"><i class="fa-solid fa-ticket"></i> <span data-i18n="nav_booking">حجز تذكرة</span></a>
+        </div>
+    </nav>
+
+    <!-- ================================
+         TOP BAR
+    ================================= -->
+
+    <header class="top-bar">
+
+        <a href="index.html" class="back-link">
+            <i class="fa-solid fa-arrow-right"></i>
+            العودة إلى المعرض
+        </a>
+
+        <div class="mini-logo">
+
+            <div class="mini-logo-icon">
+                <i class="fa-solid fa-palette"></i>
+            </div>
+
+            <div class="mini-logo-text">
+                <strong>معرض الكتاب الدمشقي</strong>
+                <span>للثقافة والفنون</span>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================================
+         HERO
+    ================================= -->
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <i class="fa-solid fa-paintbrush"></i>
+                    <span data-i18n="pe_eyebrow">فعاليات فنية حيّة</span>
+                </div>
+
+                <h1>
+                    <span data-i18n="pe_title_1">حين يصبح</span>
+                    <span data-i18n="pe_title_2">الرسم</span>
+                    <span data-i18n="pe_title_3">حكاية</span>
+                </h1>
+
+                <p class="hero-description" data-i18n="pe_hero_desc">
+                    عيشوا لحظة ولادة اللوحة أمام أعينكم،
+                    حيث تمتزج الألوان بالموسيقى والخيال،
+                    ويحوّل الفن لحظات عابرة إلى ذكريات لا تُنسى.
+                </p>
+
+                <a href="#events" class="hero-button">
+                    <span data-i18n="pe_hero_btn">اكتشف حفلات الرسم</span>
+                    <i class="fa-solid fa-arrow-down"></i>
+                </a>
+
+            </div>
+
+
+            <div class="hero-art">
+
+                <div class="paint-circle"></div>
+                <div class="paint-circle two"></div>
+
+                <div class="painting-frame">
+
+                    <img
+                        class="painting"
+                        src="images/maim/main.jpg"
+                        alt="لوحة فنية">
+
+                </div>
+
+                <i class="fa-solid fa-paintbrush brush"></i>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================
+             EVENTS
+        ================================= -->
+
+        <section class="section" id="events">
+
+            <div class="section-heading">
+
+                <div class="small-title">
+                    PAINTING NIGHTS
+                </div>
+
+                <h2 data-i18n="pe_sec_title">حفلات الرسم</h2>
+
+                <p data-i18n="pe_sec_desc">
+                    أمسيات فنية تجمع الفنانين ومحبي الفن
+                    في تجربة مختلفة بين الألوان والحكايات.
+                </p>
+
+            </div>
+
+
+            <div class="events-grid">
+
+
+                <!-- EVENT 01 -->
+
+                <article class="event-card">
+
+                    <div class="event-image">
+
+                        <span class="event-number">01</span>
+
+                        <img
+                            src="images/maim/main1.jpg"
+                            alt="ليلة الألوان">
+
+                    </div>
+
+                    <div class="event-content">
+
+                        <span class="event-tag" data-i18n="pe_card1_tag">
+                            أمسية فنية
+                        </span>
+
+                        <h3 data-i18n="pe_card1_title">
+                            ليلة الألوان
+                        </h3>
+
+                        <p data-i18n="pe_card1_desc">
+                            أمسية مفتوحة يعيش فيها الزوار
+                            تجربة الرسم المباشر ومشاهدة اللوحة
+                            وهي تولد أمامهم.
+                        </p>
+
+                        <div class="event-details">
+
+                            <div class="detail">
+                                <i class="fa-regular fa-calendar"></i>
+                                <span data-i18n="pe_card1_date">السبت 29 آب</span>
+                            </div>
+
+                            <div class="detail">
+                                <i class="fa-regular fa-clock"></i>
+                                <span data-i18n="pe_card1_time">06:00 مساءً</span>
+                            </div>
+
+                            <div class="detail">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span data-i18n="pe_card1_loc">القاعة الفنية الرئيسية</span>
+                            </div>
+
+                        </div>
+
+                        <button
+                            class="event-button"
+                            data-title="ليلة الألوان"
+                            data-title-en="Night of Colors"
+                            data-image="images/painting-event-1.jpg"
+                            data-description="أمسية فنية نابضة بالحياة، يشارك فيها الفنانون أمام الجمهور في رسم لوحات مستوحاة من دمشق وذاكرتها وألوانها."
+                            data-desc-en="A vibrant live art session where distinguished artists paint panoramic works inspired by Damascene colors and memories before a live audience.">
+
+                            <span data-i18n="pe_card_btn">استكشف الفعالية</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- EVENT 02 -->
+
+                <article class="event-card">
+
+                    <div class="event-image">
+
+                        <span class="event-number">02</span>
+
+                        <img
+                            src="images/maim/main2.jpg"
+                            alt="ألوان من دمشق">
+
+                    </div>
+
+                    <div class="event-content">
+
+                        <span class="event-tag" data-i18n="pe_card2_tag">
+                            فن وتراث
+                        </span>
+
+                        <h3 data-i18n="pe_card2_title">
+                            ألوان من دمشق
+                        </h3>
+
+                        <p data-i18n="pe_card2_desc">
+                            رحلة بصرية بين الياسمين الدمشقي
+                            والأبواب القديمة والأسواق والحارات
+                            التي تحمل ذاكرة المدينة.
+                        </p>
+
+                        <div class="event-details">
+
+                            <div class="detail">
+                                <i class="fa-regular fa-calendar"></i>
+                                <span data-i18n="pe_card2_date">الأحد 30 آب</span>
+                            </div>
+
+                            <div class="detail">
+                                <i class="fa-regular fa-clock"></i>
+                                <span data-i18n="pe_card2_time">05:30 مساءً</span>
+                            </div>
+
+                            <div class="detail">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span data-i18n="pe_card2_loc">جناح التراث والفنون</span>
+                            </div>
+
+                        </div>
+
+                        <button
+                            class="event-button"
+                            data-title="ألوان من دمشق"
+                            data-title-en="Colors of Damascus"
+                            data-image="images/painting-event-2.jpg"
+                            data-description="فعالية فنية مستوحاة من دمشق القديمة، يرسم خلالها الفنانون تفاصيل من التراث الدمشقي بأسلوب معاصر."
+                            data-desc-en="An open artistic gathering honoring ancient Damascus, depicting jasmine gates, historic alleyways, and courtyard heritage in contemporary styles.">
+
+                            <span data-i18n="pe_card_btn">استكشف الفعالية</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- EVENT 03 -->
+
+                <article class="event-card">
+
+                    <div class="event-image">
+
+                        <span class="event-number">03</span>
+
+                        <img
+                            src="images/maim/main3.jpg"
+                            alt="الرسم والموسيقى">
+
+                    </div>
+
+                    <div class="event-content">
+
+                        <span class="event-tag" data-i18n="pe_card3_tag">
+                            موسيقى وفن
+                        </span>
+
+                        <h3 data-i18n="pe_card3_title">
+                            الرسم والموسيقى
+                        </h3>
+
+                        <p data-i18n="pe_card3_desc">
+                            لوحة تولد على إيقاع الموسيقى،
+                            حيث يتحول الصوت إلى لون والحركة
+                            إلى خطوط نابضة بالحياة.
+                        </p>
+
+                        <div class="event-details">
+
+                            <div class="detail">
+                                <i class="fa-regular fa-calendar"></i>
+                                <span data-i18n="pe_card3_date">الخميس 3 أيلول</span>
+                            </div>
+
+                            <div class="detail">
+                                <i class="fa-regular fa-clock"></i>
+                                <span data-i18n="pe_card3_time">07:00 مساءً</span>
+                            </div>
+
+                            <div class="detail">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span data-i18n="pe_card3_loc">المسرح الثقافي</span>
+                            </div>
+
+                        </div>
+
+                        <button
+                            class="event-button"
+                            data-title="الرسم والموسيقى"
+                            data-title-en="Painting & Music Fusion"
+                            data-image="images/painting-event-3.jpg"
+                            data-description="تجربة تجمع الموسيقى بالرسم المباشر، ليصنع الفنان لوحته مستلهماً الإيقاعات والألحان أمام الجمهور."
+                            data-desc-en="A sensory live performance fusing live classical melodies with rapid canvas painting, translating harmonies into expressive brush strokes.">
+
+                            <span data-i18n="pe_card_btn">استكشف الفعالية</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- EVENT 04 -->
+
+                <article class="event-card">
+
+                    <div class="event-image">
+
+                        <span class="event-number">04</span>
+
+                        <img
+                            src="images/maim/main4.jpg"
+                            alt="المرسم المفتوح">
+
+                    </div>
+
+                    <div class="event-content">
+
+                        <span class="event-tag" data-i18n="pe_card4_tag">
+                            تجربة تفاعلية
+                        </span>
+
+                        <h3 data-i18n="pe_card4_title">
+                            المرسم المفتوح
+                        </h3>
+
+                        <p data-i18n="pe_card4_desc">
+                            مساحة مفتوحة للأطفال والشباب
+                            لاكتشاف عالم الرسم وتجربة الألوان
+                            بحرية وإبداع.
+                        </p>
+
+                        <div class="event-details">
+
+                            <div class="detail">
+                                <i class="fa-regular fa-calendar"></i>
+                                <span data-i18n="pe_card4_date">الجمعة 4 أيلول</span>
+                            </div>
+
+                            <div class="detail">
+                                <i class="fa-regular fa-clock"></i>
+                                <span data-i18n="pe_card4_time">04:00 مساءً</span>
+                            </div>
+
+                            <div class="detail">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span data-i18n="pe_card4_loc">المرسم الإبداعي</span>
+                            </div>
+
+                        </div>
+
+                        <button
+                            class="event-button"
+                            data-title="المرسم المفتوح"
+                            data-title-en="The Open Studio"
+                            data-image="images/painting-event-4.jpg"
+                            data-description="مرسم تفاعلي يتيح للزوار تجربة الرسم بأنفسهم، مع وجود فنانين لمساعدتهم واكتشاف مواهبهم الفنية."
+                            data-desc-en="An interactive creative open-air studio where attendees of all ages experiment with oils, acrylics, and watercolours under professional guidance.">
+
+                            <span data-i18n="pe_card_btn">استكشف الفعالية</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- EVENT 05 -->
+
+                <article class="event-card">
+
+                    <div class="event-image">
+
+                        <span class="event-number">05</span>
+
+                        <img
+                            src="images/maim/mian5.jpg"
+                            alt="روح التراث">
+
+                    </div>
+
+                    <div class="event-content">
+
+                        <span class="event-tag" data-i18n="pe_card5_tag">
+                            تراث سوري
+                        </span>
+
+                        <h3 data-i18n="pe_card5_title">
+                            روح التراث
+                        </h3>
+
+                        <p data-i18n="pe_card5_desc">
+                            لوحات مستوحاة من التراث السوري،
+                            من الأزياء والأبواب والنقوش
+                            إلى تفاصيل الحياة اليومية.
+                        </p>
+
+                        <div class="event-details">
+
+                            <div class="detail">
+                                <i class="fa-regular fa-calendar"></i>
+                                <span data-i18n="pe_card5_date">السبت 5 أيلول</span>
+                            </div>
+
+                            <div class="detail">
+                                <i class="fa-regular fa-clock"></i>
+                                <span data-i18n="pe_card5_time">06:30 مساءً</span>
+                            </div>
+
+                            <div class="detail">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span data-i18n="pe_card5_loc">قاعة التراث</span>
+                            </div>
+
+                        </div>
+
+                        <button
+                            class="event-button"
+                            data-title="روح التراث"
+                            data-title-en="Spirit of Heritage"
+                            data-image="images/painting-event-5.jpg"
+                            data-description="فعالية تحتفي بالتراث السوري من خلال الرسم، وتعيد تقديم التفاصيل القديمة بروح فنية معاصرة."
+                            data-desc-en="An exhibition celebrating timeless Levantine attire, architecture, and folklore transformed into modern canvas art.">
+
+                            <span data-i18n="pe_card_btn">استكشف الفعالية</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- EVENT 06 -->
+
+                <article class="event-card">
+
+                    <div class="event-image">
+
+                        <span class="event-number">06</span>
+
+                        <img
+                            src="images/maim/mian6.jpg"
+                            alt="لوحتك أنت">
+
+                    </div>
+
+                    <div class="event-content">
+
+                        <span class="event-tag" data-i18n="pe_card6_tag">
+                            شارك معنا
+                        </span>
+
+                        <h3 data-i18n="pe_card6_title">
+                            لوحتك أنت
+                        </h3>
+
+                        <p data-i18n="pe_card6_desc">
+                            ليس عليك أن تكون فناناً محترفاً،
+                            فقط اترك خيالك يرسم وشاركنا
+                            لوحتك في نهاية الأمسية.
+                        </p>
+
+                        <div class="event-details">
+
+                            <div class="detail">
+                                <i class="fa-regular fa-calendar"></i>
+                                <span data-i18n="pe_card6_date">الأحد 6 أيلول</span>
+                            </div>
+
+                            <div class="detail">
+                                <i class="fa-regular fa-clock"></i>
+                                <span data-i18n="pe_card6_time">05:00 مساءً</span>
+                            </div>
+
+                            <div class="detail">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span data-i18n="pe_card6_loc">الساحة الفنية</span>
+                            </div>
+
+                        </div>
+
+                        <button
+                            class="event-button"
+                            data-title="لوحتك أنت"
+                            data-title-en="Paint Your Story"
+                            data-image="images/painting-event-6.jpg"
+                            data-description="فعالية مفتوحة لكل الزوار، حيث يحصل المشاركون على أدوات الرسم ويصنعون لوحاتهم الخاصة وسط أجواء فنية جميلة."
+                            data-desc-en="A community participation session where all visitors receive complimentary painting supplies to create personal keepsake canvases.">
+
+                            <span data-i18n="pe_card_btn">استكشف الفعالية</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================
+             EXPERIENCE
+        ================================= -->
+
+        <section class="experience">
+
+            <div class="experience-inner">
+
+                <div>
+
+                    <div class="eyebrow">
+                        <i class="fa-solid fa-sparkles"></i>
+                        أكثر من مجرد لوحة
+                    </div>
+
+                    <h2>
+                        الفن هنا يُعاش
+                    </h2>
+
+                    <p>
+                        لا تأتي إلى حفلات الرسم لمشاهدة لوحة فقط،
+                        بل لتعيش اللحظة التي تتحول فيها الفكرة
+                        إلى لون، واللون إلى شكل، والشكل إلى حكاية.
+                    </p>
+
+                </div>
+
+
+                <div class="features">
+
+                    <div class="feature">
+                        <i class="fa-solid fa-palette"></i>
+                        <h4>رسم مباشر</h4>
+                        <span>شاهد اللوحة وهي تولد أمامك</span>
+                    </div>
+
+                    <div class="feature">
+                        <i class="fa-solid fa-music"></i>
+                        <h4>أجواء موسيقية</h4>
+                        <span>الموسيقى ترافق لحظات الإبداع</span>
+                    </div>
+
+                    <div class="feature">
+                        <i class="fa-solid fa-people-group"></i>
+                        <h4>تجربة جماعية</h4>
+                        <span>شارك الفنانين والزوار لحظاتهم</span>
+                    </div>
+
+                    <div class="feature">
+                        <i class="fa-solid fa-brush"></i>
+                        <h4>جرّب بنفسك</h4>
+                        <span>اترك أثرك في المرسم المفتوح</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================
+             QUOTE
+        ================================= -->
+
+        <section class="quote">
+
+            <div class="quote-icon">
+                <i class="fa-solid fa-quote-right"></i>
+            </div>
+
+            <p>
+                "الفن ليس ما تراه فقط،
+                بل ما يجعلك تشعر به."
+            </p>
+
+            <small>
+                — من روح حفلات الرسم
+            </small>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================================
+         FOOTER
+    ================================= -->
+
+    <footer>
+
+        معرض الكتاب الدمشقي
+        <span>•</span>
+        للثقافة والفنون
+
+    </footer>
+
+
+    <!-- ================================
+         MODAL
+    ================================= -->
+
+    <div class="modal" id="eventModal">
+
+        <div class="modal-box">
+
+            <div class="modal-image">
+
+                <img id="modalImage" src="" alt="">
+
+            </div>
+
+            <div class="modal-body">
+
+                <button class="modal-close" id="modalClose">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <h2 id="modalTitle"></h2>
+
+                <p id="modalDescription"></p>
+
+            </div>
+
+        </div>
+
+    </div>
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <!-- =========================
+             الجانب الأيسر - الشعار
+        ========================== -->
+
+        <div class="footer-brand">
+
+            <div class="footer-logo">
+
+                <img
+                    src="images/logo.png"
+                    alt="شعار معرض الكتاب الدمشقي"
+                >
+
+            </div>
+
+            <h2>
+                معرض الكتاب الدمشقي
+            </h2>
+
+            <span class="footer-subtitle">
+                للثقافة والمعرفة
+            </span>
+
+            <p>
+                مساحة تجمع القراء والكتّاب والمثقفين
+                في تجربة ثقافية ومعرفية مميزة.
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             الجانب الأيمن - تواصل معنا
+        ========================== -->
+
+        <div class="footer-contact">
+
+            <h3>
+                تواصل معنا
+            </h3>
+
+            <p class="contact-description">
+                يسعدنا تواصلكم معنا والاستفسار
+                عن كل ما يخص معرض الكتاب الدمشقي.
+            </p>
+
+
+            <!-- البريد الإلكتروني -->
+
+            <a
+                href="mailto:info@damascusbookfair.com"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </span>
+
+                <span>
+                    info@damascusbookfair.com
+                </span>
+
+            </a>
+
+
+            <!-- الهاتف -->
+
+            <a
+                href="tel:+963000000000"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-phone"></i>
+                </span>
+
+                <span>
+                    +963 00 000 0000
+                </span>
+
+            </a>
+
+
+            <!-- وسائل التواصل -->
+
+            <div class="footer-social">
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Telegram">
+
+                    <i class="fa-brands fa-telegram"></i>
+
+                    <span>
+                        Telegram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Instagram">
+
+                    <i class="fa-brands fa-instagram"></i>
+
+                    <span>
+                        Instagram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Facebook">
+
+                    <i class="fa-brands fa-facebook-f"></i>
+
+                    <span>
+                        Facebook
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Twitter">
+
+                    <i class="fa-brands fa-x-twitter"></i>
+
+                    <span>
+                        Twitter
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         أسفل الفوتر
+    ========================== -->
+
+    <div class="footer-bottom">
+
+        <div class="copyright">
+
+            <span>
+                © 2026 معرض الكتاب الدمشقي
+            </span>
+
+            <span class="copyright-separator">
+                |
+            </span>
+
+            <span>
+                جميع الحقوق محفوظة
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+    <!-- JavaScript -->
+    <script src="js/notifications.js"></script>
+    <script src="js/dark-mode.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/painting-events.js"></script>
+
+</body>
+
+</html>

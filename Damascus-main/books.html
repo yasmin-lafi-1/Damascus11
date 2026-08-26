@@ -1,0 +1,3147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>داخل الكتاب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="css/books.css"> 
+<link rel="stylesheet" href="css/dark-mode.css">
+<link rel="stylesheet" href="css/navbar.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- =====================================================
+         HEADER / NAVBAR (شريط التنقل الموحد الاحترافي)
+    ====================================================== -->
+    <nav class="top-header">
+        <div class="header-container">
+            <!-- الشعار -->
+            <a href="index.html" class="logo" title="معرض الكتاب الدمشقي">
+                <img src="images/logo.png" alt="شعار معرض الكتاب الدمشقي">
+            </a>
+
+            <!-- عناصر الشريط وأزرار التنقل -->
+            <div class="nav-actions">
+                <!-- قائمة اللغات -->
+                <div class="language-selector" id="languageSelector">
+                    <button type="button" class="language-btn" id="languageBtn" aria-label="تغيير اللغة">
+                        <i class="fa-solid fa-globe"></i>
+                        <span id="currentLanguage">العربية</span>
+                        <i class="fa-solid fa-chevron-down arrow"></i>
+                    </button>
+                    <div class="language-menu" id="languageMenu">
+                        <button type="button" class="language-option active" data-lang="ar">
+                            <span>العربية</span>
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+                        <button type="button" class="language-option" data-lang="en">
+                            <span>English</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- الرئيسية -->
+                <a href="index.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-house"></i>
+                    <span data-i18n="nav_home">الرئيسية</span>
+                </a>
+
+                <!-- الكتب -->
+                <a href="books.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-book"></i>
+                    <span data-i18n="nav_books">الكتب</span>
+                </a>
+
+                <!-- الفعاليات -->
+                <a href="events.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span data-i18n="nav_events">الفعاليات</span>
+                </a>
+
+                <!-- اسأل المثقف -->
+                <a href="culture-quiz.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-brain"></i>
+                    <span data-i18n="nav_quiz">اسأل المثقف</span>
+                </a>
+
+                <!-- الوضع الداكن -->
+                <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="تبديل الوضع">
+                    <i class="fa-solid fa-moon"></i>
+                    <span data-i18n="dark">داكن</span>
+                </button>
+
+                <!-- الإشعارات -->
+                <a href="notifications.html" class="notification-link" aria-label="الإشعارات">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="notificationCount" class="notif-badge">0</span>
+                </a>
+
+                <!-- زر القائمة للجوال -->
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- القائمة الجانبية للشاشات الصغيرة -->
+        <div class="mobile-nav-drawer" id="mobileNavDrawer">
+            <a href="index.html" class="mobile-nav-item"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">الرئيسية</span></a>
+            <a href="books.html" class="mobile-nav-item"><i class="fa-solid fa-book"></i> <span data-i18n="nav_books">الكتب</span></a>
+            <a href="events.html" class="mobile-nav-item"><i class="fa-solid fa-calendar-days"></i> <span data-i18n="nav_events">الفعاليات</span></a>
+            <a href="culture-quiz.html" class="mobile-nav-item"><i class="fa-solid fa-brain"></i> <span data-i18n="nav_quiz">اسأل المثقف</span></a>
+            <a href="services.html" class="mobile-nav-item"><i class="fa-solid fa-concierge-bell"></i> <span data-i18n="nav_services">خدمات الزوار</span></a>
+            <a href="dalil.html" class="mobile-nav-item"><i class="fa-solid fa-map-location-dot"></i> <span data-i18n="nav_map">دليل المعرض</span></a>
+            <a href="authors.html" class="mobile-nav-item"><i class="fa-solid fa-feather"></i> <span data-i18n="nav_authors">المؤلفون</span></a>
+            <a href="booking.html" class="mobile-nav-item"><i class="fa-solid fa-ticket"></i> <span data-i18n="nav_booking">حجز تذكرة</span></a>
+        </div>
+    </nav>
+
+<header class="site-header">
+  <h1><span class="orn">❦</span> داخل الكتاب <span class="orn">❦</span></h1>
+  <p>استكشف الكتب حسب الأقسام المختلفة</p>
+</header>
+
+<main>
+  <section id="homeView">
+    <h2 class="section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      الأقسام الرئيسية
+    </h2>
+    <div class="categories" id="categoriesGrid"></div>
+  </section>
+
+  <section id="categoryView" hidden>
+    <button class="back-btn" id="backBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      الرجوع إلى الأقسام
+    </button>
+    <h2 class="section-title" id="catTitle"></h2>
+    <p class="cat-page-desc" id="catDesc"></p>
+    <div class="books-grid" id="booksGrid"></div>
+  </section>
+
+
+<!-- =====================================================
+     الأكثر مبيعاً
+===================================================== -->
+
+<section class="best-selling-section" id="best-selling">
+
+    <div class="best-selling-header">
+
+        <div class="best-selling-title">
+
+            <span class="section-label">
+                الأكثر طلباً من الزوار
+            </span>
+
+            <h2>
+                🔥 الأكثر مبيعاً
+            </h2>
+
+            <p>
+                الكتب التي نالت إعجاب زوار المعرض وكانت الأكثر اختياراً
+            </p>
+
+        </div>
+
+
+        <a href="#" class="view-all-books">
+            عرض جميع الكتب
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+
+    </div>
+
+
+    <div class="best-selling-books">
+
+
+        <!-- =================================================
+             الكتاب الأول
+        ================================================== -->
+
+        <div class="best-book-card">
+
+            <div class="best-book-image">
+
+                <span class="best-badge">
+                    <i class="fa-solid fa-fire"></i>
+                    الأكثر مبيعاً
+                </span>
+
+
+                <button
+                    type="button"
+                    class="favorite-btn"
+                    aria-label="إضافة الكتاب إلى المفضلة"
+                    title="إضافة إلى المفضلة"
+                    data-book="فتى الاندلس">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </button>
+
+
+                <img
+                    src="images/books/book1.jpg"
+                    alt="غلاف فتى الأندلس">
+
+            </div>
+
+
+            <div class="best-book-info">
+
+                <span class="book-category">
+                    تاريخ
+                </span>
+
+                <h3>
+                    فتى الاندلس
+                </h3>
+
+                <p class="book-author">
+                    محمود ماهر
+                </p>
+
+
+                <div class="book-bottom">
+
+                    <span class="book-price">
+                        20,000 ل.س
+                    </span>
+
+
+                    <button
+                        type="button"
+                        class="book-cart"
+                        data-title="فتى الاندلس"
+                        data-author="محمود ماهر"
+                        data-price="20000"
+                        data-image="images/books/book1.jpg"
+                        title="إضافة إلى السلة">
+
+                        <i class="fa-solid fa-cart-shopping"></i>
+
+                    </button>
+
+                </div>
+
+
+                <!-- زر عرض الكتاب -->
+
+                <button
+                    type="button"
+                    class="best-view-book"
+                    data-book-id="book1">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                    عرض الكتاب
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             الكتاب الثاني
+        ================================================== -->
+
+        <div class="best-book-card">
+
+            <div class="best-book-image">
+
+                <span class="best-badge">
+                    <i class="fa-solid fa-fire"></i>
+                    الأكثر مبيعاً
+                </span>
+
+
+                <button
+                    type="button"
+                    class="favorite-btn"
+                    data-book="حضارة العرب"
+                    title="إضافة إلى المفضلة">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </button>
+
+
+                <img
+                    src="images/books/book2.jpg"
+                    alt="غلاف حضارة العرب">
+
+            </div>
+
+
+            <div class="best-book-info">
+
+                <span class="book-category">
+                    أدب
+                </span>
+
+                <h3>
+                    حضارة العرب
+                </h3>
+
+                <p class="book-author">
+                    غستوف لو بون
+                </p>
+
+
+                <div class="book-bottom">
+
+                    <span class="book-price">
+                        18,000 ل.س
+                    </span>
+
+
+                    <button
+                        type="button"
+                        class="book-cart"
+                        data-title="حضارة العرب"
+                        data-author="غستوف لو بون"
+                        data-price="18000"
+                        data-image="images/books/book2.jpg"
+                        title="إضافة إلى السلة">
+
+                        <i class="fa-solid fa-cart-shopping"></i>
+
+                    </button>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="best-view-book"
+                    data-book-id="book2">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                    عرض الكتاب
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             الكتاب الثالث
+        ================================================== -->
+
+        <div class="best-book-card">
+
+            <div class="best-book-image">
+
+                <span class="best-badge">
+                    <i class="fa-solid fa-fire"></i>
+                    الأكثر مبيعاً
+                </span>
+
+
+                <button
+                    type="button"
+                    class="favorite-btn"
+                    data-book="اراس"
+                    title="إضافة إلى المفضلة">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </button>
+
+
+                <img
+                    src="images/books/book3.jpg"
+                    alt="غلاف اراس">
+
+            </div>
+
+
+            <div class="best-book-info">
+
+                <span class="book-category">
+                    روايات
+                </span>
+
+                <h3>
+                    اراس
+                </h3>
+
+                <p class="book-author">
+                    احمد ال حمدان
+                </p>
+
+
+                <div class="book-bottom">
+
+                    <span class="book-price">
+                        22,000 ل.س
+                    </span>
+
+
+                    <button
+                        type="button"
+                        class="book-cart"
+                        data-title="اراس"
+                        data-author="احمد ال حمدان"
+                        data-price="22000"
+                        data-image="images/books/book3.jpg"
+                        title="إضافة إلى السلة">
+
+                        <i class="fa-solid fa-cart-shopping"></i>
+
+                    </button>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="best-view-book"
+                    data-book-id="book3">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                    عرض الكتاب
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             الكتاب الرابع
+        ================================================== -->
+
+        <div class="best-book-card">
+
+            <div class="best-book-image">
+
+                <span class="best-badge">
+                    <i class="fa-solid fa-fire"></i>
+                    الأكثر مبيعاً
+                </span>
+
+
+                <button
+                    type="button"
+                    class="favorite-btn"
+                    data-book="المنكسرة قلوبهم"
+                    title="إضافة إلى المفضلة">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </button>
+
+
+                <img
+                    src="images/books/book4.jpg"
+                    alt="غلاف المنكسرة قلوبهم">
+
+            </div>
+
+
+            <div class="best-book-info">
+
+                <span class="book-category">
+                    فنون
+                </span>
+
+                <h3>
+                    المنكسرة قلوبهم
+                </h3>
+
+                <p class="book-author">
+                    ادهم شرقاوي
+                </p>
+
+
+                <div class="book-bottom">
+
+                    <span class="book-price">
+                        15,000 ل.س
+                    </span>
+
+
+                    <button
+                        type="button"
+                        class="book-cart"
+                        data-title="المنكسرة قلوبهم"
+                        data-author="ادهم شرقاوي"
+                        data-price="15000"
+                        data-image="images/books/book4.jpg"
+                        title="إضافة إلى السلة">
+
+                        <i class="fa-solid fa-cart-shopping"></i>
+
+                    </button>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="best-view-book"
+                    data-book-id="book4">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                    عرض الكتاب
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     كتب الخصومات والعروض
+===================================================== -->
+
+<section class="offers-section">
+
+    <div class="offers-header">
+
+        <span>
+            عروض مميزة
+        </span>
+
+        <h2>
+            كتب الخصومات والعروض
+        </h2>
+
+        <p>
+            اكتشف مجموعة من الكتب المميزة بأسعار خاصة
+            واستفد من العروض المقدمة من دور النشر.
+        </p>
+
+    </div>
+
+
+    <div class="offers-grid">
+
+
+        <!-- =================================================
+             الكتاب الأول
+        ================================================== -->
+
+        <div class="book-offer">
+
+            <div class="discount">
+                خصم 30%
+            </div>
+
+
+            <div class="book-image">
+
+                <img
+                    src="images/books/book5.jpg"
+                    alt="الصحابة كما لم تعرفهم من قبل">
+
+            </div>
+
+
+            <div class="book-info">
+
+                <h3>
+                    الصحابة كما لم تعرفهم من قبل
+                </h3>
+
+                <p>
+                    أدهم شرقاوي
+                </p>
+
+
+                <div class="price">
+
+                    <span class="old-price">
+                        15,000 ل.س
+                    </span>
+
+                    <span class="new-price">
+                        10,500 ل.س
+                    </span>
+
+                </div>
+
+
+                <div class="book-actions">
+
+                    <button
+                        type="button"
+                        class="favorite-btn"
+                        data-book="الصحابة كما لم تعرفهم من قبل"
+                        title="إضافة إلى المفضلة">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="cart-btn"
+                        data-title="الصحابة كما لم تعرفهم من قبل"
+                        data-author="أدهم شرقاوي"
+                        data-price="10500"
+                        data-image="images/books/book5.jpg"
+                        title="إضافة إلى السلة">
+
+                        <i class="fa-solid fa-cart-shopping"></i>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="share-btn"
+                        data-title="الصحابة كما لم تعرفهم من قبل"
+                        title="مشاركة الكتاب">
+
+                        <i class="fa-solid fa-share-nodes"></i>
+
+                    </button>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="offer-view-book"
+                    data-book-id="book5">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                    عرض الكتاب
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             الكتاب الثاني
+        ================================================== -->
+
+        <div class="book-offer">
+
+            <div class="discount">
+                خصم 20%
+            </div>
+
+
+            <div class="book-image">
+
+                <img
+                    src="images/books/book7.jpg"
+                    alt="مداواة النفوس وتهذيب الأخلاق">
+
+            </div>
+
+
+            <div class="book-info">
+
+                <h3>
+                    مداواة النفوس وتهذيب الأخلاق
+                </h3>
+
+                <p>
+                    محمد مطر سالم بن عابد الكعبي
+                </p>
+
+
+                <div class="price">
+
+                    <span class="old-price">
+                        20,000 ل.س
+                    </span>
+
+                    <span class="new-price">
+                        16,000 ل.س
+                    </span>
+
+                </div>
+
+
+                <div class="book-actions">
+
+                    <button
+                        type="button"
+                        class="cart-btn"
+                        data-title="مداواة النفوس وتهذيب الأخلاق"
+                        data-author="محمد مطر سالم بن عابد الكعبي"
+                        data-price="16000"
+                        data-image="images/books/book7.jpg"
+                        title="إضافة إلى السلة">
+
+                        <i class="fa-solid fa-cart-shopping"></i>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="favorite-btn"
+                        data-book="مداواة النفوس وتهذيب الأخلاق"
+                        title="إضافة إلى المفضلة">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="share-btn"
+                        data-title="مداواة النفوس وتهذيب الأخلاق"
+                        title="مشاركة الكتاب">
+
+                        <i class="fa-solid fa-share-nodes"></i>
+
+                    </button>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="offer-view-book"
+                    data-book-id="book7">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                    عرض الكتاب
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             الكتاب الثالث
+        ================================================== -->
+
+        <div class="book-offer">
+
+            <div class="discount">
+                خصم 40%
+            </div>
+
+
+            <div class="book-image">
+
+                <img
+                    src="images/books/book6.jpg"
+                    alt="السيرة واقع يعاش لا تاريخ يقرأ">
+
+            </div>
+
+
+            <div class="book-info">
+
+                <h3>
+                    السيرة واقع يعاش لا تاريخ يقرأ
+                </h3>
+
+                <p>
+                    أدهم شرقاوي
+                </p>
+
+
+                <div class="price">
+
+                    <span class="old-price">
+                        25,000 ل.س
+                    </span>
+
+                    <span class="new-price">
+                        15,000 ل.س
+                    </span>
+
+                </div>
+
+
+                <div class="book-actions">
+
+                    <button
+                        type="button"
+                        class="cart-btn"
+                        data-title="السيرة واقع يعاش لا تاريخ يقرأ"
+                        data-author="أدهم شرقاوي"
+                        data-price="15000"
+                        data-image="images/books/book6.jpg"
+                        title="إضافة إلى السلة">
+
+                        <i class="fa-solid fa-cart-shopping"></i>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="favorite-btn"
+                        data-book="السيرة واقع يعاش لا تاريخ يقرأ"
+                        title="إضافة إلى المفضلة">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="share-btn"
+                        data-title="السيرة واقع يعاش لا تاريخ يقرأ"
+                        title="مشاركة الكتاب">
+
+                        <i class="fa-solid fa-share-nodes"></i>
+
+                    </button>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="offer-view-book"
+                    data-book-id="book6">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                    عرض الكتاب
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             الكتاب الرابع
+        ================================================== -->
+
+        <div class="book-offer">
+
+            <div class="discount">
+                خصم 25%
+            </div>
+
+
+            <div class="book-image">
+
+                <img
+                    src="images/books/book8.jpg"
+                    alt="أفلاطون القوانين">
+
+            </div>
+
+
+            <div class="book-info">
+
+                <h3>
+                    أفلاطون القوانين
+                </h3>
+
+                <p>
+                    محمد حسن ظاظا
+                </p>
+
+
+                <div class="price">
+
+                    <span class="old-price">
+                        12,000 ل.س
+                    </span>
+
+                    <span class="new-price">
+                        9,000 ل.س
+                    </span>
+
+                </div>
+
+
+                <div class="book-actions">
+
+                    <button
+                        type="button"
+                        class="cart-btn"
+                        data-title="أفلاطون القوانين"
+                        data-author="محمد حسن ظاظا"
+                        data-price="9000"
+                        data-image="images/books/book8.jpg"
+                        title="إضافة إلى السلة">
+
+                        <i class="fa-solid fa-cart-shopping"></i>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="favorite-btn"
+                        data-book="أفلاطون القوانين"
+                        title="إضافة إلى المفضلة">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="share-btn"
+                        data-title="أفلاطون القوانين"
+                        title="مشاركة الكتاب">
+
+                        <i class="fa-solid fa-share-nodes"></i>
+
+                    </button>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="offer-view-book"
+                    data-book-id="book8">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                    عرض الكتاب
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     الأكثر طلبًا
+===================================================== -->
+
+<section class="most-requested-section">
+
+    <div class="most-requested-header">
+
+        <span class="section-label">
+            الكتب الأكثر طلبًا
+        </span>
+
+        <h2>
+            الأكثر طلبًا
+        </h2>
+
+        <p>
+            اكتشف الكتب التي تحظى بأكبر اهتمام من زوار معرض
+            الكتاب الدمشقي.
+        </p>
+
+    </div>
+
+
+    <div class="most-requested-books">
+
+
+        <!-- =================================================
+             رجال في الشمس
+        ================================================== -->
+
+        <div class="requested-book-card">
+
+            <div class="requested-badge">
+                الأكثر طلبًا
+            </div>
+
+
+            <div class="requested-book-image">
+
+                <img
+                    src="images/most-requested-1.jpg"
+                    alt="رجال في الشمس">
+
+            </div>
+
+
+            <div class="requested-book-info">
+
+                <h3>
+                    رجال في الشمس
+                </h3>
+
+                <p class="requested-author">
+                    غسان كنفاني
+                </p>
+
+
+                <div class="requested-book-footer">
+
+                    <span class="requested-price">
+                        18,000 ل.س
+                    </span>
+
+
+                    <div class="requested-book-actions">
+
+                        <button
+                            type="button"
+                            class="requested-cart-button"
+                            data-title="رجال في الشمس"
+                            data-author="غسان كنفاني"
+                            data-price="18000"
+                            data-image="images/most-requested-1.jpg"
+                            title="إضافة إلى السلة">
+
+                            <i class="fa-solid fa-cart-shopping"></i>
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="requested-favorite-button"
+                            data-book="رجال في الشمس"
+                            title="إضافة إلى المفضلة">
+
+                            <i class="fa-regular fa-heart"></i>
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="requested-share-button"
+                            data-title="رجال في الشمس"
+                            title="مشاركة الكتاب">
+
+                            <i class="fa-solid fa-share-nodes"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="requested-view-book"
+                    data-book-id="requested1">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                    عرض الكتاب
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             عائد إلى حيفا
+        ================================================== -->
+
+        <div class="requested-book-card">
+
+            <div class="requested-badge">
+                الأكثر طلبًا
+            </div>
+
+
+            <div class="requested-book-image">
+
+                <img
+                    src="images/most-requested-2.jpg"
+                    alt="عائد إلى حيفا">
+
+            </div>
+
+
+            <div class="requested-book-info">
+
+                <h3>
+                    عائد إلى حيفا
+                </h3>
+
+                <p class="requested-author">
+                    غسان كنفاني
+                </p>
+
+
+                <div class="requested-book-footer">
+
+                    <span class="requested-price">
+                        20,000 ل.س
+                    </span>
+
+
+                    <div class="requested-book-actions">
+
+                        <button
+                            type="button"
+                            class="requested-cart-button"
+                            data-title="عائد إلى حيفا"
+                            data-author="غسان كنفاني"
+                            data-price="20000"
+                            data-image="images/most-requested-2.jpg"
+                            title="إضافة إلى السلة">
+
+                            <i class="fa-solid fa-cart-shopping"></i>
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="requested-favorite-button"
+                            data-book="عائد إلى حيفا"
+                            title="إضافة إلى المفضلة">
+
+                            <i class="fa-regular fa-heart"></i>
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="requested-share-button"
+                            data-title="عائد إلى حيفا"
+                            title="مشاركة الكتاب">
+
+                            <i class="fa-solid fa-share-nodes"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="requested-view-book"
+                    data-book-id="requested2">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                    عرض الكتاب
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             مئة عام من العزلة
+        ================================================== -->
+
+        <div class="requested-book-card">
+
+            <div class="requested-badge">
+                الأكثر طلبًا
+            </div>
+
+
+            <div class="requested-book-image">
+
+                <img
+                    src="images/most-requested-3.jpg"
+                    alt="مئة عام من العزلة">
+
+            </div>
+
+
+            <div class="requested-book-info">
+
+                <h3>
+                    مئة عام من العزلة
+                </h3>
+
+                <p class="requested-author">
+                    غابرييل غارسيا ماركيز
+                </p>
+
+
+                <div class="requested-book-footer">
+
+                    <span class="requested-price">
+                        25,000 ل.س
+                    </span>
+
+
+                    <div class="requested-book-actions">
+
+                        <button
+                            type="button"
+                            class="requested-cart-button"
+                            data-title="مئة عام من العزلة"
+                            data-author="غابرييل غارسيا ماركيز"
+                            data-price="25000"
+                            data-image="images/most-requested-3.jpg"
+                            title="إضافة إلى السلة">
+
+                            <i class="fa-solid fa-cart-shopping"></i>
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="requested-favorite-button"
+                            data-book="مئة عام من العزلة"
+                            title="إضافة إلى المفضلة">
+
+                            <i class="fa-regular fa-heart"></i>
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="requested-share-button"
+                            data-title="مئة عام من العزلة"
+                            title="مشاركة الكتاب">
+
+                            <i class="fa-solid fa-share-nodes"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="requested-view-book"
+                    data-book-id="requested3">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                    عرض الكتاب
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             قواعد العشق الأربعون
+        ================================================== -->
+
+        <div class="requested-book-card">
+
+            <div class="requested-badge">
+                الأكثر طلبًا
+            </div>
+
+
+            <div class="requested-book-image">
+
+                <img
+                    src="images/most-requested-4.jpg"
+                    alt="قواعد العشق الأربعون">
+
+            </div>
+
+
+            <div class="requested-book-info">
+
+                <h3>
+                    قواعد العشق الأربعون
+                </h3>
+
+                <p class="requested-author">
+                    إليف شافاق
+                </p>
+
+
+                <div class="requested-book-footer">
+
+                    <span class="requested-price">
+                        22,000 ل.س
+                    </span>
+
+
+                    <div class="requested-book-actions">
+
+                        <button
+                            type="button"
+                            class="requested-cart-button"
+                            data-title="قواعد العشق الأربعون"
+                            data-author="إليف شافاق"
+                            data-price="22000"
+                            data-image="images/most-requested-4.jpg"
+                            title="إضافة إلى السلة">
+
+                            <i class="fa-solid fa-cart-shopping"></i>
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="requested-favorite-button"
+                            data-book="قواعد العشق الأربعون"
+                            title="إضافة إلى المفضلة">
+
+                            <i class="fa-regular fa-heart"></i>
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="requested-share-button"
+                            data-title="قواعد العشق الأربعون"
+                            title="مشاركة الكتاب">
+
+                            <i class="fa-solid fa-share-nodes"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="requested-view-book"
+                    data-book-id="requested4">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                    عرض الكتاب
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     نافذة عرض الكتاب
+     BOOK PREVIEW MODAL
+===================================================== -->
+
+<div
+    class="book-modal"
+    id="bookModal"
+    aria-hidden="true">
+
+
+    <div class="book-modal-overlay"></div>
+
+
+    <div
+        class="book-modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalBookTitle">
+
+
+        <!-- =================================================
+             شريط النافذة العلوي
+        ================================================== -->
+
+        <div class="book-modal-topbar">
+
+            <span class="book-modal-label">
+                <i class="fa-solid fa-book-open"></i>
+                معاينة الكتاب
+            </span>
+
+
+            <button
+                type="button"
+                class="book-modal-close"
+                id="bookModalClose"
+                aria-label="إغلاق">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+
+        <!-- =================================================
+             محتوى الكتاب
+        ================================================== -->
+
+        <div class="book-modal-body">
+
+
+            <!-- =================================================
+                 الغلاف
+            ================================================== -->
+
+            <div class="book-preview-cover-area">
+
+
+                <div class="book-preview-cover-wrapper">
+
+
+                    <!-- ❤️ المفضلة فوق الغلاف -->
+
+                    <button
+                        type="button"
+                        class="book-preview-favorite"
+                        id="bookPreviewFavorite"
+                        title="إضافة إلى المفضلة"
+                        aria-label="إضافة إلى المفضلة">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+
+                    <img
+                        id="modalBookCover"
+                        class="book-preview-cover"
+                        src=""
+                        alt="غلاف الكتاب">
+
+
+                    <!-- شارة الخصم -->
+
+                    <span
+                        class="book-preview-discount"
+                        id="modalBookDiscount">
+
+                    </span>
+
+                </div>
+
+
+                <!-- زر ملء الشاشة -->
+
+                <button
+                    type="button"
+                    class="book-fullscreen-btn"
+                    id="bookFullscreenBtn">
+
+                    <i class="fa-solid fa-expand"></i>
+
+                    عرض الكتاب بحجم كبير
+
+                </button>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 معلومات الكتاب
+            ================================================== -->
+
+            <div class="book-preview-information">
+
+
+                <span
+                    class="modal-book-category"
+                    id="modalBookCategory">
+                </span>
+
+
+                <h2 id="modalBookTitle">
+                    اسم الكتاب
+                </h2>
+
+
+                <p
+                    class="modal-book-author"
+                    id="modalBookAuthor">
+                </p>
+
+
+                <!-- التقييم -->
+
+                <div class="book-rating">
+
+                    <div
+                        class="rating-stars"
+                        id="modalBookStars">
+
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+
+                    </div>
+
+
+                    <span id="modalBookRating">
+                        4.8
+                    </span>
+
+                    <span class="rating-text">
+                        تقييم القراء
+                    </span>
+
+                </div>
+
+
+                <!-- السعر -->
+
+                <div class="modal-book-price-area">
+
+                    <span
+                        class="modal-old-price"
+                        id="modalOldPrice">
+                    </span>
+
+
+                    <span
+                        class="modal-new-price"
+                        id="modalNewPrice">
+                    </span>
+
+                </div>
+
+
+                <!-- وصف -->
+
+                <div class="book-description">
+
+                    <h3>
+                        <i class="fa-solid fa-circle-info"></i>
+                        عن الكتاب
+                    </h3>
+
+                    <p id="modalBookDescription">
+                        تعرف على الكتاب واقرأ بعض الصفحات قبل اتخاذ قرار الشراء.
+                    </p>
+
+                </div>
+
+
+                <!-- زر السلة -->
+
+                <button
+                    type="button"
+                    class="modal-add-cart"
+                    id="modalAddCart">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                    إضافة الكتاب إلى السلة
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             صفحات داخل الكتاب
+        ================================================== -->
+
+        <div class="book-pages-section">
+
+
+            <div class="book-pages-header">
+
+                <span>
+                    <i class="fa-solid fa-file-lines"></i>
+                    معاينة من داخل الكتاب
+                </span>
+
+                <h3>
+                    اقرأ بعض الصفحات قبل الشراء
+                </h3>
+
+                <p>
+                    تصفح الصفحات الداخلية للتعرف على أسلوب الكتاب ومحتواه.
+                </p>
+
+            </div>
+
+
+            <div class="book-pages-grid">
+
+
+                <!-- الصفحة الأولى -->
+
+                <button
+                    type="button"
+                    class="book-page-card"
+                    id="modalPageOneButton">
+
+                    <img
+                        id="modalBookPage1"
+                        src=""
+                        alt="صفحة داخلية من الكتاب">
+
+                    <span class="page-zoom-icon">
+
+                        <i class="fa-solid fa-magnifying-glass-plus"></i>
+
+                    </span>
+
+                </button>
+
+
+                <!-- الصفحة الثانية -->
+
+                <button
+                    type="button"
+                    class="book-page-card"
+                    id="modalPageTwoButton">
+
+                    <img
+                        id="modalBookPage2"
+                        src=""
+                        alt="صفحة داخلية من الكتاب">
+
+                    <span class="page-zoom-icon">
+
+                        <i class="fa-solid fa-magnifying-glass-plus"></i>
+
+                    </span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             آراء العملاء
+        ================================================== -->
+
+        <div class="book-reviews-section">
+
+
+            <div class="book-reviews-header">
+
+                <span>
+                    <i class="fa-solid fa-comments"></i>
+                    آراء القراء
+                </span>
+
+                <h3>
+                    ماذا قال الذين اشتروا الكتاب؟
+                </h3>
+
+            </div>
+
+
+            <!-- متوسط التقييم -->
+
+            <div class="book-review-summary">
+
+                <div class="review-score">
+
+                    <strong id="modalReviewScore">
+                        4.8
+                    </strong>
+
+                    <div class="review-stars">
+
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+
+                    </div>
+
+                    <span id="modalReviewCount">
+                        128 تقييم
+                    </span>
+
+                </div>
+
+
+                <div class="review-bars">
+
+                    <div class="review-bar-row">
+
+                        <span>5</span>
+
+                        <i class="fa-solid fa-star"></i>
+
+                        <div class="review-bar">
+                            <span style="width: 88%;"></span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="review-bar-row">
+
+                        <span>4</span>
+
+                        <i class="fa-solid fa-star"></i>
+
+                        <div class="review-bar">
+                            <span style="width: 65%;"></span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="review-bar-row">
+
+                        <span>3</span>
+
+                        <i class="fa-solid fa-star"></i>
+
+                        <div class="review-bar">
+                            <span style="width: 25%;"></span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- التعليقات -->
+
+            <div
+                class="book-reviews-list"
+                id="modalBookReviews">
+
+
+                <article class="book-review">
+
+                    <div class="review-user">
+
+                        <div class="review-avatar">
+                            س
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                سارة أحمد
+                            </strong>
+
+                            <span>
+                                قارئة
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="review-content">
+
+                        <div class="review-stars">
+
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+
+                        </div>
+
+
+                        <p>
+                            كتاب جميل جداً، أسلوبه ممتع وأنصح بقراءته.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+
+                <article class="book-review">
+
+                    <div class="review-user">
+
+                        <div class="review-avatar">
+                            م
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                محمد علي
+                            </strong>
+
+                            <span>
+                                مشتري موثّق
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="review-content">
+
+                        <div class="review-stars">
+
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+
+                        </div>
+
+
+                        <p>
+                            أعجبني الكتاب وخاصة طريقة عرض الأفكار.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     عارض صفحة الكتاب
+     PAGE IMAGE VIEWER
+===================================================== -->
+
+<div
+    class="page-image-viewer"
+    id="pageImageViewer"
+    aria-hidden="true">
+
+
+    <button
+        type="button"
+        class="page-viewer-close"
+        id="pageViewerClose"
+        aria-label="إغلاق">
+
+        <i class="fa-solid fa-xmark"></i>
+
+    </button>
+
+
+    <img
+        id="largePageImage"
+        src=""
+        alt="صفحة الكتاب">
+
+</div>
+
+
+
+<!-- =====================================================
+     بيانات الكتب الخاصة بالمعاينة
+     
+     هنا تستطيعين تغيير:
+     - صور الصفحات
+     - التقييم
+     - الوصف
+     - الخصم
+     - التعليقات
+===================================================== -->
+
+<script>
+
+const booksPreviewData = {
+
+    /* =================================================
+       الأكثر مبيعاً
+    ================================================= */
+
+    book1: {
+
+        title: "فتى الاندلس",
+
+        author: "محمود ماهر",
+
+        category: "تاريخ",
+
+        cover: "images/books/book1.jpg",
+
+        page1: "images/books/book1-page2.jpg",
+
+        page2: "images/books/book1-page3.jpg",
+
+        price: "20,000 ل.س",
+
+        oldPrice: "",
+
+        discount: "",
+
+        rating: "4.8",
+
+        reviews: "128 تقييم",
+
+        description:
+            "كتاب فتى الأندلس يأخذ القارئ في رحلة تاريخية ممتعة، ويقدم الأحداث والشخصيات بأسلوب سلس ومشوق."
+
+    },
+
+
+    book2: {
+
+        title: "حضارة العرب",
+
+        author: "غستوف لو بون",
+
+        category: "أدب",
+
+        cover: "images/books/book2.jpg",
+
+        page1: "images/books/book2-page1.jpg",
+
+        page2: "images/books/book2-page2.jpg",
+
+        price: "18,000 ل.س",
+
+        oldPrice: "",
+
+        discount: "",
+
+        rating: "4.7",
+
+        reviews: "96 تقييم",
+
+        description:
+            "كتاب يتناول الحضارة العربية ومراحل تطورها وأثرها في التاريخ والثقافة."
+
+    },
+
+
+    book3: {
+
+        title: "اراس",
+
+        author: "احمد ال حمدان",
+
+        category: "روايات",
+
+        cover: "images/books/book3.jpg",
+
+        page1: "images/books/book3-page2.jpg",
+
+        page2: "images/books/book3-page3.jpg",
+
+        price: "22,000 ل.س",
+
+        oldPrice: "",
+
+        discount: "",
+
+        rating: "4.9",
+
+        reviews: "152 تقييم",
+
+        description:
+            "رواية تأخذ القارئ في رحلة مليئة بالأحداث والمشاعر والتفاصيل."
+
+    },
+
+
+    book4: {
+
+        title: "المنكسرة قلوبهم",
+
+        author: "ادهم شرقاوي",
+
+        category: "فنون",
+
+        cover: "images/books/book4.jpg",
+
+        page1: "images/books/book4-page1.jpg",
+
+        page2: "images/books/book4-page2.jpg",
+
+        price: "15,000 ل.س",
+
+        oldPrice: "",
+
+        discount: "",
+
+        rating: "4.6",
+
+        reviews: "84 تقييم",
+
+        description:
+            "كتاب بأسلوب أدهم شرقاوي يجمع بين التأمل والمشاعر والحكايات الإنسانية."
+
+    },
+
+
+    /* =================================================
+       كتب العروض
+    ================================================= */
+
+    book5: {
+
+        title: "الصحابة كما لم تعرفهم من قبل",
+
+        author: "أدهم شرقاوي",
+
+        category: "كتب إسلامية",
+
+        cover: "images/books/book5.jpg",
+
+        page1: "images/books/book5-page1.jpg",
+
+        page2: "images/books/book5-page2.jpg",
+
+        price: "10,500 ل.س",
+
+        oldPrice: "15,000 ل.س",
+
+        discount: "خصم 30%",
+
+        rating: "4.9",
+
+        reviews: "210 تقييم",
+
+        description:
+            "كتاب يقدم قصصاً ومواقف من حياة الصحابة بأسلوب مبسط ومشوق."
+
+    },
+
+
+    book7: {
+
+        title: "مداواة النفوس وتهذيب الأخلاق",
+
+        author: "محمد مطر سالم بن عابد الكعبي",
+
+        category: "تطوير الذات",
+
+        cover: "images/books/book7.jpg",
+
+        page1: "images/books/book7-page1.jpg",
+
+        page2: "images/books/book7-page2.jpg",
+
+        price: "16,000 ل.س",
+
+        oldPrice: "20,000 ل.س",
+
+        discount: "خصم 20%",
+
+        rating: "4.7",
+
+        reviews: "103 تقييم",
+
+        description:
+            "كتاب يتناول تهذيب النفس والأخلاق وتطوير السلوك بطريقة عملية."
+
+    },
+
+
+    book6: {
+
+        title: "السيرة واقع يعاش لا تاريخ يقرأ",
+
+        author: "أدهم شرقاوي",
+
+        category: "السيرة",
+
+        cover: "images/books/book6.jpg",
+
+        page1: "images/books/book6-page1.jpg",
+
+        page2: "images/books/book6-page2.jpg",
+
+        price: "15,000 ل.س",
+
+        oldPrice: "25,000 ل.س",
+
+        discount: "خصم 40%",
+
+        rating: "4.8",
+
+        reviews: "175 تقييم",
+
+        description:
+            "كتاب يعرض السيرة بأسلوب مختلف يجعل القارئ يعيش الأحداث ويتأمل معانيها."
+
+    },
+
+
+    book8: {
+
+        title: "أفلاطون القوانين",
+
+        author: "محمد حسن ظاظا",
+
+        category: "فلسفة",
+
+        cover: "images/books/book8.jpg",
+
+        page1: "images/books/book8-page1.jpg",
+
+        page2: "images/books/book8-page2.jpg",
+
+        price: "9,000 ل.س",
+
+        oldPrice: "12,000 ل.س",
+
+        discount: "خصم 25%",
+
+        rating: "4.5",
+
+        reviews: "72 تقييم",
+
+        description:
+            "كتاب يناقش أفكار أفلاطون حول القوانين والمجتمع والحياة السياسية."
+
+    },
+
+
+    /* =================================================
+       الأكثر طلباً
+    ================================================= */
+
+    requested1: {
+
+        title: "رجال في الشمس",
+
+        author: "غسان كنفاني",
+
+        category: "روايات",
+
+        cover: "images/most-requested-1.jpg",
+
+        page1: "images/most-requested-1-page1.jpg",
+
+        page2: "images/most-requested-1-page2.jpg",
+
+        price: "18,000 ل.س",
+
+        oldPrice: "",
+
+        discount: "",
+
+        rating: "4.9",
+
+        reviews: "245 تقييم",
+
+        description:
+            "من أشهر الروايات العربية، وتتناول رحلة إنسانية مؤثرة بأسلوب أدبي عميق."
+
+    },
+
+
+    requested2: {
+
+        title: "عائد إلى حيفا",
+
+        author: "غسان كنفاني",
+
+        category: "روايات",
+
+        cover: "images/most-requested-2.jpg",
+
+        page1: "images/most-requested-2-page1.jpg",
+
+        page2: "images/most-requested-2-page2.jpg",
+
+        price: "20,000 ل.س",
+
+        oldPrice: "",
+
+        discount: "",
+
+        rating: "4.9",
+
+        reviews: "198 تقييم",
+
+        description:
+            "رواية إنسانية مؤثرة تتناول الذاكرة والوطن والعائلة."
+
+    },
+
+
+    requested3: {
+
+        title: "مئة عام من العزلة",
+
+        author: "غابرييل غارسيا ماركيز",
+
+        category: "روايات",
+
+        cover: "images/most-requested-3.jpg",
+
+        page1: "images/most-requested-3-page1.jpg",
+
+        page2: "images/most-requested-3-page2.jpg",
+
+        price: "25,000 ل.س",
+
+        oldPrice: "",
+
+        discount: "",
+
+        rating: "4.8",
+
+        reviews: "312 تقييم",
+
+        description:
+            "رواية عالمية غنية بالشخصيات والأحداث والأسلوب السردي المميز."
+
+    },
+
+
+    requested4: {
+
+        title: "قواعد العشق الأربعون",
+
+        author: "إليف شافاق",
+
+        category: "روايات",
+
+        cover: "images/most-requested-4.jpg",
+
+        page1: "images/most-requested-4-page1.jpg",
+
+        page2: "images/most-requested-4-page2.jpg",
+
+        price: "22,000 ل.س",
+
+        oldPrice: "",
+
+        discount: "",
+
+        rating: "4.9",
+
+        reviews: "356 تقييم",
+
+        description:
+            "رواية تجمع بين الحب والتصوف والفلسفة وتقدم تجربة قراءة مختلفة."
+
+    }
+
+};
+
+
+
+/* =====================================================
+   عناصر النافذة
+===================================================== */
+
+const bookModal =
+    document.getElementById("bookModal");
+
+const modalBookCover =
+    document.getElementById("modalBookCover");
+
+const modalBookTitle =
+    document.getElementById("modalBookTitle");
+
+const modalBookAuthor =
+    document.getElementById("modalBookAuthor");
+
+const modalBookCategory =
+    document.getElementById("modalBookCategory");
+
+const modalBookPage1 =
+    document.getElementById("modalBookPage1");
+
+const modalBookPage2 =
+    document.getElementById("modalBookPage2");
+
+const modalNewPrice =
+    document.getElementById("modalNewPrice");
+
+const modalOldPrice =
+    document.getElementById("modalOldPrice");
+
+const modalBookDiscount =
+    document.getElementById("modalBookDiscount");
+
+const modalBookRating =
+    document.getElementById("modalBookRating");
+
+const modalReviewScore =
+    document.getElementById("modalReviewScore");
+
+const modalReviewCount =
+    document.getElementById("modalReviewCount");
+
+const modalBookDescription =
+    document.getElementById("modalBookDescription");
+
+const bookPreviewFavorite =
+    document.getElementById("bookPreviewFavorite");
+
+const modalAddCart =
+    document.getElementById("modalAddCart");
+
+
+
+/* =====================================================
+   الكتاب الحالي
+===================================================== */
+
+let currentBookId = null;
+
+
+
+/* =====================================================
+   فتح عرض الكتاب
+===================================================== */
+
+function openBookPreview(bookId) {
+
+    const book =
+        booksPreviewData[bookId];
+
+    if (!book) {
+        return;
+    }
+
+
+    currentBookId = bookId;
+
+
+    /* الغلاف */
+
+    modalBookCover.src =
+        book.cover;
+
+    modalBookCover.alt =
+        "غلاف " + book.title;
+
+
+    /* المعلومات */
+
+    modalBookTitle.textContent =
+        book.title;
+
+    modalBookAuthor.textContent =
+        "تأليف: " + book.author;
+
+    modalBookCategory.textContent =
+        book.category;
+
+
+    /* الأسعار */
+
+    modalNewPrice.textContent =
+        book.price;
+
+
+    modalOldPrice.textContent =
+        book.oldPrice;
+
+
+    modalBookDiscount.textContent =
+        book.discount;
+
+
+    /* التقييم */
+
+    modalBookRating.textContent =
+        book.rating;
+
+    modalReviewScore.textContent =
+        book.rating;
+
+    modalReviewCount.textContent =
+        book.reviews;
+
+
+    /* الوصف */
+
+    modalBookDescription.textContent =
+        book.description;
+
+
+    /* الصفحات الداخلية */
+
+    modalBookPage1.src =
+        book.page1;
+
+    modalBookPage2.src =
+        book.page2;
+
+
+    modalBookPage1.alt =
+        "الصفحة الأولى من " + book.title;
+
+    modalBookPage2.alt =
+        "الصفحة الثانية من " + book.title;
+
+
+    /* حالة المفضلة */
+
+    updateModalFavorite();
+
+
+    /* فتح النافذة */
+
+    bookModal.classList.add("active");
+
+    bookModal.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+    document.body.classList.add(
+        "book-modal-open"
+    );
+
+}
+
+
+
+/* =====================================================
+   إغلاق عرض الكتاب
+===================================================== */
+
+function closeBookPreview() {
+
+    bookModal.classList.remove("active");
+
+    bookModal.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    document.body.classList.remove(
+        "book-modal-open"
+    );
+
+}
+
+
+
+/* =====================================================
+   جميع أزرار عرض الكتاب
+===================================================== */
+
+document
+    .querySelectorAll(
+        ".best-view-book, .offer-view-book, .requested-view-book"
+    )
+    .forEach(button => {
+
+        button.addEventListener(
+            "click",
+            function () {
+
+                const bookId =
+                    this.dataset.bookId;
+
+                openBookPreview(bookId);
+
+            }
+        );
+
+    });
+
+
+
+/* =====================================================
+   زر الإغلاق
+===================================================== */
+
+document
+    .getElementById("bookModalClose")
+    .addEventListener(
+        "click",
+        closeBookPreview
+    );
+
+
+
+/* =====================================================
+   الضغط على الخلفية
+===================================================== */
+
+document
+    .querySelector(".book-modal-overlay")
+    .addEventListener(
+        "click",
+        closeBookPreview
+    );
+
+
+
+/* =====================================================
+   زر ESC
+===================================================== */
+
+document.addEventListener(
+    "keydown",
+    function (event) {
+
+        if (
+            event.key === "Escape" &&
+            bookModal.classList.contains("active")
+        ) {
+
+            closeBookPreview();
+
+        }
+
+    }
+);
+
+
+
+/* =====================================================
+   تكبير صفحات الكتاب
+===================================================== */
+
+const pageImageViewer =
+    document.getElementById(
+        "pageImageViewer"
+    );
+
+const largePageImage =
+    document.getElementById(
+        "largePageImage"
+    );
+
+
+
+function openPageImage(image) {
+
+    largePageImage.src =
+        image.src;
+
+    largePageImage.alt =
+        image.alt;
+
+    pageImageViewer.classList.add(
+        "active"
+    );
+
+    pageImageViewer.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+}
+
+
+
+document
+    .querySelectorAll(
+        ".book-page-card"
+    )
+    .forEach(button => {
+
+        button.addEventListener(
+            "click",
+            function () {
+
+                const image =
+                    this.querySelector("img");
+
+                if (image) {
+                    openPageImage(image);
+                }
+
+            }
+        );
+
+    });
+
+
+
+/* =====================================================
+   إغلاق صورة الصفحة
+===================================================== */
+
+document
+    .getElementById(
+        "pageViewerClose"
+    )
+    .addEventListener(
+        "click",
+        function () {
+
+            pageImageViewer.classList.remove(
+                "active"
+            );
+
+            pageImageViewer.setAttribute(
+                "aria-hidden",
+                "true"
+            );
+
+        }
+    );
+
+
+
+/* =====================================================
+   زر ملء الشاشة
+===================================================== */
+
+document
+    .getElementById(
+        "bookFullscreenBtn"
+    )
+    .addEventListener(
+        "click",
+        function () {
+
+            const modalContent =
+                document.querySelector(
+                    ".book-modal-content"
+                );
+
+
+            if (
+                !document.fullscreenElement
+            ) {
+
+                if (
+                    modalContent.requestFullscreen
+                ) {
+
+                    modalContent.requestFullscreen();
+
+                }
+
+            } else {
+
+                document.exitFullscreen();
+
+            }
+
+        }
+    );
+
+
+
+/* =====================================================
+   المفضلة داخل نافذة الكتاب
+===================================================== */
+
+function updateModalFavorite() {
+
+    if (!currentBookId) {
+        return;
+    }
+
+
+    const book =
+        booksPreviewData[currentBookId];
+
+    const favorites =
+        JSON.parse(
+            localStorage.getItem(
+                "favoriteBooks"
+            )
+        ) || [];
+
+
+    const isFavorite =
+        favorites.includes(book.title);
+
+
+    if (isFavorite) {
+
+        bookPreviewFavorite.classList.add(
+            "active"
+        );
+
+        bookPreviewFavorite.innerHTML =
+            '<i class="fa-solid fa-heart"></i>';
+
+    } else {
+
+        bookPreviewFavorite.classList.remove(
+            "active"
+        );
+
+        bookPreviewFavorite.innerHTML =
+            '<i class="fa-regular fa-heart"></i>';
+
+    }
+
+}
+
+
+
+bookPreviewFavorite.addEventListener(
+    "click",
+    function () {
+
+        if (!currentBookId) {
+            return;
+        }
+
+
+        const book =
+            booksPreviewData[currentBookId];
+
+
+        let favorites =
+            JSON.parse(
+                localStorage.getItem(
+                    "favoriteBooks"
+                )
+            ) || [];
+
+
+        if (
+            favorites.includes(
+                book.title
+            )
+        ) {
+
+            favorites =
+                favorites.filter(
+                    item =>
+                        item !== book.title
+                );
+
+        } else {
+
+            favorites.push(
+                book.title
+            );
+
+        }
+
+
+        localStorage.setItem(
+            "favoriteBooks",
+            JSON.stringify(favorites)
+        );
+
+
+        updateModalFavorite();
+
+    }
+);
+
+
+
+/* =====================================================
+   زر إضافة الكتاب للسلة من داخل العرض
+===================================================== */
+
+modalAddCart.addEventListener(
+    "click",
+    function () {
+
+        if (!currentBookId) {
+            return;
+        }
+
+
+        const book =
+            booksPreviewData[currentBookId];
+
+
+        const cartItem = {
+
+            title: book.title,
+
+            author: book.author,
+
+            price: book.price,
+
+            image: book.cover
+
+        };
+
+
+        let cart =
+            JSON.parse(
+                localStorage.getItem(
+                    "cart"
+                )
+            ) || [];
+
+
+        cart.push(cartItem);
+
+
+        localStorage.setItem(
+            "cart",
+            JSON.stringify(cart)
+        );
+
+
+        this.classList.add(
+            "added"
+        );
+
+
+        this.innerHTML =
+            '<i class="fa-solid fa-check"></i> تمت الإضافة إلى السلة';
+
+
+        setTimeout(() => {
+
+            this.classList.remove(
+                "added"
+            );
+
+            this.innerHTML =
+                '<i class="fa-solid fa-cart-shopping"></i> إضافة الكتاب إلى السلة';
+
+        }, 1800);
+
+    }
+);
+
+</script>
+<!-- سلة المشتريات العائمة -->
+
+<div class="cart-floating" onclick="openCart()">
+
+    <i class="fa-solid fa-bag-shopping"></i>
+
+    <span class="cart-count" id="cartCount">
+        0
+    </span>
+
+</div>
+  <section class="cart-area">
+    <div class="cart-box">
+      <h2 class="box-title">
+        <svg class="gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span data-i18n="cart_title">مشترياتك</span>
+      </h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="cart_book">الكتاب</th>
+              <th data-i18n="cart_category">القسم</th>
+              <th data-i18n="cart_price">السعر</th>
+              <th data-i18n="cart_total">الإجمالي</th>
+              <th data-i18n="cart_remove">إزالة</th>
+            </tr>
+          </thead>
+          <tbody id="cartBody"></tbody>
+        </table>
+      </div>
+      <div class="cart-actions">
+        <button id="emptyBtn" class="empty-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+          <span data-i18n="empty_cart">تفريغ السلة</span>
+        </button>
+      </div>
+    </div>
+
+    <aside class="summary-box">
+      <h2 class="box-title">
+        <svg class="green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+        <span data-i18n="order_summary">ملخص الطلب</span>
+      </h2>
+      <div class="sum-row"><span data-i18n="books_count">عدد الكتب</span><span class="val" id="sumCount">0</span></div>
+      <div class="sum-row"><span data-i18n="subtotal">إجمالي السعر</span><span class="val" id="sumTotal">0 ل.س</span></div>
+      <div class="sum-row"><span data-i18n="discount">الخصم</span><span class="val" id="sumDiscount">0 ل.س</span></div>
+      <div class="sum-row total"><span data-i18n="grand_total">المجموع الكلي</span><span class="val" id="sumGrand">0 ل.س</span></div>
+      <button class="checkout-btn" id="checkoutBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span data-i18n="checkout_btn">إتمام الطلب</span>
+      </button>
+    </aside>
+  </section>
+</main>
+
+<footer class="features">
+  <div class="features-inner">
+    <div class="feature">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      <div><h4 data-i18n="feat_fast_delivery">توصيل سريع</h4><p data-i18n="feat_delivery_desc">خلال 3-5 أيام عمل</p></div>
+    </div>
+    <div class="feature">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 14 10"/></svg>
+      <div><h4 data-i18n="feat_secure_payment">دفع آمن</h4><p data-i18n="feat_payment_desc">طرق دفع متعددة وآمنة</p></div>
+    </div>
+    <div class="feature">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+      <div><h4 data-i18n="feat_guaranteed_quality">جودة مضمونة</h4><p data-i18n="feat_quality_desc">نضمن جودة جميع الكتب</p></div>
+    </div>
+    <div class="feature">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+      <div><h4 data-i18n="feat_customer_support">دعم العملاء</h4><p data-i18n="feat_support_desc">نحن هنا لمساعدتك</p></div>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="bookModal" hidden>
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <!-- =========================
+             الجانب الأيسر - الشعار
+        ========================== -->
+
+        <div class="footer-brand">
+
+            <div class="footer-logo">
+
+                <img
+                    src="images/logo.png"
+                    alt="شعار معرض الكتاب الدمشقي"
+                >
+
+            </div>
+
+            <h2>
+                معرض الكتاب الدمشقي
+            </h2>
+
+            <span class="footer-subtitle">
+                للثقافة والمعرفة
+            </span>
+
+            <p>
+                مساحة تجمع القراء والكتّاب والمثقفين
+                في تجربة ثقافية ومعرفية مميزة.
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             الجانب الأيمن - تواصل معنا
+        ========================== -->
+
+        <div class="footer-contact">
+
+            <h3>
+                تواصل معنا
+            </h3>
+
+            <p class="contact-description">
+                يسعدنا تواصلكم معنا والاستفسار
+                عن كل ما يخص معرض الكتاب الدمشقي.
+            </p>
+
+
+            <!-- البريد الإلكتروني -->
+
+            <a
+                href="mailto:info@damascusbookfair.com"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </span>
+
+                <span>
+                    info@damascusbookfair.com
+                </span>
+
+            </a>
+
+
+            <!-- الهاتف -->
+
+            <a
+                href="tel:+963000000000"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-phone"></i>
+                </span>
+
+                <span>
+                    +963 00 000 0000
+                </span>
+
+            </a>
+
+
+            <!-- وسائل التواصل -->
+
+            <div class="footer-social">
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Telegram">
+
+                    <i class="fa-brands fa-telegram"></i>
+
+                    <span>
+                        Telegram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Instagram">
+
+                    <i class="fa-brands fa-instagram"></i>
+
+                    <span>
+                        Instagram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Facebook">
+
+                    <i class="fa-brands fa-facebook-f"></i>
+
+                    <span>
+                        Facebook
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Twitter">
+
+                    <i class="fa-brands fa-x-twitter"></i>
+
+                    <span>
+                        Twitter
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         أسفل الفوتر
+    ========================== -->
+
+    <div class="footer-bottom">
+
+        <div class="copyright">
+
+            <span>
+                © 2026 معرض الكتاب الدمشقي
+            </span>
+
+            <span class="copyright-separator">
+                |
+            </span>
+
+            <span>
+                جميع الحقوق محفوظة
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script src="js/notifications.js"></script>
+<script src="js/dark-mode.js"></script>
+<script src="js/language.js"></script>
+<script src="js/navbar.js"></script>
+<script src="js/books.js"></script>
+<!-- =====================================================
+     زر واتساب العائم
+===================================================== -->
+
+<a
+    href="https://wa.me/905551234567"
+    class="whatsapp-floating"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="تواصل معنا عبر واتساب"
+    title="تواصل معنا عبر واتساب"
+>
+
+    <i class="fa-brands fa-whatsapp"></i>
+
+</a>
+</body>
+</html>

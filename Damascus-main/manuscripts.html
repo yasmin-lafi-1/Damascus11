@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>مخطوطات | معرض الكتاب الدمشقي</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="css/manuscripts.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         HEADER / NAVBAR (شريط التنقل الموحد الاحترافي)
+    ====================================================== -->
+    <nav class="top-header">
+        <div class="header-container">
+            <!-- الشعار -->
+            <a href="index.html" class="logo" title="معرض الكتاب الدمشقي">
+                <img src="images/logo.png" alt="شعار معرض الكتاب الدمشقي">
+            </a>
+
+            <!-- عناصر الشريط وأزرار التنقل -->
+            <div class="nav-actions">
+                <!-- قائمة اللغات -->
+                <div class="language-selector" id="languageSelector">
+                    <button type="button" class="language-btn" id="languageBtn" aria-label="تغيير اللغة">
+                        <i class="fa-solid fa-globe"></i>
+                        <span id="currentLanguage">العربية</span>
+                        <i class="fa-solid fa-chevron-down arrow"></i>
+                    </button>
+                    <div class="language-menu" id="languageMenu">
+                        <button type="button" class="language-option active" data-lang="ar">
+                            <span>العربية</span>
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+                        <button type="button" class="language-option" data-lang="en">
+                            <span>English</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- الرئيسية -->
+                <a href="index.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-house"></i>
+                    <span data-i18n="nav_home">الرئيسية</span>
+                </a>
+
+                <!-- الكتب -->
+                <a href="books.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-book"></i>
+                    <span data-i18n="nav_books">الكتب</span>
+                </a>
+
+                <!-- الفعاليات -->
+                <a href="events.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span data-i18n="nav_events">الفعاليات</span>
+                </a>
+
+                <!-- اسأل المثقف -->
+                <a href="culture-quiz.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-brain"></i>
+                    <span data-i18n="nav_quiz">اسأل المثقف</span>
+                </a>
+
+                <!-- الوضع الداكن -->
+                <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="تبديل الوضع">
+                    <i class="fa-solid fa-moon"></i>
+                    <span data-i18n="dark">داكن</span>
+                </button>
+
+                <!-- الإشعارات -->
+                <a href="notifications.html" class="notification-link" aria-label="الإشعارات">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="notificationCount" class="notif-badge">0</span>
+                </a>
+
+                <!-- زر القائمة للجوال -->
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- القائمة الجانبية للشاشات الصغيرة -->
+        <div class="mobile-nav-drawer" id="mobileNavDrawer">
+            <a href="index.html" class="mobile-nav-item"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">الرئيسية</span></a>
+            <a href="books.html" class="mobile-nav-item"><i class="fa-solid fa-book"></i> <span data-i18n="nav_books">الكتب</span></a>
+            <a href="events.html" class="mobile-nav-item"><i class="fa-solid fa-calendar-days"></i> <span data-i18n="nav_events">الفعاليات</span></a>
+            <a href="culture-quiz.html" class="mobile-nav-item"><i class="fa-solid fa-brain"></i> <span data-i18n="nav_quiz">اسأل المثقف</span></a>
+            <a href="services.html" class="mobile-nav-item"><i class="fa-solid fa-concierge-bell"></i> <span data-i18n="nav_services">خدمات الزوار</span></a>
+            <a href="dalil.html" class="mobile-nav-item"><i class="fa-solid fa-map-location-dot"></i> <span data-i18n="nav_map">دليل المعرض</span></a>
+            <a href="authors.html" class="mobile-nav-item"><i class="fa-solid fa-feather"></i> <span data-i18n="nav_authors">المؤلفون</span></a>
+            <a href="booking.html" class="mobile-nav-item"><i class="fa-solid fa-ticket"></i> <span data-i18n="nav_booking">حجز تذكرة</span></a>
+        </div>
+    </nav>
+
+<section class="manuscripts">
+
+    <!-- زخرفة -->
+    <div class="manuscripts-decoration decoration-one"></div>
+    <div class="manuscripts-decoration decoration-two"></div>
+
+
+    <div class="manuscripts-wrapper">
+
+
+        <!-- =================================================
+             رأس القسم
+        ================================================== -->
+
+        <header class="manuscripts-heading">
+
+            <div class="heading-number">
+                01
+            </div>
+
+            <div>
+
+                <span data-i18n="manuscripts_archive_label">
+                    أرشيف معرض الكتاب الدمشقي
+                </span>
+
+                <h1 data-i18n="manuscripts_hero_title">
+                    مخطوطات من ذاكرة الشام
+                </h1>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             المخطوطة الرئيسية
+        ================================================== -->
+
+        <main class="manuscript-showcase">
+
+
+            <!-- المعلومات -->
+
+            <div class="manuscript-information">
+
+                <div class="manuscript-number">
+                    <span>MANUSCRIPT</span>
+                    <strong id="currentNumber">01</strong>
+                </div>
+
+
+                <div class="manuscript-category">
+                    <span id="currentCategory">
+                        أدبية
+                    </span>
+                </div>
+
+
+                <h2 id="currentTitle">
+                    مقامات الحريري
+                </h2>
+
+
+                <div class="author-line">
+
+                    <span data-i18n="manuscripts_by_label">
+                        تأليف
+                    </span>
+
+                    <strong id="currentAuthor">
+                        الحريري
+                    </strong>
+
+                </div>
+
+
+                <div class="manuscript-meta">
+
+                    <div>
+
+                        <i class="fa-regular fa-calendar"></i>
+
+                        <span data-i18n="manuscripts_era_label">
+                            العصر
+                        </span>
+
+                        <strong id="currentEra">
+                            القرن السادس الهجري
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <i class="fa-solid fa-book-open"></i>
+
+                        <span data-i18n="manuscripts_type_label">
+                            النوع
+                        </span>
+
+                        <strong id="currentType">
+                            أدب عربي
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <p
+                    class="manuscript-description"
+                    id="currentDescription">
+
+                    واحدة من أشهر الأعمال الأدبية العربية،
+                    وتمتاز بجمال اللغة والأسلوب البلاغي،
+                    وتحكي مجموعة من المقامات بأسلوب أدبي فريد.
+
+                </p>
+
+
+                <button
+                    class="explore-button"
+                    id="exploreButton">
+
+                    استكشف المخطوطة
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- =================================================
+                 صورة المخطوطة
+            ================================================== -->
+
+            <div class="manuscript-visual">
+
+
+                <div class="image-frame">
+
+                    <div class="image-number">
+                        01
+                    </div>
+
+
+                    <div class="paper-shadow"></div>
+
+
+                    <img
+                        id="mainManuscriptImage"
+                        src="images/manuscripts/manuscript-1.jpg"
+                        alt="مخطوطة مقامات الحريري"
+                    >
+
+
+                    <div class="image-corner"></div>
+
+                </div>
+
+
+                <div class="image-caption">
+
+                    <span>
+                        مخطوطات نادرة
+                    </span>
+
+                    <span>
+                        دمشق · سوريا
+                    </span>
+
+                </div>
+
+            </div>
+
+        </main>
+
+
+        <!-- =================================================
+             شريط المخطوطات
+        ================================================== -->
+
+        <div class="manuscript-navigation">
+
+
+            <button
+                class="nav-arrow"
+                id="prevManuscript"
+                aria-label="المخطوطة السابقة">
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+
+            <div
+                class="manuscript-thumbnails"
+                id="manuscriptThumbnails">
+
+
+                <button
+                    class="thumbnail active"
+                    data-index="0">
+
+                    <span>01</span>
+
+                    <img
+                        src="images/manuscripts/manuscript-1.jpg"
+                        alt=""
+                    >
+
+                </button>
+
+
+                <button
+                    class="thumbnail"
+                    data-index="1">
+
+                    <span>02</span>
+
+                    <img
+                        src="images/manuscripts/manuscript-2.jpg"
+                        alt=""
+                    >
+
+                </button>
+
+
+                <button
+                    class="thumbnail"
+                    data-index="2">
+
+                    <span>03</span>
+
+                    <img
+                        src="images/manuscripts/manuscript-3.jpg"
+                        alt=""
+                    >
+
+                </button>
+
+
+                <button
+                    class="thumbnail"
+                    data-index="3">
+
+                    <span>04</span>
+
+                    <img
+                        src="images/manuscripts/manuscript-4.jpg"
+                        alt=""
+                    >
+
+                </button>
+
+
+                <button
+                    class="thumbnail"
+                    data-index="4">
+
+                    <span>05</span>
+
+                    <img
+                        src="images/manuscripts/manuscript-5.jpg"
+                        alt=""
+                    >
+
+                </button>
+
+
+                <button
+                    class="thumbnail"
+                    data-index="5">
+
+                    <span>06</span>
+
+                    <img
+                        src="images/manuscripts/manuscript-6.jpg"
+                        alt=""
+                    >
+
+                </button>
+
+            </div>
+
+
+            <button
+                class="nav-arrow"
+                id="nextManuscript"
+                aria-label="المخطوطة التالية">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- الخط الزمني -->
+
+        <div class="timeline">
+
+            <span>القرن الرابع</span>
+
+            <div class="timeline-line">
+                <div
+                    class="timeline-progress"
+                    id="timelineProgress">
+                </div>
+            </div>
+
+            <span>القرن السابع</span>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <!-- =========================
+             الجانب الأيسر - الشعار
+        ========================== -->
+
+        <div class="footer-brand">
+
+            <div class="footer-logo">
+
+                <img
+                    src="images/logo.png"
+                    alt="شعار معرض الكتاب الدمشقي"
+                >
+
+            </div>
+
+            <h2>
+                معرض الكتاب الدمشقي
+            </h2>
+
+            <span class="footer-subtitle">
+                للثقافة والمعرفة
+            </span>
+
+            <p>
+                مساحة تجمع القراء والكتّاب والمثقفين
+                في تجربة ثقافية ومعرفية مميزة.
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             الجانب الأيمن - تواصل معنا
+        ========================== -->
+
+        <div class="footer-contact">
+
+            <h3>
+                تواصل معنا
+            </h3>
+
+            <p class="contact-description">
+                يسعدنا تواصلكم معنا والاستفسار
+                عن كل ما يخص معرض الكتاب الدمشقي.
+            </p>
+
+
+            <!-- البريد الإلكتروني -->
+
+            <a
+                href="mailto:info@damascusbookfair.com"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </span>
+
+                <span>
+                    info@damascusbookfair.com
+                </span>
+
+            </a>
+
+
+            <!-- الهاتف -->
+
+            <a
+                href="tel:+963000000000"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-phone"></i>
+                </span>
+
+                <span>
+                    +963 00 000 0000
+                </span>
+
+            </a>
+
+
+            <!-- وسائل التواصل -->
+
+            <div class="footer-social">
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Telegram">
+
+                    <i class="fa-brands fa-telegram"></i>
+
+                    <span>
+                        Telegram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Instagram">
+
+                    <i class="fa-brands fa-instagram"></i>
+
+                    <span>
+                        Instagram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Facebook">
+
+                    <i class="fa-brands fa-facebook-f"></i>
+
+                    <span>
+                        Facebook
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Twitter">
+
+                    <i class="fa-brands fa-x-twitter"></i>
+
+                    <span>
+                        Twitter
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         أسفل الفوتر
+    ========================== -->
+
+    <div class="footer-bottom">
+
+        <div class="copyright">
+
+            <span>
+                © 2026 معرض الكتاب الدمشقي
+            </span>
+
+            <span class="copyright-separator">
+                |
+            </span>
+
+            <span>
+                جميع الحقوق محفوظة
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<script src="js/notifications.js"></script>
+<script src="js/dark-mode.js"></script>
+<script src="js/language.js"></script>
+<script src="js/navbar.js"></script>
+<script src="js/manuscripts.js"></script>
+
+</body>
+</html>

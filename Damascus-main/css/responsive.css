@@ -1,0 +1,1965 @@
+/* =========================================================
+   RESPONSIVE SYSTEM
+   معرض الكتاب الدمشقي
+   Mobile + iPad + Tablet + Laptop + Desktop
+========================================================= */
+
+
+/* =========================================================
+   1. GLOBAL RESET
+========================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-width: 0;
+    font-size: 16px;
+
+    scroll-behavior: smooth;
+
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   2. MEDIA ELEMENTS
+========================================================= */
+
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+    display: block;
+}
+
+iframe,
+video {
+    max-width: 100%;
+}
+
+
+/* =========================================================
+   3. TEXT
+========================================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+a {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+
+/* =========================================================
+   4. CONTAINERS
+========================================================= */
+
+.container,
+.wrapper {
+    width: calc(100% - 40px);
+    max-width: 1140px;
+
+    margin-left: auto;
+    margin-right: auto;
+}
+
+main,
+section {
+    width: 100%;
+    max-width: 100%;
+}
+
+
+/* =========================================================
+   5. COMMON GRIDS
+========================================================= */
+
+.cards-container,
+.books-grid,
+.events-grid,
+.event-list,
+.services-container {
+    width: 100%;
+    max-width: 100%;
+
+    display: grid;
+
+    gap: 20px;
+}
+
+
+/* =========================================================
+   6. DESKTOP
+   1200px+
+========================================================= */
+
+@media (min-width: 1200px) {
+
+    .container,
+    .wrapper {
+        max-width: 1140px;
+    }
+
+    .cards-container,
+    .books-grid,
+    .events-grid {
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+    }
+
+    .event-list {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    .services-container {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================================
+   7. LAPTOP
+   992px - 1199px
+========================================================= */
+
+@media (min-width: 992px) and (max-width: 1199px) {
+
+    .container,
+    .wrapper {
+        max-width: 960px;
+    }
+
+    .cards-container,
+    .books-grid,
+    .events-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    .event-list {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .services-container {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================================
+   8. IPAD / TABLET
+   768px - 991px
+========================================================= */
+
+@media (min-width: 768px) and (max-width: 991px) {
+
+    html {
+        font-size: 15px;
+    }
+
+    .container,
+    .wrapper {
+        width: calc(100% - 40px);
+        max-width: 720px;
+    }
+
+
+    /* BOOKS */
+
+    .cards-container,
+    .books-grid,
+    .events-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 18px;
+    }
+
+
+    /* EVENTS */
+
+    .event-list {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 18px;
+    }
+
+
+    /* SERVICES */
+
+    .services-container {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 18px;
+    }
+
+
+    /* STATISTICS */
+
+    .stats-container {
+        width: 100%;
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 15px;
+    }
+
+    .stat-item {
+        width: 100%;
+        min-width: 0;
+    }
+
+
+    /* HERO */
+
+    .hero {
+        width: 100%;
+        max-width: 100%;
+
+        padding: 60px 30px;
+    }
+
+    .hero h1 {
+        font-size: clamp(32px, 5vw, 40px);
+        line-height: 1.35;
+    }
+
+    .hero h2 {
+        font-size: clamp(22px, 3vw, 28px);
+    }
+
+    .hero p {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+
+    /* SECTIONS */
+
+    .home-sections,
+    .visitor-services,
+    .events-section,
+    .lectures-section {
+        padding: 40px 30px;
+    }
+
+
+    /* FOOTER */
+
+    .footer-container {
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 25px;
+    }
+
+}
+
+
+/* =========================================================
+   9. MOBILE
+   أقل من 768px
+========================================================= */
+
+@media (max-width: 767px) {
+
+    html {
+        width: 100%;
+        min-width: 0;
+        font-size: 15px;
+    }
+
+    body {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+
+        overflow-x: hidden;
+
+        /* مساحة للنافبار السفلي */
+        padding-bottom: 75px;
+    }
+
+
+    /* =====================================================
+       CONTAINER
+    ===================================================== */
+
+    .container,
+    .wrapper {
+        width: calc(100% - 30px);
+        max-width: 100%;
+
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+
+    /* =====================================================
+       HEADER
+    ===================================================== */
+    .top-header .header-container {
+        padding: 0 16px !important;
+        flex-wrap: nowrap !important;
+    }
+
+
+    /* =====================================================
+       HERO
+    ===================================================== */
+
+    .hero {
+        width: 100%;
+        max-width: 100%;
+
+        min-height: auto;
+
+        padding: 45px 15px;
+    }
+
+    .hero-image {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .hero-img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .hero h1 {
+        width: 100%;
+        max-width: 100%;
+
+        margin: 0 0 12px;
+
+        font-size: clamp(24px, 7vw, 32px);
+
+        line-height: 1.35;
+    }
+
+    .hero h2 {
+        font-size: clamp(17px, 5vw, 22px);
+        line-height: 1.5;
+    }
+
+    .hero p {
+        width: 100%;
+        max-width: 100%;
+
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+
+    /* =====================================================
+       HERO BUTTONS
+    ===================================================== */
+
+    .buttons {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .buttons .btn,
+    .buttons a {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 50px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        padding: 14px 20px !important;
+        box-sizing: border-box !important;
+    }
+
+
+    /* =====================================================
+       EXPLORE INFO
+    ===================================================== */
+
+    .explore-info {
+        width: 100%;
+        max-width: 100%;
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+    .info-item {
+        width: 100%;
+        max-width: 100%;
+
+        min-width: 0;
+    }
+
+
+    /* =====================================================
+       STATISTICS
+    ===================================================== */
+
+    .stats-container {
+        width: 100%;
+        max-width: 100%;
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+
+        padding: 10px 0;
+    }
+
+    .stat-item {
+        width: 100%;
+        max-width: 100%;
+
+        min-width: 0;
+    }
+
+    .stat-number {
+        font-size: 20px;
+    }
+
+    .stat-label {
+        font-size: 12px;
+    }
+
+
+    /* =====================================================
+       SECTIONS
+    ===================================================== */
+
+    .home-sections,
+    .visitor-services,
+    .events-section,
+    .lectures-section {
+        width: 100%;
+        max-width: 100%;
+
+        padding: 30px 15px;
+    }
+
+
+    /* =====================================================
+       SECTION TITLE
+    ===================================================== */
+
+    .section-title {
+        width: 100%;
+        max-width: 100%;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        gap: 10px;
+    }
+
+    .section-title h2 {
+        width: 100%;
+
+        font-size: 24px;
+
+        line-height: 1.4;
+
+        text-align: center;
+    }
+
+
+    /* =====================================================
+       BOOKS
+    ===================================================== */
+
+    .books-grid {
+        width: 100%;
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 15px;
+    }
+
+    .book-card {
+        width: 100%;
+        max-width: 100%;
+
+        min-width: 0;
+
+        margin: 0;
+    }
+
+    .book-card img {
+        width: 100%;
+        max-width: 100%;
+
+        height: auto;
+
+        object-fit: contain;
+    }
+
+    .book-card h3 {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .book-card p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+
+    /* =====================================================
+       EVENTS
+    ===================================================== */
+
+    .event-list {
+        width: 100%;
+
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 15px;
+    }
+
+    .event-card {
+        width: 100%;
+        max-width: 100%;
+
+        min-width: 0;
+    }
+
+    .event-image {
+        width: 100%;
+        max-width: 100%;
+
+        height: auto;
+    }
+
+    .event-info {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+
+    /* =====================================================
+       SERVICES
+    ===================================================== */
+
+    .services-container {
+        width: 100%;
+
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 15px;
+    }
+
+    .service-card {
+        width: 100%;
+        max-width: 100%;
+
+        min-width: 0;
+    }
+
+    .service-btn {
+        max-width: 100%;
+    }
+
+
+    /* =====================================================
+       FOOTER
+    ===================================================== */
+
+    .main-footer {
+        width: 100%;
+        max-width: 100%;
+
+        padding: 35px 15px 25px;
+    }
+
+    .footer-container {
+        width: 100%;
+        max-width: 100%;
+
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 25px;
+
+        padding: 0;
+    }
+
+    .footer-brand,
+    .footer-contact {
+        width: 100%;
+        max-width: 100%;
+
+        min-width: 0;
+    }
+
+    .footer-brand {
+        text-align: center;
+        align-items: center;
+    }
+
+    .footer-logo {
+        width: 90px;
+        height: 90px;
+
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .footer-logo img {
+        width: 100%;
+        height: 100%;
+
+        object-fit: contain;
+    }
+
+    .footer-contact {
+        text-align: center;
+    }
+
+    .contact-item {
+        max-width: 100%;
+
+        overflow-wrap: break-word;
+    }
+
+    .footer-social {
+        display: flex;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: 8px;
+    }
+
+
+    /* =====================================================
+       FOOTER BOTTOM
+    ===================================================== */
+
+    .footer-bottom {
+        width: 100%;
+        max-width: 100%;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        gap: 8px;
+
+        padding: 20px 10px 0;
+
+        text-align: center;
+    }
+
+    .copyright {
+        max-width: 100%;
+
+        display: flex;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: 6px;
+    }
+
+
+    /* =====================================================
+       BOTTOM NAV
+    ===================================================== */
+
+    .bottom-nav {
+        position: fixed;
+
+        left: 0;
+        right: 0;
+        bottom: 0;
+
+        width: 100%;
+        max-width: 100%;
+
+        z-index: 9999;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: space-around;
+
+        padding-top: 8px;
+
+        padding-left:
+            max(5px, env(safe-area-inset-left));
+
+        padding-right:
+            max(5px, env(safe-area-inset-right));
+
+        padding-bottom:
+            calc(
+                8px +
+                env(safe-area-inset-bottom)
+            );
+    }
+
+    .bottom-nav a,
+    .bottom-nav button {
+        flex: 1;
+
+        width: auto;
+
+        min-width: 0;
+
+        min-height: 44px;
+
+        padding: 5px 3px;
+
+        font-size: 10px;
+
+        text-align: center;
+    }
+
+
+    /* =====================================================
+       FLOATING BUTTON
+    ===================================================== */
+
+    .fab,
+    .floating-btn {
+        position: fixed;
+
+        width: 50px;
+        height: 50px;
+
+        right: 15px;
+        bottom: 90px;
+
+        z-index: 9000;
+
+        font-size: 19px;
+    }
+
+
+    /* =====================================================
+       TABLE
+    ===================================================== */
+
+    .table-wrapper {
+        width: 100%;
+        max-width: 100%;
+
+        overflow-x: auto;
+
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        min-width: 600px;
+    }
+
+
+    /* =====================================================
+       FORM
+    ===================================================== */
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        max-width: 100%;
+
+        font-size: 16px;
+    }
+
+
+    /* =====================================================
+       VIDEO / IFRAME
+    ===================================================== */
+
+    iframe,
+    video {
+        width: 100%;
+        max-width: 100%;
+
+        height: auto;
+
+        aspect-ratio: 16 / 9;
+    }
+
+
+    /* =====================================================
+       MOBILE VISIBILITY
+    ===================================================== */
+
+    .hide-mobile {
+        display: none !important;
+    }
+
+    .show-mobile {
+        display: block !important;
+    }
+
+}
+
+
+/* =========================================================
+   10. SMALL PHONE
+   أقل من 480px
+========================================================= */
+
+@media (max-width: 479px) {
+
+    html {
+        font-size: 14px;
+    }
+
+    .container,
+    .wrapper {
+        width: calc(100% - 24px);
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .hero {
+        padding: 35px 12px;
+    }
+
+    .hero h1 {
+        font-size: 23px;
+    }
+
+    .hero h2 {
+        font-size: 17px;
+    }
+
+    .hero p {
+        font-size: 13px;
+    }
+
+    .home-sections,
+    .visitor-services,
+    .events-section,
+    .lectures-section {
+        padding: 25px 12px;
+    }
+
+    .stats-container {
+        gap: 8px;
+    }
+
+    .stat-item {
+        padding: 12px 5px;
+    }
+
+    .stat-number {
+        font-size: 18px;
+    }
+
+    .stat-label {
+        font-size: 11px;
+    }
+
+    .bottom-nav a,
+    .bottom-nav button {
+        font-size: 9px;
+    }
+
+}
+
+
+/* =========================================================
+   11. MOBILE LANDSCAPE
+========================================================= */
+
+@media (max-width: 767px)
+       and (orientation: landscape) {
+
+    .hero {
+        padding: 25px 15px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    .bottom-nav {
+        padding-top: 4px;
+
+        padding-bottom:
+            calc(
+                4px +
+                env(safe-area-inset-bottom)
+            );
+    }
+
+}
+
+
+/* =========================================================
+   12. DESKTOP ONLY
+========================================================= */
+
+@media (min-width: 768px) {
+
+    .show-mobile {
+        display: none !important;
+    }
+
+    .bottom-nav {
+        display: none !important;
+    }
+
+    body {
+        padding-bottom: 0;
+    }
+
+}
+
+
+/* =========================================================
+   13. DARK MODE - MOBILE
+========================================================= */
+
+@media (max-width: 767px) {
+
+    body.dark-mode .top-header,
+    body.dark-mode .bottom-nav {
+        background-color: #1f1f1f;
+    }
+
+    body.dark-mode .nav-actions button,
+    body.dark-mode .nav-actions a {
+        background-color: #2d2d2d;
+        color: #ffffff;
+        border-color: #404040;
+    }
+
+    body.dark-mode .book-card,
+    body.dark-mode .event-card,
+    body.dark-mode .service-card,
+    body.dark-mode .info-card {
+        background-color: #2d2d2d;
+        color: #ffffff;
+    }
+
+}
+/* =========================================================
+   MOBILE APP RESPONSIVE SYSTEM
+   معرض الكتاب الدمشقي
+   دعم جميع أقسام المشروع على الهاتف
+========================================================= */
+
+
+/* =========================================================
+   1. GLOBAL MOBILE FIX
+========================================================= */
+
+@media (max-width: 767px) {
+
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: hidden;
+    }
+
+    * {
+        max-width: 100%;
+    }
+
+    section,
+    main,
+    header,
+    footer,
+    nav,
+    article,
+    aside {
+        max-width: 100%;
+    }
+
+    img,
+    video,
+    iframe,
+    canvas,
+    svg {
+        max-width: 100%;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+        font-family: inherit;
+    }
+
+}
+
+
+/* =========================================================
+   2. ALL MAIN SECTIONS
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .home-sections,
+    .visitor-services,
+    .events-section,
+    .lectures-section,
+    .books-section,
+    .explore-section,
+    .authors-section,
+    .culture-section,
+    .emergency-section,
+    .tickets-section,
+    .guide-section,
+    .meetings-section,
+    .services-section {
+        width: 100%;
+        max-width: 100%;
+        padding: 30px 15px;
+        overflow: hidden;
+    }
+
+}
+
+
+/* =========================================================
+   3. ALL COMMON GRIDS
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .cards-container,
+    .books-grid,
+    .events-grid,
+    .event-list,
+    .services-container,
+    .explore-grid,
+    .authors-grid,
+    .culture-grid,
+    .emergency-grid,
+    .tickets-grid,
+    .guide-grid,
+    .meetings-grid {
+        width: 100%;
+        max-width: 100%;
+
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 15px;
+    }
+
+}
+
+
+/* =========================================================
+   4. COMMON CARDS
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .book-card,
+    .event-card,
+    .service-card,
+    .explore-card,
+    .author-card,
+    .culture-card,
+    .emergency-card,
+    .ticket-card,
+    .guide-card,
+    .meeting-card,
+    .info-card,
+    .quiz-card {
+
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+
+        margin: 0;
+
+        overflow: hidden;
+
+        border-radius: 15px;
+    }
+
+}
+
+
+/* =========================================================
+   5. CARD CONTENT
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .book-card *,
+    .event-card *,
+    .service-card *,
+    .explore-card *,
+    .author-card *,
+    .culture-card *,
+    .emergency-card *,
+    .ticket-card *,
+    .guide-card *,
+    .meeting-card * {
+        max-width: 100%;
+    }
+
+    .book-card h3,
+    .event-card h3,
+    .service-card h3,
+    .explore-card h3,
+    .author-card h3,
+    .culture-card h3,
+    .emergency-card h3,
+    .ticket-card h3,
+    .guide-card h3,
+    .meeting-card h3 {
+        font-size: 17px;
+        line-height: 1.6;
+    }
+
+    .book-card p,
+    .event-card p,
+    .service-card p,
+    .explore-card p,
+    .author-card p,
+    .culture-card p,
+    .emergency-card p,
+    .ticket-card p,
+    .guide-card p,
+    .meeting-card p {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+}
+
+
+/* =========================================================
+   6. EXPLORE EXHIBITION
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .explore-container {
+        width: 100%;
+        max-width: 100%;
+        padding: 0;
+    }
+
+    .explore-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .explore-card {
+        min-height: auto;
+    }
+
+    .explore-card img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+    }
+
+}
+
+
+/* =========================================================
+   7. AUTHORS
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .authors-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .authors-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .author-card {
+        text-align: right;
+    }
+
+    .author-card .author-image {
+        height: 320px !important;
+        width: 100% !important;
+    }
+
+    .author-card .author-image img {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: top center !important;
+    }
+
+}
+
+
+/* =========================================================
+   8. CULTURE / المثقف
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .culture-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .culture-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .culture-card {
+        text-align: center;
+    }
+
+}
+
+
+/* =========================================================
+   9. EMERGENCY MANAGEMENT
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .emergency-container {
+        width: 100%;
+        max-width: 100%;
+
+        display: flex;
+        flex-direction: column;
+
+        gap: 15px;
+
+        padding: 0 15px;
+    }
+
+    .emergency-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .emergency-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .emergency-card img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+    }
+
+    .emergency-buttons {
+        width: 100%;
+
+        display: flex;
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+    .emergency-buttons button,
+    .emergency-buttons a {
+        width: 100%;
+        min-height: 46px;
+    }
+
+}
+
+
+/* =========================================================
+   10. EMERGENCY MAP
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .map-container,
+    .emergency-map,
+    .guide-map,
+    #map {
+
+        width: 100%;
+        max-width: 100%;
+
+        min-height: 300px;
+
+        overflow: hidden;
+
+        border-radius: 15px;
+    }
+
+    .leaflet-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+}
+
+
+/* =========================================================
+   11. TICKETS
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .tickets-container {
+        width: 100%;
+        max-width: 100%;
+
+        padding: 0 15px;
+    }
+
+    .tickets-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .ticket-card {
+        width: 100%;
+    }
+
+    .ticket-form,
+    .booking-form,
+    .reservation-form {
+        width: 100%;
+        max-width: 100%;
+    }
+
+}
+
+
+/* =========================================================
+   12. FORMS
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .form-row,
+    .form-grid,
+    .input-row {
+        width: 100%;
+
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 12px;
+    }
+
+    .form-group,
+    .input-group {
+        width: 100%;
+        min-width: 0;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        max-width: 100%;
+
+        min-height: 46px;
+
+        font-size: 16px;
+    }
+
+    textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    .form-submit,
+    .submit-btn {
+        width: 100%;
+        min-height: 46px;
+    }
+
+}
+
+
+/* =========================================================
+   13. GUIDE / EXHIBITION MAP
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .guide-container {
+        width: 100%;
+        max-width: 100%;
+
+        padding: 0 15px;
+    }
+
+    .guide-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .guide-card {
+        width: 100%;
+    }
+
+    .guide-map {
+        min-height: 320px;
+    }
+
+}
+
+
+/* =========================================================
+   14. MEETINGS / LECTURES
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .meetings-container,
+    .lectures-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .meeting-grid,
+    .lectures-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .meeting-card,
+    .lecture-card {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+}
+
+
+/* =========================================================
+   15. QUIZ / اسأل مثقف
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .quiz-container {
+        width: 100%;
+        max-width: 100%;
+
+        padding: 0 15px;
+    }
+
+    .quiz-card {
+        width: 100%;
+        max-width: 100%;
+
+        padding: 20px 15px;
+    }
+
+    .quiz-options {
+        width: 100%;
+
+        display: flex;
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+    .quiz-options button {
+        width: 100%;
+        min-height: 48px;
+    }
+
+}
+
+
+/* =========================================================
+   16. MODALS
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .modal,
+    .modal-content,
+    .popup,
+    .dialog {
+
+        width: calc(100% - 24px);
+        max-width: 100%;
+
+        max-height: 90vh;
+
+        margin: auto;
+
+        overflow-y: auto;
+
+        border-radius: 16px;
+    }
+
+    .modal-content {
+        padding: 20px 15px;
+    }
+
+    .modal-buttons {
+        width: 100%;
+
+        display: flex;
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+    .modal-buttons button,
+    .modal-buttons a {
+        width: 100%;
+        min-height: 44px;
+    }
+
+}
+
+
+/* =========================================================
+   17. BUTTONS / TOUCH
+========================================================= */
+
+@media (max-width: 767px) {
+
+    button,
+    .btn,
+    .service-btn,
+    .ticket-btn,
+    .emergency-btn,
+    .explore-btn {
+
+        min-height: 44px;
+
+        touch-action: manipulation;
+
+        -webkit-tap-highlight-color: transparent;
+    }
+
+}
+
+
+/* =========================================================
+   18. IMAGES
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .book-card img,
+    .event-card img,
+    .service-card img,
+    .explore-card img,
+    .author-card img,
+    .culture-card img,
+    .emergency-card img,
+    .ticket-card img,
+    .guide-card img,
+    .meeting-card img {
+
+        max-width: 100%;
+
+        height: auto;
+
+        display: block;
+
+        object-fit: cover;
+    }
+
+}
+
+
+/* =========================================================
+   19. TABLES
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .table-wrapper,
+    .responsive-table {
+        width: 100%;
+        max-width: 100%;
+
+        overflow-x: auto;
+
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table-wrapper table,
+    .responsive-table table {
+        min-width: 600px;
+    }
+
+}
+
+
+/* =========================================================
+   20. HEADER MOBILE (HANDLED IN NAVBAR.CSS)
+========================================================= */
+
+
+/* =========================================================
+   21. BOTTOM NAVIGATION
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .bottom-nav {
+
+        position: fixed;
+
+        left: 0;
+        right: 0;
+        bottom: 0;
+
+        width: 100%;
+
+        min-height: 60px;
+
+        z-index: 9999;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: space-around;
+
+        padding-top: 6px;
+
+        padding-bottom:
+            calc(
+                6px +
+                env(safe-area-inset-bottom)
+            );
+
+        padding-left:
+            max(4px, env(safe-area-inset-left));
+
+        padding-right:
+            max(4px, env(safe-area-inset-right));
+    }
+
+    .bottom-nav a,
+    .bottom-nav button {
+
+        flex: 1;
+
+        min-width: 0;
+
+        min-height: 48px;
+
+        padding: 5px 2px;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+        justify-content: center;
+
+        gap: 3px;
+
+        font-size: 10px;
+
+        text-align: center;
+
+        white-space: nowrap;
+    }
+
+    .bottom-nav i {
+        font-size: 18px;
+    }
+
+}
+
+
+/* =========================================================
+   22. FLOATING BUTTON
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .fab,
+    .floating-btn {
+
+        width: 50px;
+        height: 50px;
+
+        right: 15px;
+        bottom: 85px;
+
+        z-index: 9000;
+    }
+
+}
+
+
+/* =========================================================
+   23. DARK MODE - ALL PROJECT CARDS
+========================================================= */
+
+@media (max-width: 767px) {
+
+    body.dark-mode .book-card,
+    body.dark-mode .event-card,
+    body.dark-mode .service-card,
+    body.dark-mode .explore-card,
+    body.dark-mode .author-card,
+    body.dark-mode .culture-card,
+    body.dark-mode .emergency-card,
+    body.dark-mode .ticket-card,
+    body.dark-mode .guide-card,
+    body.dark-mode .meeting-card,
+    body.dark-mode .lecture-card,
+    body.dark-mode .quiz-card,
+    body.dark-mode .info-card {
+
+        background-color: #2d2d2d;
+        color: #ffffff;
+    }
+
+    body.dark-mode input,
+    body.dark-mode select,
+    body.dark-mode textarea {
+
+        background-color: #252525;
+        color: #ffffff;
+
+        border-color: #444444;
+    }
+
+    body.dark-mode .modal,
+    body.dark-mode .modal-content,
+    body.dark-mode .popup,
+    body.dark-mode .dialog {
+
+        background-color: #252525;
+        color: #ffffff;
+    }
+
+}
+
+
+/* =========================================================
+   24. VERY SMALL PHONES & GLOBAL SAFEGUARDS
+========================================================= */
+
+@media (max-width: 992px) {
+    .cart-area {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .services-wrapper {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .parking-content {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .artifact-exhibition,
+    .manuscript-showcase {
+        grid-template-columns: 1fr !important;
+        gap: 40px !important;
+    }
+    
+    .pottery-post {
+        grid-template-columns: 1fr !important;
+        gap: 35px !important;
+        margin-bottom: 70px !important;
+    }
+    
+    .pottery-post.reverse {
+        direction: rtl !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .container,
+    .wrapper {
+        width: calc(100% - 24px) !important;
+        max-width: 100% !important;
+    }
+
+    .events-container,
+    .authors-grid,
+    .paintings-grid,
+    .events-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+    }
+    
+    .categories {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+    }
+    
+    .painting-large,
+    .painting-tall {
+        grid-row: span 1 !important;
+        transform: none !important;
+    }
+    
+    .paintings-grid {
+        grid-auto-rows: auto !important;
+    }
+    
+    .table-wrap {
+        width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+    
+    .features-inner {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 12px !important;
+    }
+
+    .home-sections {
+        grid-template-columns: 1fr !important;
+        gap: 35px !important;
+    }
+    
+    .books-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+    }
+
+    .service-cards {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .features-inner {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .categories {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .steps-container {
+        grid-template-columns: 1fr !important;
+        gap: 15px !important;
+    }
+    
+    .home-sections,
+    .visitor-services,
+    .events-section,
+    .lectures-section,
+    .books-section,
+    .explore-section,
+    .authors-section,
+    .culture-section,
+    .emergency-section,
+    .tickets-section,
+    .guide-section,
+    .meetings-section {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .container,
+    .wrapper {
+        width: calc(100% - 16px) !important;
+    }
+
+    .bottom-nav a,
+    .bottom-nav button {
+        font-size: 8px !important;
+    }
+
+    .bottom-nav i {
+        font-size: 16px !important;
+    }
+}
+
+/* =========================================================
+   END OF MOBILE APP RESPONSIVE SYSTEM
+========================================================= */

@@ -1,0 +1,1226 @@
+/* =====================================================
+    ART GALLERY
+    معرض اللوحات الفنية
+ ===================================================== */
+ 
+body {
+    font-family: "Cairo", sans-serif;
+    background: #fbf8f2;
+    color: #1f160f;
+    margin: 0;
+}
+
+.art-gallery {
+    position: relative;
+    padding: 100px 7%;
+    background: #fbf8f2;
+    overflow: hidden;
+}
+ 
+ 
+ /* زخرفة خلفية */
+ 
+ .art-gallery::before {
+     content: "✦";
+     position: absolute;
+     top: 55px;
+     right: 8%;
+     font-size: 90px;
+     color: rgba(168, 121, 40, .08);
+     transform: rotate(15deg);
+ }
+ 
+ .art-gallery::after {
+     content: "❧";
+     position: absolute;
+     bottom: 50px;
+     left: 6%;
+     font-size: 100px;
+     color: rgba(168, 121, 40, .06);
+ }
+ 
+ 
+ /* =====================================================
+    HEADER
+ ===================================================== */
+ 
+ .art-gallery-header {
+     position: relative;
+     z-index: 2;
+     max-width: 720px;
+     margin: 0 auto 70px;
+     text-align: center;
+ }
+ 
+ .art-eyebrow {
+     display: inline-flex;
+     align-items: center;
+     gap: 9px;
+     margin-bottom: 18px;
+     color: #a87928;
+     font-size: 15px;
+     font-weight: 800;
+     letter-spacing: 1px;
+ }
+ 
+ .art-eyebrow i {
+     font-size: 17px;
+ }
+ 
+ .art-gallery-header h2 {
+     margin: 0;
+     color: #1f160f;
+     font-size: clamp(42px, 6vw, 72px);
+     font-weight: 800;
+     line-height: 1.1;
+ }
+ 
+ .art-gallery-header h2 span {
+     color: #a87928;
+     font-family: "Cairo", sans-serif;
+ }
+ 
+ .art-gallery-header p {
+     max-width: 600px;
+     margin: 25px auto 0;
+     color: #4a3828;
+     font-size: 17px;
+     line-height: 2;
+     font-weight: 500;
+ }
+
+
+/* =====================================================
+   GRID
+===================================================== */
+
+.paintings-grid {
+    position: relative;
+    z-index: 2;
+
+    max-width: 1250px;
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        1.1fr
+        .85fr
+        .85fr;
+
+    grid-auto-rows: 330px;
+
+    gap: 28px;
+}
+
+
+/* =====================================================
+   CARD
+===================================================== */
+
+.painting-card {
+    position: relative;
+    overflow: hidden;
+
+    background: #e8dcc8;
+
+    padding: 12px;
+
+    box-shadow:
+        0 20px 45px rgba(72, 51, 27, .15);
+
+    transition:
+        transform .5s ease,
+        box-shadow .5s ease;
+}
+
+
+/* توزيع غير تقليدي */
+
+.painting-large {
+    grid-row: span 2;
+    transform: translateY(25px);
+}
+
+.painting-tall {
+    grid-row: span 2;
+    transform: translateY(-15px);
+}
+
+
+/* =====================================================
+   FRAME
+===================================================== */
+
+.painting-frame {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    border: 7px solid #9b7130;
+
+    box-shadow:
+        inset 0 0 0 3px #d8bd82,
+        inset 0 0 0 6px #68481f;
+}
+
+
+/* =====================================================
+   IMAGE
+===================================================== */
+
+.painting-frame img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition:
+        transform .8s cubic-bezier(.2,.8,.2,1),
+        filter .6s ease;
+}
+
+
+/* =====================================================
+   OVERLAY
+===================================================== */
+
+.painting-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+    align-items: flex-end;
+
+    padding: 28px;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(34, 23, 13, .92),
+            rgba(34, 23, 13, .35) 45%,
+            transparent 75%
+        );
+
+    opacity: 0;
+
+    transition: opacity .5s ease;
+}
+
+
+/* =====================================================
+   INFO
+===================================================== */
+
+.painting-info {
+    width: 100%;
+
+    color: #fff;
+
+    transform: translateY(25px);
+
+    transition: transform .5s ease;
+}
+
+.painting-info > span {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #d9b66c;
+
+    font-family: Georgia, serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.painting-info h3 {
+    margin: 0;
+
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.painting-info p {
+    margin: 7px 0 18px;
+
+    color: #e8dccb;
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   BUTTON
+===================================================== */
+
+.view-painting {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 18px;
+
+    border: 1px solid rgba(218, 183, 108, .7);
+
+    background: rgba(255, 255, 255, .08);
+
+    color: #fff;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: .3s ease;
+}
+
+.view-painting:hover {
+    background: #b38a42;
+    border-color: #b38a42;
+
+    transform: translateX(-5px);
+}
+
+
+/* =====================================================
+   HOVER
+===================================================== */
+
+.painting-card:hover {
+    z-index: 5;
+
+    transform: translateY(-12px) rotate(-.5deg);
+
+    box-shadow:
+        0 30px 60px rgba(65, 44, 21, .25);
+}
+
+.painting-large:hover {
+    transform: translateY(10px) rotate(-.5deg);
+}
+
+.painting-tall:hover {
+    transform: translateY(-27px) rotate(.5deg);
+}
+
+.painting-card:hover img {
+    transform: scale(1.08);
+
+    filter:
+        saturate(1.12)
+        contrast(1.05);
+}
+
+.painting-card:hover .painting-overlay {
+    opacity: 1;
+}
+
+.painting-card:hover .painting-info {
+    transform: translateY(0);
+}
+
+
+/* =====================================================
+   BOTTOM QUOTE
+===================================================== */
+
+.gallery-bottom {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    max-width: 850px;
+
+    margin: 90px auto 0;
+}
+
+.gallery-bottom span {
+    width: 100px;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            to left,
+            transparent,
+            #b18a4b
+        );
+}
+
+.gallery-bottom span:last-child {
+    background:
+        linear-gradient(
+            to right,
+            transparent,
+            #b18a4b
+        );
+}
+
+.gallery-bottom p {
+    margin: 0;
+
+    color: #846b4b;
+
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-style: italic;
+
+    white-space: nowrap;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .art-gallery {
+        padding: 90px 5%;
+    }
+
+    .paintings-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 300px;
+    }
+
+    .painting-large {
+        grid-row: span 2;
+    }
+
+    .painting-tall {
+        grid-row: span 2;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .art-gallery {
+        padding: 70px 20px;
+    }
+
+    .art-gallery-header {
+        margin-bottom: 45px;
+    }
+
+    .art-gallery-header h2 {
+        font-size: 42px;
+    }
+
+    .art-gallery-header p {
+        font-size: 15px;
+    }
+
+    .paintings-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .painting-card,
+    .painting-large,
+    .painting-tall {
+        height: 360px;
+
+        transform: none !important;
+    }
+
+    .painting-overlay {
+        opacity: 1;
+    }
+
+    .painting-info {
+        transform: translateY(0);
+    }
+
+    .gallery-bottom {
+        margin-top: 55px;
+    }
+
+    .gallery-bottom span {
+        width: 40px;
+    }
+
+    .gallery-bottom p {
+        font-size: 14px;
+        white-space: normal;
+        text-align: center;
+    }
+
+}
+/* =====================================================
+   PAINTING LIGHTBOX
+===================================================== */
+
+.painting-lightbox {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 30px;
+
+    background:
+        rgba(28, 20, 13, .88);
+
+    backdrop-filter: blur(12px);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+        opacity .4s ease,
+        visibility .4s ease;
+}
+
+
+/* فتح النافذة */
+
+.painting-lightbox.active {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: auto;
+}
+
+
+/* =====================================================
+   CONTENT
+===================================================== */
+
+.lightbox-content {
+
+    position: relative;
+
+    width: min(1000px, 95vw);
+
+    max-height: 92vh;
+
+    padding: 18px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    background:
+        #eadfc9;
+
+    border: 2px solid #b28a45;
+
+    box-shadow:
+        0 30px 100px rgba(0,0,0,.45);
+
+    transform:
+        scale(.88)
+        translateY(30px);
+
+    transition:
+        transform .5s cubic-bezier(.2,.8,.2,1);
+}
+
+
+.painting-lightbox.active .lightbox-content {
+
+    transform:
+        scale(1)
+        translateY(0);
+}
+
+
+/* =====================================================
+   CLOSE
+===================================================== */
+
+.lightbox-close {
+
+    position: absolute;
+
+    top: -18px;
+
+    left: -18px;
+
+    z-index: 5;
+
+    width: 46px;
+
+    height: 46px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 2px solid #c6a15d;
+
+    border-radius: 50%;
+
+    background: #38291c;
+
+    color: #f4dfae;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    transition: .3s ease;
+}
+
+
+.lightbox-close:hover {
+
+    background: #b28a45;
+
+    color: white;
+
+    transform: rotate(90deg);
+
+}
+
+
+/* =====================================================
+   IMAGE
+===================================================== */
+
+.lightbox-image-box {
+
+    width: 100%;
+
+    max-height: 70vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    overflow: hidden;
+
+    background: #241a11;
+
+    padding: 10px;
+
+}
+
+
+.lightbox-image-box img {
+
+    display: block;
+
+    width: auto;
+
+    max-width: 100%;
+
+    max-height: 68vh;
+
+    object-fit: contain;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.35);
+}
+
+
+/* =====================================================
+   DETAILS
+===================================================== */
+
+.lightbox-details {
+
+    width: 100%;
+
+    padding: 22px 15px 8px;
+
+    text-align: center;
+
+}
+
+
+.lightbox-details span {
+
+    color: #a77a32;
+
+    font-family: Georgia, serif;
+
+    font-size: 14px;
+
+    letter-spacing: 3px;
+}
+
+
+.lightbox-details h2 {
+
+    margin: 7px 0 3px;
+
+    color: #35291d;
+
+    font-size: 27px;
+
+    font-weight: 800;
+}
+
+
+.lightbox-details p {
+
+    margin: 0;
+
+    color: #806d57;
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   LOCK PAGE
+===================================================== */
+
+body.lightbox-open {
+
+    overflow: hidden;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.main-footer {
+    width: 100%;
+    background: #0c0a15;
+    border-top: 1px solid rgba(162, 118, 34, 0.25);
+    margin-top: 80px;
+    direction: rtl;
+}
+
+
+/* =====================================================
+   CONTAINER
+===================================================== */
+
+.footer-container {
+
+    width: min(1150px, 92%);
+
+    margin: 0 auto;
+
+    padding: 55px 0;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 90px;
+}
+
+
+/* =====================================================
+   BRAND - الشعار
+===================================================== */
+
+.footer-brand {
+
+    text-align: center;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+/* صورة الشعار */
+
+.footer-logo {
+
+    width: 120px;
+    height: 120px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 18px;
+}
+
+
+.footer-logo img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+}
+
+
+/* اسم المعرض */
+
+.footer-brand h2 {
+
+    margin: 0;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    color: #99883a;
+
+    line-height: 1.5;
+}
+
+
+/* العنوان الفرعي */
+
+.footer-subtitle {
+
+    margin-top: 3px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #b58a38;
+}
+
+
+/* وصف المعرض */
+
+.footer-brand p {
+
+    max-width: 430px;
+
+    margin: 15px auto 0;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 2;
+
+    color: #ad9630;
+
+}
+
+
+/* =====================================================
+   CONTACT - تواصل معنا
+===================================================== */
+
+.footer-contact {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    text-align: right;
+}
+
+
+/* العنوان */
+
+.footer-contact h3 {
+
+    position: relative;
+
+    margin: 0 0 10px;
+
+    padding-bottom: 8px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 23px;
+
+    font-weight: 800;
+
+    color: #6d4b1b;
+}
+
+
+/* الخط الذهبي */
+
+.footer-contact h3::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+
+    bottom: 0;
+
+    width: 55px;
+
+    height: 3px;
+
+    background: #b58a38;
+
+    border-radius: 20px;
+}
+
+
+/* النص */
+
+.contact-description {
+
+    margin: 0 0 18px;
+
+    max-width: 420px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+    color: #7e5e27;
+}
+
+
+/* =====================================================
+   CONTACT ITEMS
+===================================================== */
+
+.contact-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 12px;
+
+    text-decoration: none;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #878c8c;
+
+    transition: 0.3s ease;
+}
+
+
+.contact-item:hover {
+
+    color: #b58a38;
+
+    transform: translateX(-4px);
+}
+
+
+/* أيقونة البريد والهاتف */
+
+.contact-icon {
+
+    width: 38px;
+
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(144, 142, 139, 0.12);
+
+    color: #b58a38;
+
+    font-size: 15px;
+
+    transition: 0.3s ease;
+}
+
+
+.contact-item:hover .contact-icon {
+
+    background: #b58a38;
+
+    color: #fff;
+}
+
+
+/* =====================================================
+   SOCIAL MEDIA
+===================================================== */
+
+.footer-social {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 15px;
+
+    flex-wrap: wrap;
+}
+
+
+.footer-social-item {
+
+    min-width: 40px;
+
+    height: 40px;
+
+    padding: 0 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    border: 1px solid rgba(181, 138, 56, 0.28);
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.45);
+
+    color: #151313;
+
+    text-decoration: none;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+}
+
+
+.footer-social-item i {
+
+    font-size: 15px;
+
+    color: #b58a38;
+
+    transition: 0.3s ease;
+}
+
+
+.footer-social-item:hover {
+
+    background: #b58a38;
+
+    color: #fff;
+
+    border-color: #b58a38;
+
+    transform: translateY(-3px);
+}
+
+
+.footer-social-item:hover i {
+
+    color: #fff;
+}
+
+
+/* =====================================================
+   FOOTER BOTTOM
+===================================================== */
+
+.footer-bottom {
+
+    width: 100%;
+
+    border-top: 1px solid rgba(180, 124, 20, 0.18);
+
+    padding: 18px 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: (183, 139, 7, 0.25);
+}
+
+
+/* الحقوق */
+
+.copyright {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 12px;
+
+    color: #090606;
+
+    text-align: center;
+}
+
+
+.copyright-separator {
+
+    color: #b58a38;
+
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   RESPONSIVE - TABLET & MOBILE
+===================================================== */
+
+@media (max-width: 992px) {
+    .art-gallery {
+        padding: 60px 5%;
+    }
+
+    .paintings-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 280px;
+        gap: 20px;
+    }
+
+    .painting-large,
+    .painting-tall {
+        grid-row: span 1;
+        transform: none;
+    }
+}
+
+@media (max-width: 650px) {
+    .art-gallery {
+        padding: 40px 15px;
+    }
+
+    .art-gallery-header {
+        margin-bottom: 35px;
+    }
+
+    .art-gallery-header h2 {
+        font-size: 32px;
+    }
+
+    .art-gallery-header p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .paintings-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+        gap: 18px;
+    }
+
+    .painting-card {
+        min-height: 260px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding: 45px 20px;
+    }
+
+    .footer-brand {
+        order: 1;
+    }
+
+    .footer-contact {
+        order: 2;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-contact h3::after {
+        right: 50%;
+        transform: translateX(50%);
+    }
+
+    .contact-description {
+        text-align: center;
+    }
+
+    .contact-item {
+        justify-content: center;
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+
+    .footer-logo {
+        width: 105px;
+        height: 105px;
+    }
+
+    .footer-brand h2 {
+        font-size: 21px;
+    }
+
+    .footer-bottom {
+        padding: 16px 12px;
+    }
+
+    .copyright {
+        font-size: 11px;
+        gap: 7px;
+    }
+}

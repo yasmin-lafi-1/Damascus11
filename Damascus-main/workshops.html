@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ورشة الفخار | معرض الكتاب الدمشقي</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/workshops.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         HEADER / NAVBAR (شريط التنقل الموحد الاحترافي)
+    ====================================================== -->
+    <nav class="top-header">
+        <div class="header-container">
+            <!-- الشعار -->
+            <a href="index.html" class="logo" title="معرض الكتاب الدمشقي">
+                <img src="images/logo.png" alt="شعار معرض الكتاب الدمشقي">
+            </a>
+
+            <!-- عناصر الشريط وأزرار التنقل -->
+            <div class="nav-actions">
+                <!-- قائمة اللغات -->
+                <div class="language-selector" id="languageSelector">
+                    <button type="button" class="language-btn" id="languageBtn" aria-label="تغيير اللغة">
+                        <i class="fa-solid fa-globe"></i>
+                        <span id="currentLanguage">العربية</span>
+                        <i class="fa-solid fa-chevron-down arrow"></i>
+                    </button>
+                    <div class="language-menu" id="languageMenu">
+                        <button type="button" class="language-option active" data-lang="ar">
+                            <span>العربية</span>
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+                        <button type="button" class="language-option" data-lang="en">
+                            <span>English</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- الرئيسية -->
+                <a href="index.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-house"></i>
+                    <span data-i18n="nav_home">الرئيسية</span>
+                </a>
+
+                <!-- الكتب -->
+                <a href="books.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-book"></i>
+                    <span data-i18n="nav_books">الكتب</span>
+                </a>
+
+                <!-- الفعاليات -->
+                <a href="events.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span data-i18n="nav_events">الفعاليات</span>
+                </a>
+
+                <!-- اسأل المثقف -->
+                <a href="culture-quiz.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-brain"></i>
+                    <span data-i18n="nav_quiz">اسأل المثقف</span>
+                </a>
+
+                <!-- الوضع الداكن -->
+                <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="تبديل الوضع">
+                    <i class="fa-solid fa-moon"></i>
+                    <span data-i18n="dark">داكن</span>
+                </button>
+
+                <!-- الإشعارات -->
+                <a href="notifications.html" class="notification-link" aria-label="الإشعارات">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="notificationCount" class="notif-badge">0</span>
+                </a>
+
+                <!-- زر القائمة للجوال -->
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- القائمة الجانبية للشاشات الصغيرة -->
+        <div class="mobile-nav-drawer" id="mobileNavDrawer">
+            <a href="index.html" class="mobile-nav-item"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">الرئيسية</span></a>
+            <a href="books.html" class="mobile-nav-item"><i class="fa-solid fa-book"></i> <span data-i18n="nav_books">الكتب</span></a>
+            <a href="events.html" class="mobile-nav-item"><i class="fa-solid fa-calendar-days"></i> <span data-i18n="nav_events">الفعاليات</span></a>
+            <a href="culture-quiz.html" class="mobile-nav-item"><i class="fa-solid fa-brain"></i> <span data-i18n="nav_quiz">اسأل المثقف</span></a>
+            <a href="services.html" class="mobile-nav-item"><i class="fa-solid fa-concierge-bell"></i> <span data-i18n="nav_services">خدمات الزوار</span></a>
+            <a href="dalil.html" class="mobile-nav-item"><i class="fa-solid fa-map-location-dot"></i> <span data-i18n="nav_map">دليل المعرض</span></a>
+            <a href="authors.html" class="mobile-nav-item"><i class="fa-solid fa-feather"></i> <span data-i18n="nav_authors">المؤلفون</span></a>
+            <a href="booking.html" class="mobile-nav-item"><i class="fa-solid fa-ticket"></i> <span data-i18n="nav_booking">حجز تذكرة</span></a>
+        </div>
+    </nav>
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <section class="pottery-hero">
+
+        <div class="hero-decoration decoration-one"></div>
+        <div class="hero-decoration decoration-two"></div>
+
+        <div class="hero-content">
+
+            <div class="hero-icon">
+                <i class="fa-solid fa-vase"></i>
+            </div>
+
+            <span class="hero-small-title" data-i18n="ws_hero_small">
+                ورشات العمل التراثية
+            </span>
+
+            <h1 data-i18n="ws_hero_title">
+                ورشة الفخار
+            </h1>
+
+            <div class="hero-line"></div>
+
+            <p data-i18n="ws_hero_desc">
+                من حفنة من الطين تبدأ الحكاية،
+                ومن بين أصابع الحرفي تولد قطعة
+                تحمل ذاكرة المكان وروح التراث.
+            </p>
+
+        </div>
+
+        <div class="scroll-indicator">
+            <span data-i18n="ws_scroll_hint">اكتشف الحكاية</span>
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         INTRO
+    ========================== -->
+
+    <section class="pottery-intro">
+
+        <span class="section-label" data-i18n="ws_intro_label">
+            حكاية من التراث
+        </span>
+
+        <h2 data-i18n="ws_intro_title">
+            حين يتحول الطين إلى ذاكرة
+        </h2>
+
+        <p data-i18n="ws_intro_desc">
+            الفخار ليس مجرد مادة تُشكّل وتُحرق،
+            بل حرفة رافقت الإنسان منذ آلاف السنين.
+            كانت الأواني الفخارية تحفظ الطعام والماء،
+            ثم تحولت مع الزمن إلى مساحة للإبداع
+            والزخرفة والتعبير عن ثقافة كل مدينة.
+        </p>
+
+    </section>
+
+
+    <!-- =========================
+         POSTS
+    ========================== -->
+
+    <main class="pottery-posts">
+
+
+        <!-- POST 01 -->
+
+        <article class="pottery-post reveal-right">
+
+            <div class="post-image">
+
+                <span class="image-number">
+                    01
+                </span>
+
+                <div class="gold-frame"></div>
+
+                <div class="image-wrapper">
+
+                    <img src="images/maim/pottery-01.jpg"
+                        alt="صناعة الفخار">
+
+                    <div class="image-shine"></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="post-content">
+
+                <span class="post-label" data-i18n="ws_post1_label">
+                    البداية
+                </span>
+
+                <h2 data-i18n="ws_post1_title">
+                    كل شيء يبدأ من الطين
+                </h2>
+
+                <div class="post-line"></div>
+
+                <p data-i18n="ws_post1_desc">
+                    تبدأ صناعة الفخار باختيار الطين المناسب
+                    وتجهيزه ليصبح قابلًا للتشكيل.
+                    وبين يدي الحرفي يتحول الطين من مادة بسيطة
+                    إلى قطعة تحمل شكلًا ووظيفة وروحًا خاصة.
+                </p>
+
+                <blockquote data-i18n="ws_post1_quote">
+                    من الأرض تأتي المادة،
+                    ومن يد الإنسان تولد الحكاية.
+                </blockquote>
+
+            </div>
+
+        </article>
+
+
+        <!-- POST 02 -->
+
+        <article class="pottery-post reverse reveal-left">
+
+            <div class="post-image">
+
+                <span class="image-number">
+                    02
+                </span>
+
+                <div class="gold-frame"></div>
+
+                <div class="image-wrapper">
+
+                    <img src="images/maim/pottery-02.jpg"
+                        alt="تشكيل الفخار">
+
+                    <div class="image-shine"></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="post-content">
+
+                <span class="post-label" data-i18n="ws_post2_label">
+                    التشكيل
+                </span>
+
+                <h2 data-i18n="ws_post2_title">
+                    بين اليد والدولاب
+                </h2>
+
+                <div class="post-line"></div>
+
+                <p data-i18n="ws_post2_desc">
+                    يدور الدولاب بينما تتحرك أصابع الحرفي
+                    بهدوء ودقة، فيرتفع الطين تدريجيًا
+                    ويتحول إلى إناء أو كوب أو قطعة فنية.
+                </p>
+
+                <blockquote data-i18n="ws_post2_quote">
+                    هنا لا تصنع الآلة القطعة وحدها،
+                    بل تصنعها اليد والخبرة والإحساس.
+                </blockquote>
+
+            </div>
+
+        </article>
+
+
+        <!-- POST 03 -->
+
+        <article class="pottery-post reveal-right">
+
+            <div class="post-image">
+
+                <span class="image-number">
+                    03
+                </span>
+
+                <div class="gold-frame"></div>
+
+                <div class="image-wrapper">
+
+                    <img src="images/maim/pottery-03.jpg"
+                        alt="زخرفة الفخار">
+
+                    <div class="image-shine"></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="post-content">
+
+                <span class="post-label" data-i18n="ws_post3_label">
+                    الزخرفة
+                </span>
+
+                <h2 data-i18n="ws_post3_title">
+                    تفاصيل صغيرة تصنع الفرق
+                </h2>
+
+                <div class="post-line"></div>
+
+                <p data-i18n="ws_post3_desc">
+                    بعد تشكيل القطعة تبدأ مرحلة الزخرفة.
+                    خطوط ونقوش وأشكال هندسية ونباتية،
+                    وكل تفصيل صغير يمكن أن يحمل شيئًا
+                    من هوية المكان وتراثه.
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <!-- POST 04 -->
+
+        <article class="pottery-post reverse reveal-left">
+
+            <div class="post-image">
+
+                <span class="image-number">
+                    04
+                </span>
+
+                <div class="gold-frame"></div>
+
+                <div class="image-wrapper">
+
+                    <img src="images/maim/pottery-04.jpg"
+                        alt="فرن الفخار">
+
+                    <div class="image-shine"></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="post-content">
+
+                <span class="post-label" data-i18n="ws_post4_label">
+                    النار
+                </span>
+
+                <h2 data-i18n="ws_post4_title">
+                    حين تدخل القطعة إلى النار
+                </h2>
+
+                <div class="post-line"></div>
+
+                <p data-i18n="ws_post4_desc">
+                    بعد التجفيف تأتي مرحلة الحرق.
+                    الحرارة تمنح الطين صلابته وتحوله
+                    إلى قطعة فخارية يمكن الاحتفاظ بها
+                    واستخدامها لسنوات طويلة.
+                </p>
+
+                <blockquote data-i18n="ws_post4_quote">
+                    النار لا تنهي الحكاية...
+                    إنها تمنحها حياة جديدة.
+                </blockquote>
+
+            </div>
+
+        </article>
+
+    </main>
+
+
+    <!-- =========================
+         STEPS
+    ========================== -->
+
+    <section class="steps-section">
+
+        <div class="section-heading">
+
+            <span data-i18n="ws_steps_tag">
+                رحلة القطعة
+            </span>
+
+            <h2 data-i18n="ws_steps_title">
+                من الطين إلى الفخار
+            </h2>
+
+        </div>
+
+
+        <div class="steps-container">
+
+            <div class="step-card">
+
+                <div class="step-icon">
+                    <i class="fa-solid fa-hands"></i>
+                </div>
+
+                <span>01</span>
+
+                <h3 data-i18n="ws_step1_title">
+                    تجهيز الطين
+                </h3>
+
+                <p data-i18n="ws_step1_desc">
+                    إعداد الطين وتنقيته وجعله مناسبًا
+                    للتشكيل.
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <div class="step-icon">
+                    <i class="fa-solid fa-arrows-spin"></i>
+                </div>
+
+                <span>02</span>
+
+                <h3 data-i18n="ws_step2_title">
+                    التشكيل
+                </h3>
+
+                <p data-i18n="ws_step2_desc">
+                    إعطاء الطين شكله النهائي باستخدام
+                    اليد أو دولاب الفخار.
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <div class="step-icon">
+                    <i class="fa-solid fa-fire-flame-curved"></i>
+                </div>
+
+                <span>03</span>
+
+                <h3 data-i18n="ws_step3_title">
+                    الحرق
+                </h3>
+
+                <p data-i18n="ws_step3_desc">
+                    إدخال القطعة إلى الفرن حتى تصبح
+                    صلبة ومتماسكة.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         DAMASCUS
+    ========================== -->
+
+    <section class="damascus-section">
+
+        <div class="damascus-image">
+
+            <img src="images/maim/pottery.jpg"
+                alt="الفخار في دمشق">
+
+        </div>
+
+
+        <div class="damascus-card">
+
+            <span data-i18n="ws_damascus_tag">
+                دمشق — حكاية المكان
+            </span>
+
+            <h2 data-i18n="ws_damascus_title">
+                الفخار في المدينة القديمة
+            </h2>
+
+            <p data-i18n="ws_damascus_desc">
+                ارتبطت صناعة الفخار بالحياة اليومية
+                في المدن السورية، وكانت الورش والأفران
+                جزءًا من المشهد الحرفي في دمشق
+                ومناطقها القديمة.
+            </p>
+
+            <div class="location">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                <span data-i18n="ws_damascus_loc">
+                    دمشق، سوريا
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         WORKSHOP
+    ========================== -->
+
+    <section class="workshop-section">
+
+        <div class="workshop-image">
+
+            <img src="images/pottery-workshop.jpg"
+                alt="ورشة الفخار">
+
+            <div class="workshop-overlay">
+
+                <div class="workshop-content">
+
+                    <span data-i18n="ws_exp_tag">
+                        التجربة الحقيقية
+                    </span>
+
+                    <h2 data-i18n="ws_exp_title">
+                        داخل ورشة الفخار
+                    </h2>
+
+                    <p data-i18n="ws_exp_desc">
+                        اجلس أمام الدولاب، المس الطين،
+                        وشاهد كيف تتحول قطعة صغيرة من الأرض
+                        إلى عمل فني يحمل بصمتك.
+                    </p>
+
+                    <a href="booking.html" class="workshop-button">
+                        <span data-i18n="ws_exp_btn">احجز مكانك في الورشة</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <!-- =========================
+             الجانب الأيسر - الشعار
+        ========================== -->
+
+        <div class="footer-brand">
+
+            <div class="footer-logo">
+
+                <img
+                    src="images/logo.png"
+                    alt="شعار معرض الكتاب الدمشقي"
+                >
+
+            </div>
+
+            <h2>
+                معرض الكتاب الدمشقي
+            </h2>
+
+            <span class="footer-subtitle">
+                للثقافة والمعرفة
+            </span>
+
+            <p>
+                مساحة تجمع القراء والكتّاب والمثقفين
+                في تجربة ثقافية ومعرفية مميزة.
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             الجانب الأيمن - تواصل معنا
+        ========================== -->
+
+        <div class="footer-contact">
+
+            <h3>
+                تواصل معنا
+            </h3>
+
+            <p class="contact-description">
+                يسعدنا تواصلكم معنا والاستفسار
+                عن كل ما يخص معرض الكتاب الدمشقي.
+            </p>
+
+
+            <!-- البريد الإلكتروني -->
+
+            <a
+                href="mailto:info@damascusbookfair.com"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </span>
+
+                <span>
+                    info@damascusbookfair.com
+                </span>
+
+            </a>
+
+
+            <!-- الهاتف -->
+
+            <a
+                href="tel:+963000000000"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-phone"></i>
+                </span>
+
+                <span>
+                    +963 00 000 0000
+                </span>
+
+            </a>
+
+
+            <!-- وسائل التواصل -->
+
+            <div class="footer-social">
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Telegram">
+
+                    <i class="fa-brands fa-telegram"></i>
+
+                    <span>
+                        Telegram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Instagram">
+
+                    <i class="fa-brands fa-instagram"></i>
+
+                    <span>
+                        Instagram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Facebook">
+
+                    <i class="fa-brands fa-facebook-f"></i>
+
+                    <span>
+                        Facebook
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Twitter">
+
+                    <i class="fa-brands fa-x-twitter"></i>
+
+                    <span>
+                        Twitter
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         أسفل الفوتر
+    ========================== -->
+
+    <div class="footer-bottom">
+
+        <div class="copyright">
+
+            <span>
+                © 2026 معرض الكتاب الدمشقي
+            </span>
+
+            <span class="copyright-separator">
+                |
+            </span>
+
+            <span>
+                جميع الحقوق محفوظة
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+    
+    <!-- JavaScript -->
+    <script src="js/notifications.js"></script>
+    <script src="js/dark-mode.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/workshops.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,318 @@
+/* ==========================================================================
+   DAMASCUS BOOK FAIR - UNIFIED MASTER DARK MODE
+   معرض الكتاب الدمشقي - ملف الوضع الداكن الشامل لجميع صفحات المشروع
+   ========================================================================== */
+
+/* 1. الخلفيات العامة والأساسية */
+html.dark-mode,
+body.dark-mode {
+    background: #0f0f14 !important;
+    background-color: #0f0f14 !important;
+    color: #e4decb !important;
+}
+
+html.dark-mode body > *,
+body.dark-mode main,
+body.dark-mode section,
+body.dark-mode .page-wrapper,
+body.dark-mode .main-wrapper,
+body.dark-mode .site-wrapper,
+body.dark-mode .content-wrapper,
+body.dark-mode .events-page,
+body.dark-mode .parking-page,
+body.dark-mode .pottery-hero,
+body.dark-mode .manuscripts,
+body.dark-mode .exhibition-section {
+    background-color: transparent !important;
+    color: #e4decb !important;
+}
+
+/* 2. العناوين والنصوص */
+html.dark-mode h1,
+html.dark-mode h2,
+html.dark-mode h3,
+html.dark-mode h4,
+html.dark-mode h5,
+html.dark-mode h6,
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6 {
+    color: #f7f3eb !important;
+}
+
+html.dark-mode p,
+html.dark-mode span:not(.notif-badge):not(.badge):not(.nav-actions span),
+html.dark-mode li,
+html.dark-mode label,
+body.dark-mode p,
+body.dark-mode span:not(.notif-badge):not(.badge):not(.nav-actions span),
+body.dark-mode li,
+body.dark-mode label {
+    color: #dcd4c3 !important;
+}
+
+html.dark-mode a:not(.nav-link-main):not(.nav-btn-pill):not(.mobile-nav-item):not(.btn):not(.confirm-btn):not(.mobile-menu-btn),
+body.dark-mode a:not(.nav-link-main):not(.nav-btn-pill):not(.mobile-nav-item):not(.btn):not(.confirm-btn):not(.mobile-menu-btn) {
+    color: #e0b659 !important;
+}
+
+html.dark-mode a:hover,
+body.dark-mode a:hover {
+    color: #ffd700 !important;
+}
+
+/* 3. جميع الأيقونات في الوضع الداكن */
+html.dark-mode i,
+html.dark-mode i[class*="fa-"],
+html.dark-mode .fa,
+html.dark-mode [class^="fa-"],
+html.dark-mode [class*=" fa-"],
+html.dark-mode svg,
+body.dark-mode i,
+body.dark-mode i[class*="fa-"],
+body.dark-mode .fa,
+body.dark-mode [class^="fa-"],
+body.dark-mode [class*=" fa-"],
+body.dark-mode svg {
+    color: #d4af5a !important;
+}
+
+/* أيقونة المفضلة النشطة تظل حمراء */
+html.dark-mode .favorite-btn.active i,
+html.dark-mode .favorite.active i,
+html.dark-mode .heart.active i,
+body.dark-mode .favorite-btn.active i,
+body.dark-mode .favorite.active i,
+body.dark-mode .heart.active i {
+    color: #e53935 !important;
+}
+
+/* 4. البطاقات والحاويات وصناديق المحتوى */
+html.dark-mode .card,
+html.dark-mode .book-card,
+html.dark-mode .event-card,
+html.dark-mode .service-card,
+html.dark-mode .author-card,
+html.dark-mode .feature-card,
+html.dark-mode .stats-card,
+html.dark-mode .stat-item,
+html.dark-mode .info-item,
+html.dark-mode .booking-container,
+html.dark-mode .pottery-card,
+html.dark-mode .gallery-item,
+html.dark-mode .manuscript-card,
+html.dark-mode .lecture-card,
+html.dark-mode .workshop-card,
+html.dark-mode .parking-card,
+html.dark-mode .map-container,
+body.dark-mode .card,
+body.dark-mode .book-card,
+body.dark-mode .event-card,
+body.dark-mode .service-card,
+body.dark-mode .author-card,
+body.dark-mode .feature-card,
+body.dark-mode .stats-card,
+body.dark-mode .stat-item,
+body.dark-mode .info-item,
+body.dark-mode .booking-container,
+body.dark-mode .pottery-card,
+body.dark-mode .gallery-item,
+body.dark-mode .manuscript-card,
+body.dark-mode .lecture-card,
+body.dark-mode .workshop-card,
+body.dark-mode .parking-card,
+body.dark-mode .map-container {
+    background-color: #1a1a23 !important;
+    border: 1px solid rgba(212, 175, 55, 0.2) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+    color: #e4decb !important;
+}
+
+html.dark-mode .card:hover,
+html.dark-mode .book-card:hover,
+html.dark-mode .event-card:hover,
+html.dark-mode .service-card:hover,
+html.dark-mode .author-card:hover,
+body.dark-mode .card:hover,
+body.dark-mode .book-card:hover,
+body.dark-mode .event-card:hover,
+body.dark-mode .service-card:hover,
+body.dark-mode .author-card:hover {
+    border-color: #d4af37 !important;
+    box-shadow: 0 12px 30px rgba(212, 175, 55, 0.18) !important;
+}
+
+/* 5. تخصيص الوضع الداكن لصفحة اسأل المثقف (Quiz) */
+body.dark-mode .quiz-page,
+body.dark-mode .quiz-header,
+body.dark-mode .quiz-box,
+body.dark-mode .category-card,
+body.dark-mode .question-card,
+body.dark-mode .option-btn,
+body.dark-mode .score-card,
+body.dark-mode .score-box {
+    background-color: #1a1a23 !important;
+    border: 1px solid rgba(212, 175, 55, 0.25) !important;
+    color: #f7f3eb !important;
+}
+
+body.dark-mode .category-card:hover,
+body.dark-mode .option-btn:hover {
+    background-color: #262633 !important;
+    border-color: #d4af37 !important;
+    color: #ffd700 !important;
+}
+
+body.dark-mode .option-btn.selected,
+body.dark-mode .category-card.active {
+    background: linear-gradient(135deg, rgba(184, 138, 68, 0.35), rgba(184, 138, 68, 0.15)) !important;
+    border-color: #d4af37 !important;
+}
+
+/* 6. تخصيص الوضع الداكن لصفحة الإشعارات (Notifications) */
+body.dark-mode .container .header,
+body.dark-mode .stat-card,
+body.dark-mode .notif-item,
+body.dark-mode .notif-card,
+body.dark-mode .empty-state,
+body.dark-mode .notif-list {
+    background-color: #1a1a23 !important;
+    border: 1px solid rgba(212, 175, 55, 0.2) !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4) !important;
+    color: #e4decb !important;
+}
+
+body.dark-mode .empty-state {
+    color: #a89f91 !important;
+}
+
+body.dark-mode .notif-card.unread {
+    background-color: #21212d !important;
+    border-right-color: #d4af37 !important;
+}
+
+body.dark-mode .notif-icon {
+    background-color: #2a2a38 !important;
+    color: #d4af37 !important;
+}
+
+body.dark-mode .notif-content strong {
+    color: #f7f3eb !important;
+}
+
+body.dark-mode .notif-content p {
+    color: #dcd4c3 !important;
+}
+
+body.dark-mode .notif-content small {
+    color: #8c8577 !important;
+}
+
+body.dark-mode .stat-num {
+    color: #d4af37 !important;
+}
+
+body.dark-mode .stat-num.total {
+    color: #58a6ff !important;
+}
+
+body.dark-mode .stat-num.unread {
+    color: #ff7b72 !important;
+}
+
+body.dark-mode .stat-num.read {
+    color: #56d364 !important;
+}
+
+body.dark-mode .notif-item:hover {
+    background-color: #232330 !important;
+    border-color: #d4af37 !important;
+}
+
+/* 7. النماذج وحقول الإدخال (Forms & Inputs) */
+html.dark-mode input,
+html.dark-mode select,
+html.dark-mode textarea,
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background-color: #242430 !important;
+    border: 1px solid rgba(212, 175, 55, 0.3) !important;
+    color: #f7f3eb !important;
+}
+
+html.dark-mode input:focus,
+html.dark-mode select:focus,
+html.dark-mode textarea:focus,
+body.dark-mode input:focus,
+body.dark-mode select:focus,
+body.dark-mode textarea:focus {
+    border-color: #d4af37 !important;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25) !important;
+    background-color: #2b2b3a !important;
+}
+
+html.dark-mode input::placeholder,
+body.dark-mode input::placeholder {
+    color: #8c8577 !important;
+}
+
+/* 8. الأزرار */
+html.dark-mode .btn-primary,
+html.dark-mode .confirm-btn,
+html.dark-mode .explore-btn,
+body.dark-mode .btn-primary,
+body.dark-mode .confirm-btn,
+body.dark-mode .explore-btn {
+    background: linear-gradient(135deg, #c5a059, #9c782b) !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3) !important;
+}
+
+html.dark-mode .btn-primary:hover,
+html.dark-mode .confirm-btn:hover,
+body.dark-mode .btn-primary:hover,
+body.dark-mode .confirm-btn:hover {
+    background: linear-gradient(135deg, #d8b268, #ad8735) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* 9. الفوتر في الوضع الداكن */
+html.dark-mode .main-footer,
+body.dark-mode .main-footer {
+    background: #09090d !important;
+    border-top: 1px solid rgba(212, 175, 55, 0.25) !important;
+}
+
+html.dark-mode .footer-bottom,
+body.dark-mode .footer-bottom {
+    background: #060609 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+/* 10. زر الرجوع والمفضلات العائمة */
+html.dark-mode .back-home,
+html.dark-mode .back-link,
+html.dark-mode .back-btn,
+body.dark-mode .back-home,
+body.dark-mode .back-link,
+body.dark-mode .back-btn {
+    background: #24242e !important;
+    border: 1px solid rgba(212, 175, 55, 0.3) !important;
+    color: #e4decb !important;
+}
+
+html.dark-mode .back-home:hover,
+html.dark-mode .back-link:hover,
+html.dark-mode .back-btn:hover,
+body.dark-mode .back-home:hover,
+body.dark-mode .back-link:hover,
+body.dark-mode .back-btn:hover {
+    background: #31313e !important;
+    border-color: #d4af37 !important;
+    color: #ffd700 !important;
+}

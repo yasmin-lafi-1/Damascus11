@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>مواقف السيارات | معرض الكتاب الدمشقي</title>
+
+    <!-- Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/parking.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         HEADER / NAVBAR (شريط التنقل الموحد الاحترافي)
+    ====================================================== -->
+    <nav class="top-header">
+        <div class="header-container">
+            <!-- الشعار -->
+            <a href="index.html" class="logo" title="معرض الكتاب الدمشقي">
+                <img src="images/logo.png" alt="شعار معرض الكتاب الدمشقي">
+            </a>
+
+            <!-- عناصر الشريط وأزرار التنقل -->
+            <div class="nav-actions">
+                <!-- قائمة اللغات -->
+                <div class="language-selector" id="languageSelector">
+                    <button type="button" class="language-btn" id="languageBtn" aria-label="تغيير اللغة">
+                        <i class="fa-solid fa-globe"></i>
+                        <span id="currentLanguage">العربية</span>
+                        <i class="fa-solid fa-chevron-down arrow"></i>
+                    </button>
+                    <div class="language-menu" id="languageMenu">
+                        <button type="button" class="language-option active" data-lang="ar">
+                            <span>العربية</span>
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+                        <button type="button" class="language-option" data-lang="en">
+                            <span>English</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- الرئيسية -->
+                <a href="index.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-house"></i>
+                    <span data-i18n="nav_home">الرئيسية</span>
+                </a>
+
+                <!-- الكتب -->
+                <a href="books.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-book"></i>
+                    <span data-i18n="nav_books">الكتب</span>
+                </a>
+
+                <!-- الفعاليات -->
+                <a href="events.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span data-i18n="nav_events">الفعاليات</span>
+                </a>
+
+                <!-- اسأل المثقف -->
+                <a href="culture-quiz.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-brain"></i>
+                    <span data-i18n="nav_quiz">اسأل المثقف</span>
+                </a>
+
+                <!-- الوضع الداكن -->
+                <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="تبديل الوضع">
+                    <i class="fa-solid fa-moon"></i>
+                    <span data-i18n="dark">داكن</span>
+                </button>
+
+                <!-- الإشعارات -->
+                <a href="notifications.html" class="notification-link" aria-label="الإشعارات">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="notificationCount" class="notif-badge">0</span>
+                </a>
+
+                <!-- زر القائمة للجوال -->
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- القائمة الجانبية للشاشات الصغيرة -->
+        <div class="mobile-nav-drawer" id="mobileNavDrawer">
+            <a href="index.html" class="mobile-nav-item"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">الرئيسية</span></a>
+            <a href="books.html" class="mobile-nav-item"><i class="fa-solid fa-book"></i> <span data-i18n="nav_books">الكتب</span></a>
+            <a href="events.html" class="mobile-nav-item"><i class="fa-solid fa-calendar-days"></i> <span data-i18n="nav_events">الفعاليات</span></a>
+            <a href="culture-quiz.html" class="mobile-nav-item"><i class="fa-solid fa-brain"></i> <span data-i18n="nav_quiz">اسأل المثقف</span></a>
+            <a href="services.html" class="mobile-nav-item"><i class="fa-solid fa-concierge-bell"></i> <span data-i18n="nav_services">خدمات الزوار</span></a>
+            <a href="dalil.html" class="mobile-nav-item"><i class="fa-solid fa-map-location-dot"></i> <span data-i18n="nav_map">دليل المعرض</span></a>
+            <a href="authors.html" class="mobile-nav-item"><i class="fa-solid fa-feather"></i> <span data-i18n="nav_authors">المؤلفون</span></a>
+            <a href="booking.html" class="mobile-nav-item"><i class="fa-solid fa-ticket"></i> <span data-i18n="nav_booking">حجز تذكرة</span></a>
+        </div>
+    </nav>
+
+    <!-- ================= PAGE ================= -->
+
+    <main class="parking-page">
+
+        <div class="page-title">
+
+            <h1 data-i18n="parking_hero_title">
+                نظام المواقف الذكي
+            </h1>
+
+            <p data-i18n="parking_hero_desc">
+                أدخل رقم لوحة سيارتك للعثور على مكانها داخل الكراج
+            </p>
+
+        </div>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <section class="parking-content">
+
+
+            <!-- ================= SEARCH ================= -->
+
+            <aside class="search-panel">
+
+                <div class="search-icon">
+                    <i class="fa-solid fa-car"></i>
+                </div>
+
+                <h2 data-i18n="parking_search_title">ابحث عن سيارتك</h2>
+
+                <p data-i18n="parking_search_desc">
+                    أدخل رقم لوحة السيارة لمعرفة مكانها
+                </p>
+
+
+                <label for="plateInput" data-i18n="parking_plate_label">
+                    رقم لوحة السيارة
+                </label>
+
+                <div class="plate-input">
+
+                    <span class="country" id="plateCountryBadge">
+                        SYR
+                    </span>
+
+                    <input
+                        type="text"
+                        id="plateInput"
+                        placeholder="دمشق 123456"
+                        data-i18n-placeholder="parking_plate_ph"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <button id="findCarBtn" class="find-btn">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <span data-i18n="parking_find_btn">العثور على سيارتي</span>
+
+                </button>
+
+
+                <div id="searchMessage" class="search-message"></div>
+
+
+                <!-- RESULT -->
+
+                <div id="carResult" class="car-result hidden">
+
+                    <div class="success-title">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        <span data-i18n="parking_found_title">تم العثور على سيارتك</span>
+
+                    </div>
+
+
+                    <div class="result-item">
+
+                        <i class="fa-solid fa-car"></i>
+
+                        <div>
+                            <span data-i18n="parking_car_lbl">السيارة</span>
+                            <strong id="resultCarName">-</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="result-item">
+
+                        <i class="fa-solid fa-building"></i>
+
+                        <div>
+                            <span data-i18n="parking_garage_lbl">الكراج</span>
+                            <strong id="resultGarage">-</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="result-item">
+
+                        <i class="fa-solid fa-layer-group"></i>
+
+                        <div>
+                            <span data-i18n="parking_floor_lbl">الطابق</span>
+                            <strong id="resultFloor">-</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="result-item">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        <div>
+                            <span data-i18n="parking_zone_lbl">المنطقة</span>
+                            <strong id="resultZone">-</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="result-item">
+
+                        <i class="fa-solid fa-square-parking"></i>
+
+                        <div>
+                            <span data-i18n="parking_spot_lbl">رقم الموقف</span>
+                            <strong id="resultSpot">-</strong>
+                        </div>
+
+                    </div>
+
+
+                    <button id="directionBtn" class="direction-btn">
+
+                        <i class="fa-solid fa-location-arrow"></i>
+
+                        الطريق إلى سيارتي
+
+                    </button>
+
+                </div>
+
+            </aside>
+
+
+
+            <!-- ================= GARAGE ================= -->
+
+            <section class="garage-panel">
+
+                <div class="garage-top">
+
+                    <div>
+
+                        <span>
+                            <i class="fa-solid fa-square-parking"></i>
+                            الكراج الرئيسي
+                        </span>
+
+                        <h2 id="garageFloorTitle">
+                            الطابق 2
+                        </h2>
+
+                    </div>
+
+
+                    <div class="floor-buttons">
+
+                        <button data-floor="1">
+                            الطابق 1
+                        </button>
+
+                        <button data-floor="2" class="active">
+                            الطابق 2
+                        </button>
+
+                        <button data-floor="3">
+                            الطابق 3
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GARAGE MAP -->
+
+                <div class="garage-map" id="garageMap">
+
+
+                    <!-- Entrance -->
+
+                    <div class="garage-entrance">
+
+                        <i class="fa-solid fa-right-to-bracket"></i>
+
+                        <span>
+                            مدخل / مخرج
+                        </span>
+
+                    </div>
+
+
+                    <!-- Zone A -->
+
+                    <div class="zone zone-a">
+
+                        <div class="zone-label">
+                            A
+                        </div>
+
+
+                        <div class="parking-row">
+
+                            <div class="parking-spot">A-01</div>
+                            <div class="parking-spot">A-02</div>
+                            <div class="parking-spot">A-03</div>
+                            <div class="parking-spot">A-04</div>
+                            <div class="parking-spot">A-05</div>
+                            <div class="parking-spot">A-06</div>
+
+                        </div>
+
+
+                        <div class="road">
+
+                            <i class="fa-solid fa-arrow-left"></i>
+
+                            <span>ممر السيارات</span>
+
+                            <i class="fa-solid fa-arrow-left"></i>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- Zone B -->
+
+                    <div class="zone zone-b">
+
+                        <div class="zone-label">
+                            B
+                        </div>
+
+
+                        <div class="parking-row">
+
+                            <div class="parking-spot">B-01</div>
+                            <div class="parking-spot">B-02</div>
+                            <div class="parking-spot">B-03</div>
+                            <div class="parking-spot" id="spot-B18">B-18</div>
+                            <div class="parking-spot">B-05</div>
+                            <div class="parking-spot">B-06</div>
+
+                        </div>
+
+
+                        <div class="road">
+
+                            <i class="fa-solid fa-arrow-left"></i>
+
+                            <span>ممر السيارات</span>
+
+                            <i class="fa-solid fa-arrow-left"></i>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Zone C -->
+
+                    <div class="zone zone-c">
+
+                        <div class="zone-label">
+                            C
+                        </div>
+
+
+                        <div class="parking-row">
+
+                            <div class="parking-spot">C-01</div>
+                            <div class="parking-spot">C-02</div>
+                            <div class="parking-spot">C-03</div>
+                            <div class="parking-spot">C-04</div>
+                            <div class="parking-spot">C-05</div>
+                            <div class="parking-spot">C-06</div>
+
+                        </div>
+
+
+                        <div class="road">
+
+                            <i class="fa-solid fa-arrow-left"></i>
+
+                            <span>ممر السيارات</span>
+
+                            <i class="fa-solid fa-arrow-left"></i>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- YOUR CAR -->
+
+                    <div id="carMarker" class="car-marker hidden">
+
+                        <div class="marker-pin">
+                            <i class="fa-solid fa-car"></i>
+                        </div>
+
+                        <div class="marker-label">
+                            سيارتك هنا
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- ================= HOW IT WORKS ================= -->
+
+        <section class="how-section">
+
+            <h2>
+                كيف تعمل الخدمة؟
+            </h2>
+
+            <div class="steps">
+
+
+                <div class="step">
+
+                    <div class="step-icon">
+                        <i class="fa-solid fa-keyboard"></i>
+                    </div>
+
+                    <span>01</span>
+
+                    <h3>
+                        أدخل رقم اللوحة
+                    </h3>
+
+                </div>
+
+
+                <div class="step">
+
+                    <div class="step-icon">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+
+                    <span>02</span>
+
+                    <h3>
+                        ابحث عن سيارتك
+                    </h3>
+
+                </div>
+
+
+                <div class="step">
+
+                    <div class="step-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <span>03</span>
+
+                    <h3>
+                        شاهد مكانها
+                    </h3>
+
+                </div>
+
+
+                <div class="step">
+
+                    <div class="step-icon">
+                        <i class="fa-solid fa-person-walking"></i>
+                    </div>
+
+                    <span>04</span>
+
+                    <h3>
+                        اتبع الطريق إليها
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <!-- =========================
+             الجانب الأيسر - الشعار
+        ========================== -->
+
+        <div class="footer-brand">
+
+            <div class="footer-logo">
+
+                <img
+                    src="images/logo.png"
+                    alt="شعار معرض الكتاب الدمشقي"
+                >
+
+            </div>
+
+            <h2>
+                معرض الكتاب الدمشقي
+            </h2>
+
+            <span class="footer-subtitle">
+                للثقافة والمعرفة
+            </span>
+
+            <p>
+                مساحة تجمع القراء والكتّاب والمثقفين
+                في تجربة ثقافية ومعرفية مميزة.
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             الجانب الأيمن - تواصل معنا
+        ========================== -->
+
+        <div class="footer-contact">
+
+            <h3>
+                تواصل معنا
+            </h3>
+
+            <p class="contact-description">
+                يسعدنا تواصلكم معنا والاستفسار
+                عن كل ما يخص معرض الكتاب الدمشقي.
+            </p>
+
+
+            <!-- البريد الإلكتروني -->
+
+            <a
+                href="mailto:info@damascusbookfair.com"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </span>
+
+                <span>
+                    info@damascusbookfair.com
+                </span>
+
+            </a>
+
+
+            <!-- الهاتف -->
+
+            <a
+                href="tel:+963000000000"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-phone"></i>
+                </span>
+
+                <span>
+                    +963 00 000 0000
+                </span>
+
+            </a>
+
+
+            <!-- وسائل التواصل -->
+
+            <div class="footer-social">
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Telegram">
+
+                    <i class="fa-brands fa-telegram"></i>
+
+                    <span>
+                        Telegram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Instagram">
+
+                    <i class="fa-brands fa-instagram"></i>
+
+                    <span>
+                        Instagram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Facebook">
+
+                    <i class="fa-brands fa-facebook-f"></i>
+
+                    <span>
+                        Facebook
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Twitter">
+
+                    <i class="fa-brands fa-x-twitter"></i>
+
+                    <span>
+                        Twitter
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         أسفل الفوتر
+    ========================== -->
+
+    <div class="footer-bottom">
+
+        <div class="copyright">
+
+            <span>
+                © 2026 معرض الكتاب الدمشقي
+            </span>
+
+            <span class="copyright-separator">
+                |
+            </span>
+
+            <span>
+                جميع الحقوق محفوظة
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+    <script src="js/notifications.js"></script>
+    <script src="js/dark-mode.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/parking.js"></script>
+</body>
+
+</html>

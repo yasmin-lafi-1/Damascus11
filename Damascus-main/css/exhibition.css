@@ -1,0 +1,983 @@
+/* =====================================================
+   EXPLORE PAGE
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Cairo", sans-serif;
+    background: #fbf8f2;
+    color: #1f160f;
+    min-height: 100vh;
+}
+
+
+/* =====================================================
+   HEADER
+==================================================== */
+
+.explore-header {
+    width: 100%;
+    padding: 25px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e5dcd0;
+    background: rgba(251, 248, 242, 0.95);
+    backdrop-filter: blur(12px);
+    position: relative;
+    z-index: 20;
+}
+
+
+.back-home {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #5c4734;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.back-home i {
+    transition: 0.3s;
+}
+
+.back-home:hover {
+    color: #a87928;
+}
+
+.back-home:hover i {
+    transform: translateX(5px);
+}
+
+
+.header-title {
+    text-align: center;
+}
+
+.header-title span {
+    display: block;
+    color: #a87928;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 3px;
+}
+
+.header-title h1 {
+    font-size: 25px;
+    font-weight: 800;
+    color: #1f160f;
+}
+
+
+/* =====================================================
+   INTRO
+==================================================== */
+
+.explore-intro {
+    text-align: center;
+    max-width: 750px;
+    margin: 65px auto 35px;
+    padding: 0 20px;
+}
+
+.intro-label {
+    color: #a87928;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.explore-intro h2 {
+    margin-top: 10px;
+    font-size: 40px;
+    font-weight: 800;
+    color: #1f160f;
+}
+
+.explore-intro p {
+    margin-top: 15px;
+    color: #4a3828;
+    font-size: 16px;
+    line-height: 2;
+    font-weight: 500;
+}
+
+
+/* =====================================================
+   CONTAINER
+===================================================== */
+
+.explore-container {
+    position: relative;
+
+    width: min(1150px, 92%);
+
+    height: 850px;
+
+    margin: 0 auto 80px;
+}
+
+
+/* =====================================================
+   CENTER
+===================================================== */
+
+.explore-center {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 400px;
+    height: 530px;
+
+    z-index: 5;
+}
+
+
+.center-frame {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    border-radius:
+        220px 220px 35px 35px;
+
+    border: 2px solid rgba(183, 147, 91, 0.55);
+
+    box-shadow:
+        0 35px 80px rgba(62, 45, 28, 0.22);
+}
+
+
+.center-frame img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+
+.center-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to bottom,
+            transparent 25%,
+            rgba(45, 32, 21, 0.72)
+        );
+}
+
+
+.center-content {
+    position: absolute;
+
+    bottom: 55px;
+
+    left: 0;
+    right: 0;
+
+    text-align: center;
+
+    color: white;
+
+    padding: 20px;
+}
+
+
+.center-content span {
+    color: #e3c98f;
+
+    font-size: 13px;
+}
+
+.center-content h2 {
+    font-size: 30px;
+
+    margin: 7px 0;
+}
+
+.center-content p {
+    font-size: 13px;
+
+    color: #f0e8dc;
+}
+
+
+/* =====================================================
+   CARDS
+===================================================== */
+
+.explore-card {
+    position: absolute;
+
+    width: 220px;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    color: #3d2f21;
+
+    z-index: 10;
+
+    transition: 0.4s ease;
+}
+
+
+.card-image {
+    width: 175px;
+    height: 175px;
+
+    margin: auto;
+
+    overflow: hidden;
+
+    border-radius: 50%;
+
+    border: 5px solid #fffaf3;
+
+    outline: 1px solid rgba(177, 139, 77, 0.65);
+
+    box-shadow:
+        0 15px 35px rgba(64, 46, 29, 0.17);
+}
+
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: 0.5s ease;
+}
+
+
+.card-icon {
+    position: relative;
+
+    width: 52px;
+    height: 52px;
+
+    margin: -25px auto 8px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #f8f3eb;
+
+    border: 1px solid #c5a56c;
+
+    border-radius: 50%;
+
+    color: #8d6c3e;
+
+    font-size: 19px;
+
+    box-shadow:
+        0 6px 18px rgba(52, 38, 23, 0.12);
+
+    transition: 0.35s;
+}
+
+
+.explore-card h3 {
+    font-size: 18px;
+
+    font-weight: 800;
+
+    margin-top: 8px;
+}
+
+
+.explore-card p {
+    color: #9a8874;
+
+    font-size: 12px;
+
+    margin-top: 4px;
+}
+
+
+/* =====================================================
+   HOVER
+===================================================== */
+
+.explore-card:hover {
+    transform: translateY(-10px);
+}
+
+
+.explore-card:hover .card-image img {
+    transform: scale(1.09);
+}
+
+
+.explore-card:hover .card-icon {
+    background: #4a3828;
+
+    color: #e4c98f;
+
+    transform: rotate(5deg);
+}
+
+
+/* =====================================================
+   POSITIONS
+===================================================== */
+
+.card-top {
+    top: 0;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+}
+
+
+.card-left-top {
+    top: 160px;
+
+    left: 0;
+}
+
+
+.card-right-top {
+    top: 160px;
+
+    right: 0;
+}
+
+
+.card-left-bottom {
+    bottom: 100px;
+
+    left: 0;
+}
+
+
+.card-right-bottom {
+    bottom: 100px;
+
+    right: 0;
+}
+
+
+.card-bottom {
+    bottom: -10px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+}
+
+
+/* =====================================================
+   TOP / BOTTOM HOVER FIX
+===================================================== */
+
+.card-top:hover,
+.card-bottom:hover {
+    transform:
+        translateX(-50%)
+        translateY(-10px);
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.explore-footer {
+    text-align: center;
+
+    padding: 25px;
+
+    border-top: 1px solid rgba(168, 135, 82, 0.2);
+
+    color: #9a8874;
+
+    font-size: 13px;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.main-footer {
+    width: 100%;
+    background: #0c0a15;
+    border-top: 1px solid rgba(162, 118, 34, 0.25);
+    margin-top: 80px;
+    direction: rtl;
+}
+
+
+/* =====================================================
+   CONTAINER
+===================================================== */
+
+.footer-container {
+
+    width: min(1150px, 92%);
+
+    margin: 0 auto;
+
+    padding: 55px 0;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 90px;
+}
+
+
+/* =====================================================
+   BRAND - الشعار
+===================================================== */
+
+.footer-brand {
+
+    text-align: center;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+/* صورة الشعار */
+
+.footer-logo {
+
+    width: 120px;
+    height: 120px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 18px;
+}
+
+
+.footer-logo img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+}
+
+
+/* اسم المعرض */
+
+.footer-brand h2 {
+
+    margin: 0;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    color: #99883a;
+
+    line-height: 1.5;
+}
+
+
+/* العنوان الفرعي */
+
+.footer-subtitle {
+
+    margin-top: 3px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #b58a38;
+}
+
+
+/* وصف المعرض */
+
+.footer-brand p {
+
+    max-width: 430px;
+
+    margin: 15px auto 0;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 2;
+
+    color: #ad9630;
+
+}
+
+
+/* =====================================================
+   CONTACT - تواصل معنا
+===================================================== */
+
+.footer-contact {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    text-align: right;
+}
+
+
+/* العنوان */
+
+.footer-contact h3 {
+
+    position: relative;
+
+    margin: 0 0 10px;
+
+    padding-bottom: 8px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 23px;
+
+    font-weight: 800;
+
+    color: #6d4b1b;
+}
+
+
+/* الخط الذهبي */
+
+.footer-contact h3::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+
+    bottom: 0;
+
+    width: 55px;
+
+    height: 3px;
+
+    background: #b58a38;
+
+    border-radius: 20px;
+}
+
+
+/* النص */
+
+.contact-description {
+
+    margin: 0 0 18px;
+
+    max-width: 420px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+    color: #7e5e27;
+}
+
+
+/* =====================================================
+   CONTACT ITEMS
+===================================================== */
+
+.contact-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 12px;
+
+    text-decoration: none;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #878c8c;
+
+    transition: 0.3s ease;
+}
+
+
+.contact-item:hover {
+
+    color: #b58a38;
+
+    transform: translateX(-4px);
+}
+
+
+/* أيقونة البريد والهاتف */
+
+.contact-icon {
+
+    width: 38px;
+
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(144, 142, 139, 0.12);
+
+    color: #b58a38;
+
+    font-size: 15px;
+
+    transition: 0.3s ease;
+}
+
+
+.contact-item:hover .contact-icon {
+
+    background: #b58a38;
+
+    color: #fff;
+}
+
+
+/* =====================================================
+   SOCIAL MEDIA
+===================================================== */
+
+.footer-social {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 15px;
+
+    flex-wrap: wrap;
+}
+
+
+.footer-social-item {
+
+    min-width: 40px;
+
+    height: 40px;
+
+    padding: 0 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    border: 1px solid rgba(181, 138, 56, 0.28);
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.45);
+
+    color: #151313;
+
+    text-decoration: none;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+}
+
+
+.footer-social-item i {
+
+    font-size: 15px;
+
+    color: #b58a38;
+
+    transition: 0.3s ease;
+}
+
+
+.footer-social-item:hover {
+
+    background: #b58a38;
+
+    color: #fff;
+
+    border-color: #b58a38;
+
+    transform: translateY(-3px);
+}
+
+
+.footer-social-item:hover i {
+
+    color: #fff;
+}
+
+
+/* =====================================================
+   FOOTER BOTTOM
+===================================================== */
+
+.footer-bottom {
+
+    width: 100%;
+
+    border-top: 1px solid rgba(180, 124, 20, 0.18);
+
+    padding: 18px 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: (183, 139, 7, 0.25);
+}
+
+
+/* الحقوق */
+
+.copyright {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 12px;
+
+    color: #090606;
+
+    text-align: center;
+}
+
+
+.copyright-separator {
+
+    color: #b58a38;
+
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   RESPONSIVE - TABLET & MOBILE
+===================================================== */
+
+@media (max-width: 992px) {
+    .explore-header {
+        padding: 16px 20px;
+    }
+
+    .explore-intro {
+        margin: 40px auto 25px;
+        padding: 0 15px;
+    }
+
+    .explore-intro h2 {
+        font-size: 30px;
+    }
+
+    .explore-container {
+        position: static;
+        height: auto;
+        width: min(700px, 94%);
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+        margin: 0 auto 50px;
+    }
+
+    .explore-center {
+        position: static;
+        transform: none;
+        grid-column: span 2;
+        width: 100%;
+        max-width: 420px;
+        height: 380px;
+        margin: 0 auto;
+        order: -1;
+    }
+
+    .explore-card {
+        position: static !important;
+        transform: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        background: #ffffff;
+        border: 1px solid #e5dcd0;
+        border-radius: 16px;
+        padding: 16px;
+        box-shadow: 0 4px 16px rgba(60, 45, 25, 0.06);
+    }
+
+    .explore-card:hover {
+        transform: translateY(-5px) !important;
+    }
+
+    .card-image {
+        width: 100%;
+        max-width: 180px;
+        height: 140px;
+        margin: 0 auto 10px;
+    }
+}
+
+@media (max-width: 576px) {
+    .explore-container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .explore-center {
+        grid-column: span 1;
+        height: 320px;
+    }
+
+    .center-content h2 {
+        font-size: 24px;
+    }
+
+    .explore-intro h2 {
+        font-size: 26px;
+    }
+
+    .explore-intro p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding: 45px 20px;
+    }
+
+    .footer-brand {
+        order: 1;
+    }
+
+    .footer-contact {
+        order: 2;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-contact h3::after {
+        right: 50%;
+        transform: translateX(50%);
+    }
+
+    .contact-description {
+        text-align: center;
+    }
+
+    .contact-item {
+        justify-content: center;
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+
+    .footer-logo {
+        width: 105px;
+        height: 105px;
+    }
+
+    .footer-brand h2 {
+        font-size: 21px;
+    }
+
+    .footer-bottom {
+        padding: 16px 12px;
+    }
+
+    .copyright {
+        font-size: 11px;
+        gap: 7px;
+    }
+}

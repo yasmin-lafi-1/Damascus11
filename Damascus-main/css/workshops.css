@@ -1,0 +1,1530 @@
+/* =====================================================
+   POTTERY WORKSHOP
+   التصميم الرئيسي
+===================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Cairo", sans-serif;
+    background: #fbf8f2;
+    color: #1f160f;
+    overflow-x: hidden;
+}
+
+/* خلفية ناعمة */
+
+.body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background-image:
+        radial-gradient(
+            rgba(145, 105, 61, 0.12) 1px,
+            transparent 1px
+        );
+
+    background-size: 25px 25px;
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.pottery-hero {
+    min-height: 90vh;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 100px 20px;
+
+    background:
+        linear-gradient(
+            rgba(84, 59, 42, 0.58),
+            rgba(78, 55, 40, 0.72)
+        ),
+        url("images/pott.jpg")
+        center / cover;
+
+    overflow: hidden;
+}
+
+
+.hero-content {
+    max-width: 800px;
+
+    color: #fff9ee;
+
+    animation:
+        heroEnter 1.4s
+        cubic-bezier(.22,1,.36,1)
+        forwards;
+}
+
+
+.hero-icon {
+    width: 85px;
+    height: 85px;
+
+    margin: 0 auto 25px;
+
+    border: 1px solid #d3a15d;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 34px;
+    color: #d5a562;
+
+    animation: floating 4s ease-in-out infinite;
+}
+
+
+.hero-small-title {
+    color: #ddc39b;
+    font-size: 14px;
+    letter-spacing: 3px;
+}
+
+
+.hero-content h1 {
+    font-family: "Amiri", serif;
+
+    font-size: clamp(55px, 8vw, 95px);
+
+    line-height: 1.2;
+
+    margin: 15px 0;
+}
+
+
+.hero-line {
+    width: 90px;
+    height: 2px;
+
+    margin: 25px auto;
+
+    background: #c99a59;
+
+    animation: lineGrow 1.5s ease forwards;
+}
+
+
+.hero-content p {
+    color: #eee0c9;
+
+    line-height: 2;
+
+    font-size: 17px;
+}
+
+
+.scroll-indicator {
+    position: absolute;
+
+    bottom: 30px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: #dec69f;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 12px;
+
+    animation: scrollBounce 2s infinite;
+}
+
+
+/* زخارف */
+
+.hero-decoration {
+    position: absolute;
+
+    border: 1px solid rgba(207,161,95,.3);
+
+    border-radius: 50%;
+}
+
+.decoration-one {
+    width: 350px;
+    height: 350px;
+
+    top: -170px;
+    right: -170px;
+}
+
+.decoration-two {
+    width: 250px;
+    height: 250px;
+
+    bottom: -120px;
+    left: -120px;
+}
+
+
+/* =====================================================
+   INTRO
+===================================================== */
+
+.pottery-intro {
+    width: min(850px, 90%);
+
+    margin: 120px auto 100px;
+
+    text-align: center;
+}
+
+
+.section-label {
+    color: #a97a43;
+
+    font-size: 13px;
+
+    letter-spacing: 3px;
+}
+
+
+.pottery-intro h2 {
+    font-family: "Amiri", serif;
+
+    font-size: clamp(38px, 5vw, 52px);
+
+    color: #4b3021;
+
+    margin: 12px 0 20px;
+}
+
+
+.pottery-intro p {
+    color: #6f5947;
+
+    line-height: 2.2;
+
+    font-size: 16px;
+}
+
+
+/* =====================================================
+   POSTS
+===================================================== */
+
+.pottery-posts {
+    width: min(1150px, 92%);
+
+    margin: auto;
+}
+
+
+.pottery-post {
+    display: grid;
+
+    grid-template-columns:
+        1.05fr
+        .95fr;
+
+    gap: 80px;
+
+    align-items: center;
+
+    margin-bottom: 160px;
+}
+
+
+.pottery-post.reverse {
+    direction: ltr;
+}
+
+.pottery-post.reverse .post-content {
+    direction: rtl;
+}
+
+
+/* =====================================================
+   الصور
+===================================================== */
+
+.post-image {
+    position: relative;
+
+    padding: 15px;
+}
+
+
+.image-wrapper {
+    position: relative;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 30px 70px
+        rgba(61,42,27,.18);
+
+    transform:
+        rotate(-2deg);
+
+    transition:
+        transform .7s
+        cubic-bezier(.22,1,.36,1);
+}
+
+
+.reverse .image-wrapper {
+    transform: rotate(2deg);
+}
+
+
+.post-image:hover .image-wrapper {
+    transform:
+        rotate(0deg)
+        scale(1.025);
+}
+
+
+.image-wrapper img {
+    width: 100%;
+    height: 500px;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition:
+        transform 1.2s
+        cubic-bezier(.22,1,.36,1);
+}
+
+
+.post-image:hover img {
+    transform: scale(1.09);
+}
+
+
+/* لمعان يتحرك فوق الصورة */
+
+.image-shine {
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 70%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #3b3827
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    transition: left .9s ease;
+
+    pointer-events: none;
+}
+
+
+.post-image:hover .image-shine {
+    left: 140%;
+}
+
+
+/* إطار ذهبي */
+
+.gold-frame {
+    position: absolute;
+
+    width: 90px;
+    height: 90px;
+
+    top: -5px;
+    right: -5px;
+
+    border-top: 2px solid #b9864b;
+    border-right: 2px solid #b9864b;
+
+    z-index: 3;
+
+    transition:
+        width .5s ease,
+        height .5s ease;
+}
+
+
+.post-image:hover .gold-frame {
+    width: 115px;
+    height: 115px;
+}
+
+
+.reverse .gold-frame {
+    right: auto;
+    left: -5px;
+
+    border-right: none;
+    border-left: 2px solid #b9864b;
+}
+
+
+.image-number {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 55px;
+    height: 55px;
+
+    background: #4a3022;
+
+    color: #d9ad6d;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 4;
+
+    font-family: "Amiri", serif;
+
+    font-size: 20px;
+}
+
+
+/* =====================================================
+   النص
+===================================================== */
+
+.post-content {
+    opacity: 0;
+
+    transform: translateX(50px);
+
+    transition:
+        opacity 1s ease .25s,
+        transform 1s
+        cubic-bezier(.22,1,.36,1);
+}
+
+
+.post-content.visible {
+    opacity: 1;
+
+    transform: translateX(0);
+}
+
+
+.post-label {
+    color: #a87a43;
+
+    font-size: 13px;
+
+    letter-spacing: 3px;
+}
+
+
+.post-content h2 {
+    font-family: "Amiri", serif;
+
+    font-size: clamp(35px, 4vw, 48px);
+
+    color: #493024;
+
+    line-height: 1.3;
+
+    margin: 12px 0;
+}
+
+
+.post-line {
+    width: 65px;
+    height: 2px;
+
+    background: #bd8d51;
+
+    margin: 18px 0 25px;
+
+    transition: width .7s ease;
+}
+
+
+.post-content:hover .post-line {
+    width: 110px;
+}
+
+
+.post-content p {
+    color: #6d5745;
+
+    font-size: 16px;
+
+    line-height: 2.2;
+}
+
+
+.blockquote {
+    border-right: 3px solid #b8864d;
+
+    margin-top: 25px;
+
+    padding: 10px 20px;
+
+    color: #806348;
+
+    font-family: "Amiri", serif;
+
+    font-size: 19px;
+
+    line-height: 1.8;
+}
+
+
+/* =====================================================
+   STEPS
+===================================================== */
+
+.steps-section {
+    padding: 120px 20px;
+
+    background: #e8dece;
+}
+
+
+.section-heading {
+    text-align: center;
+
+    margin-bottom: 70px;
+}
+
+
+.section-heading span {
+    color: #a77840;
+
+    font-size: 13px;
+
+    letter-spacing: 3px;
+}
+
+
+.section-heading h2 {
+    font-family: "Amiri", serif;
+
+    font-size: 48px;
+
+    margin-top: 10px;
+
+    color: #493024;
+}
+
+
+.steps-container {
+    width: min(1100px, 92%);
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 30px;
+}
+
+
+.step-card {
+    background: #3b3827;
+
+    border:
+        1px solid
+        rgba(157,116,66,.22);
+
+    padding: 40px 25px;
+
+    text-align: center;
+
+    transform: translateY(60px);
+
+    opacity: 0;
+
+    transition:
+        transform .8s
+        cubic-bezier(.22,1,.36,1),
+        opacity .8s ease,
+        box-shadow .5s ease;
+}
+
+
+.step-card.visible {
+    transform: translateY(0);
+
+    opacity: 1;
+}
+
+
+.step-card:hover {
+    transform: translateY(-12px);
+
+    box-shadow:
+        0 25px 45px
+        rgba(70,48,31,.13);
+}
+
+
+.step-icon {
+    width: 70px;
+    height: 70px;
+
+    margin: auto;
+
+    border-radius: 50%;
+
+    background: #f6efe3;
+
+    color: #a97840;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+
+    transition:
+        transform .6s ease;
+}
+
+
+.step-card:hover .step-icon {
+    transform:
+        rotate(10deg)
+        scale(1.1);
+}
+
+
+.step-card > span {
+    display: block;
+
+    color: #b88a4f;
+
+    margin-top: 18px;
+
+    font-size: 13px;
+}
+
+
+.step-card h3 {
+    font-family: "Amiri", serif;
+
+    font-size: 27px;
+
+    margin: 8px 0;
+}
+
+
+.step-card p {
+    color: #705b48;
+
+    line-height: 1.9;
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   DAMASCUS
+===================================================== */
+
+.damascus-section {
+    width: min(1100px, 92%);
+
+    min-height: 520px;
+
+    margin: 140px auto;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+}
+
+
+.damascus-image {
+    width: 68%;
+
+    height: 520px;
+
+    overflow: hidden;
+}
+
+
+.damascus-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition:
+        transform 1.2s ease;
+}
+
+
+.damascus-section:hover
+.damascus-image img {
+    transform: scale(1.07);
+}
+
+
+.damascus-card {
+    position: absolute;
+
+    left: 0;
+
+    width: 48%;
+
+    background: #f7f0e4;
+
+    padding: 50px;
+
+    box-shadow:
+        0 30px 60px
+        rgba(62,43,28,.16);
+
+    transform: translateX(-30px);
+
+    transition:
+        transform .7s ease;
+}
+
+
+.damascus-section:hover
+.damascus-card {
+    transform: translateX(0);
+}
+
+
+.damascus-card > span {
+    color: #a67841;
+
+    font-size: 13px;
+
+    letter-spacing: 2px;
+}
+
+
+.damascus-card h2 {
+    font-family: "Amiri", serif;
+
+    font-size: 43px;
+
+    margin: 15px 0;
+}
+
+
+.damascus-card p {
+    color: #6d5846;
+
+    line-height: 2;
+}
+
+
+.location {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 25px;
+
+    color: #a67841;
+}
+
+
+/* =====================================================
+   WORKSHOP
+===================================================== */
+
+.workshop-section {
+    width: min(1200px, 94%);
+
+    margin: 140px auto;
+}
+
+
+.workshop-image {
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+.workshop-image img {
+    width: 100%;
+    height: 650px;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition:
+        transform 1.5s
+        cubic-bezier(.22,1,.36,1);
+}
+
+
+.workshop-section:hover
+.workshop-image img {
+    transform: scale(1.05);
+}
+
+
+.workshop-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(40,27,19,.1),
+            rgba(40,27,19,.75)
+        );
+}
+
+
+.workshop-content {
+    width: min(700px, 90%);
+
+    color: white;
+
+    transform: translateY(30px);
+
+    opacity: .8;
+
+    transition:
+        transform .8s ease,
+        opacity .8s ease;
+}
+
+
+.workshop-section:hover
+.workshop-content {
+    transform: translateY(0);
+
+    opacity: 1;
+}
+
+
+.workshop-content span {
+    color: #e0bc80;
+
+    letter-spacing: 3px;
+
+    font-size: 13px;
+}
+
+
+.workshop-content h2 {
+    font-family: "Amiri", serif;
+
+    font-size: clamp(45px, 6vw, 75px);
+
+    margin: 10px 0;
+}
+
+
+.workshop-content p {
+    color: #eee1ce;
+
+    line-height: 2;
+}
+
+
+.workshop-button {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 30px;
+
+    padding: 14px 28px;
+
+    border:
+        1px solid
+        #d1a15e;
+
+    color: #fff5e5;
+
+    text-decoration: none;
+
+    transition:
+        background .4s ease,
+        transform .4s ease;
+}
+
+
+.workshop-button:hover {
+    background: #b7864a;
+
+    transform: translateY(-4px);
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.footer {
+    padding: 60px 20px;
+
+    background: #3b291e;
+
+    text-align: center;
+
+    color: #d7c3a4;
+}
+
+
+.footer i {
+    color: #c39456;
+
+    font-size: 30px;
+
+    margin-bottom: 15px;
+}
+
+
+.footer p {
+    line-height: 2;
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes heroEnter {
+
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes lineGrow {
+
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 90px;
+    }
+
+}
+
+
+@keyframes floating {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+}
+
+
+@keyframes scrollBounce {
+
+    0%, 100% {
+        transform: translate(-50%, 0);
+    }
+
+    50% {
+        transform: translate(-50%, 10px);
+    }
+
+}
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.main-footer {
+    width: 100%;
+    background: #0c0a15;
+    border-top: 1px solid rgba(162, 118, 34, 0.25);
+    margin-top: 80px;
+    direction: rtl;
+}
+
+
+/* =====================================================
+   CONTAINER
+===================================================== */
+
+.footer-container {
+
+    width: min(1150px, 92%);
+
+    margin: 0 auto;
+
+    padding: 55px 0;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 90px;
+}
+
+
+/* =====================================================
+   BRAND - الشعار
+===================================================== */
+
+.footer-brand {
+
+    text-align: center;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+/* صورة الشعار */
+
+.footer-logo {
+
+    width: 120px;
+    height: 120px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 18px;
+}
+
+
+.footer-logo img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+}
+
+
+/* اسم المعرض */
+
+.footer-brand h2 {
+
+    margin: 0;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    color: #99883a;
+
+    line-height: 1.5;
+}
+
+
+/* العنوان الفرعي */
+
+.footer-subtitle {
+
+    margin-top: 3px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #b58a38;
+}
+
+
+/* وصف المعرض */
+
+.footer-brand p {
+
+    max-width: 430px;
+
+    margin: 15px auto 0;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 2;
+
+    color: #ad9630;
+
+}
+
+
+/* =====================================================
+   CONTACT - تواصل معنا
+===================================================== */
+
+.footer-contact {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    text-align: right;
+}
+
+
+/* العنوان */
+
+.footer-contact h3 {
+
+    position: relative;
+
+    margin: 0 0 10px;
+
+    padding-bottom: 8px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 23px;
+
+    font-weight: 800;
+
+    color: #6d4b1b;
+}
+
+
+/* الخط الذهبي */
+
+.footer-contact h3::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+
+    bottom: 0;
+
+    width: 55px;
+
+    height: 3px;
+
+    background: #b58a38;
+
+    border-radius: 20px;
+}
+
+
+/* النص */
+
+.contact-description {
+
+    margin: 0 0 18px;
+
+    max-width: 420px;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+    color: #7e5e27;
+}
+
+
+/* =====================================================
+   CONTACT ITEMS
+===================================================== */
+
+.contact-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 12px;
+
+    text-decoration: none;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #878c8c;
+
+    transition: 0.3s ease;
+}
+
+
+.contact-item:hover {
+
+    color: #b58a38;
+
+    transform: translateX(-4px);
+}
+
+
+/* أيقونة البريد والهاتف */
+
+.contact-icon {
+
+    width: 38px;
+
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(144, 142, 139, 0.12);
+
+    color: #b58a38;
+
+    font-size: 15px;
+
+    transition: 0.3s ease;
+}
+
+
+.contact-item:hover .contact-icon {
+
+    background: #b58a38;
+
+    color: #fff;
+}
+
+
+/* =====================================================
+   SOCIAL MEDIA
+===================================================== */
+
+.footer-social {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 15px;
+
+    flex-wrap: wrap;
+}
+
+
+.footer-social-item {
+
+    min-width: 40px;
+
+    height: 40px;
+
+    padding: 0 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    border: 1px solid rgba(181, 138, 56, 0.28);
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.45);
+
+    color: #151313;
+
+    text-decoration: none;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+}
+
+
+.footer-social-item i {
+
+    font-size: 15px;
+
+    color: #b58a38;
+
+    transition: 0.3s ease;
+}
+
+
+.footer-social-item:hover {
+
+    background: #b58a38;
+
+    color: #fff;
+
+    border-color: #b58a38;
+
+    transform: translateY(-3px);
+}
+
+
+.footer-social-item:hover i {
+
+    color: #fff;
+}
+
+
+/* =====================================================
+   FOOTER BOTTOM
+===================================================== */
+
+.footer-bottom {
+
+    width: 100%;
+
+    border-top: 1px solid rgba(180, 124, 20, 0.18);
+
+    padding: 18px 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: (183, 139, 7, 0.25);
+}
+
+
+/* الحقوق */
+
+.copyright {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 12px;
+
+    color: #090606;
+
+    text-align: center;
+}
+
+
+.copyright-separator {
+
+    color: #b58a38;
+
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   RESPONSIVE - TABLET & MOBILE
+===================================================== */
+
+@media (max-width: 992px) {
+    .pottery-post {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        margin-bottom: 80px;
+    }
+
+    .pottery-post.reverse {
+        direction: rtl;
+    }
+
+    .image-wrapper img {
+        height: 360px;
+    }
+
+    .steps-container {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .pottery-hero {
+        padding: 60px 15px;
+        min-height: 70vh;
+    }
+
+    .hero-content h1 {
+        font-size: 42px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .pottery-intro {
+        margin: 60px auto 40px;
+        padding: 0 15px;
+    }
+
+    .pottery-intro h2 {
+        font-size: 28px;
+    }
+
+    .image-wrapper img {
+        height: 260px;
+    }
+
+    .steps-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .damascus-card {
+        padding: 30px 20px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding: 45px 20px;
+    }
+
+    .footer-brand {
+        order: 1;
+    }
+
+    .footer-contact {
+        order: 2;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-contact h3::after {
+        right: 50%;
+        transform: translateX(50%);
+    }
+
+    .contact-description {
+        text-align: center;
+    }
+
+    .contact-item {
+        justify-content: center;
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+
+    .footer-logo {
+        width: 105px;
+        height: 105px;
+    }
+
+    .footer-brand h2 {
+        font-size: 21px;
+    }
+
+    .footer-bottom {
+        padding: 16px 12px;
+    }
+
+    .copyright {
+        font-size: 11px;
+        gap: 7px;
+    }
+}
+

@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>الندوات والمحاضرات</title>
+
+    <!-- الخط فقط -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- ملف CSS الخارجي -->
+    <link rel="stylesheet" href="css/lactures.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         HEADER / NAVBAR (شريط التنقل الموحد الاحترافي)
+    ====================================================== -->
+    <nav class="top-header">
+        <div class="header-container">
+            <!-- الشعار -->
+            <a href="index.html" class="logo" title="معرض الكتاب الدمشقي">
+                <img src="images/logo.png" alt="شعار معرض الكتاب الدمشقي">
+            </a>
+
+            <!-- عناصر الشريط وأزرار التنقل -->
+            <div class="nav-actions">
+                <!-- قائمة اللغات -->
+                <div class="language-selector" id="languageSelector">
+                    <button type="button" class="language-btn" id="languageBtn" aria-label="تغيير اللغة">
+                        <i class="fa-solid fa-globe"></i>
+                        <span id="currentLanguage">العربية</span>
+                        <i class="fa-solid fa-chevron-down arrow"></i>
+                    </button>
+                    <div class="language-menu" id="languageMenu">
+                        <button type="button" class="language-option active" data-lang="ar">
+                            <span>العربية</span>
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+                        <button type="button" class="language-option" data-lang="en">
+                            <span>English</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- الرئيسية -->
+                <a href="index.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-house"></i>
+                    <span data-i18n="nav_home">الرئيسية</span>
+                </a>
+
+                <!-- الكتب -->
+                <a href="books.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-book"></i>
+                    <span data-i18n="nav_books">الكتب</span>
+                </a>
+
+                <!-- الفعاليات -->
+                <a href="events.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span data-i18n="nav_events">الفعاليات</span>
+                </a>
+
+                <!-- اسأل المثقف -->
+                <a href="culture-quiz.html" class="nav-btn-pill">
+                    <i class="fa-solid fa-brain"></i>
+                    <span data-i18n="nav_quiz">اسأل المثقف</span>
+                </a>
+
+                <!-- الوضع الداكن -->
+                <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="تبديل الوضع">
+                    <i class="fa-solid fa-moon"></i>
+                    <span data-i18n="dark">داكن</span>
+                </button>
+
+                <!-- الإشعارات -->
+                <a href="notifications.html" class="notification-link" aria-label="الإشعارات">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="notificationCount" class="notif-badge">0</span>
+                </a>
+
+                <!-- زر القائمة للجوال -->
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- القائمة الجانبية للشاشات الصغيرة -->
+        <div class="mobile-nav-drawer" id="mobileNavDrawer">
+            <a href="index.html" class="mobile-nav-item"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">الرئيسية</span></a>
+            <a href="books.html" class="mobile-nav-item"><i class="fa-solid fa-book"></i> <span data-i18n="nav_books">الكتب</span></a>
+            <a href="events.html" class="mobile-nav-item"><i class="fa-solid fa-calendar-days"></i> <span data-i18n="nav_events">الفعاليات</span></a>
+            <a href="culture-quiz.html" class="mobile-nav-item"><i class="fa-solid fa-brain"></i> <span data-i18n="nav_quiz">اسأل المثقف</span></a>
+            <a href="services.html" class="mobile-nav-item"><i class="fa-solid fa-concierge-bell"></i> <span data-i18n="nav_services">خدمات الزوار</span></a>
+            <a href="dalil.html" class="mobile-nav-item"><i class="fa-solid fa-map-location-dot"></i> <span data-i18n="nav_map">دليل المعرض</span></a>
+            <a href="authors.html" class="mobile-nav-item"><i class="fa-solid fa-feather"></i> <span data-i18n="nav_authors">المؤلفون</span></a>
+            <a href="booking.html" class="mobile-nav-item"><i class="fa-solid fa-ticket"></i> <span data-i18n="nav_booking">حجز تذكرة</span></a>
+        </div>
+    </nav>
+
+    <main class="events-page">
+
+        <!-- ================= HEADER ================= -->
+
+        <header class="events-header">
+
+            <div class="header-decoration">
+                <div class="books">
+                    <div class="book book-one"></div>
+                    <div class="book book-two"></div>
+                    <div class="book book-three"></div>
+                </div>
+
+                <div class="microphone">
+                    🎙
+                </div>
+            </div>
+
+            <div class="header-content">
+
+                <div class="small-flower">✿</div>
+
+                <h1 data-i18n="lactures_hero_title">الندوات والمحاضرات</h1>
+
+                <p data-i18n="lactures_hero_desc">
+                    حوارات ملهمة، وأفكار تصنع المستقبل
+                </p>
+
+            </div>
+
+            <div class="museum-logo">
+
+                <div class="logo-flower">✿</div>
+
+                <strong data-i18n="lactures_logo_1">معرض</strong>
+                <strong data-i18n="lactures_logo_2"> الدمشقي</strong>
+                <strong data-i18n="lactures_logo_3">للثقافة</strong>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= CATEGORIES ================= -->
+
+        <nav class="categories">
+
+            <button class="category active" data-category="all">
+                <span class="category-icon">▦</span>
+                <span data-i18n="lactures_tab_all">الكل</span>
+            </button>
+
+            <button class="category" data-category="seminar">
+                <span class="category-icon">♙</span>
+                <span data-i18n="lactures_tab_seminars">ندوات</span>
+            </button>
+
+            <button class="category" data-category="lecture">
+                <span class="category-icon">♧</span>
+                <span data-i18n="lactures_tab_lectures">محاضرات</span>
+            </button>
+
+            <button class="category" data-category="discussion">
+                <span class="category-icon">♧</span>
+                <span data-i18n="lactures_tab_discussions">جلسات حوارية</span>
+            </button>
+
+            <button class="category" data-category="culture">
+                <span class="category-icon">☕</span>
+                <span data-i18n="lactures_tab_culture">أمسيات ثقافية</span>
+            </button>
+
+        </nav>
+
+
+        <!-- ================= EVENTS ================= -->
+
+        <section class="events-list" id="eventsList">
+
+
+            <!-- EVENT 1 -->
+
+            <article
+                class="event-card"
+                data-category="seminar"
+            >
+
+                <div class="date-box">
+
+                    <div class="event-time">
+                        ◷ 10:00
+                    </div>
+
+                    <div class="period">
+                        صباحاً
+                    </div>
+
+                    <div class="date-number">
+                        24
+                    </div>
+
+                    <div class="month">
+                        أغسطس
+                    </div>
+
+                    <div class="year">
+                        2026
+                    </div>
+
+                </div>
+
+
+                <div class="speaker">
+
+                    <div class="speaker-image">
+                        <img
+                            src="images/book.2/speaker-1.jpg"
+                            alt="د. ايمن العتوم"
+                        >
+                    </div>
+
+                </div>
+
+
+                <div class="event-information">
+
+                    <div class="event-title-row">
+
+                        <h2>
+                            مستقبل الأدب العربي في عصر الرقمنة
+                        </h2>
+
+                        <span class="event-type">
+                            ندوة
+                        </span>
+
+                    </div>
+
+
+                    <div class="event-meta">
+
+                        <span>
+                            ♙ د. ايمن العتوم
+                        </span>
+
+                        <span>
+                            ♙ قاعة الياسمين
+                        </span>
+
+                        <span>
+                            ◷ 120 دقيقة
+                        </span>
+
+                    </div>
+
+
+                    <p class="event-description">
+                        نقاش مفتوح حول تحولات الأدب العربي
+                        وتحديات المستقبل في ظل التكنولوجيا
+                        والذكاء الاصطناعي.
+                    </p>
+
+                </div>
+
+
+                <div class="event-actions">
+
+                    <button
+                        class="action-button favorite-button"
+                        title="إضافة للمفضلة"
+                    >
+                        ♡
+                        <span>أضف للمفضلة</span>
+                    </button>
+
+                    <button
+                        class="action-button share-button"
+                        title="مشاركة"
+                    >
+                        ♧
+                        <span>مشاركة</span>
+                    </button>
+
+                </div>
+
+
+                <div class="event-buttons">
+
+                    <button class="details-button">
+                        التفاصيل ←
+                    </button>
+
+                    <button class="booking-button">
+                        احجز مقعدك
+                        <span>▣</span>
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- EVENT 2 -->
+
+            <article
+                class="event-card"
+                data-category="lecture"
+            >
+
+                <div class="date-box dark">
+
+                    <div class="event-time">
+                        ◷ 02:00
+                    </div>
+
+                    <div class="period">
+                        ظهراً
+                    </div>
+
+                    <div class="date-number">
+                        24
+                    </div>
+
+                    <div class="month">
+                        أغسطس
+                    </div>
+
+                    <div class="year">
+                        2026
+                    </div>
+
+                </div>
+
+
+                <div class="speaker">
+
+                    <div class="speaker-image">
+                        <img
+                            src="images/book.2/speaker-2.jpg"
+                            alt="د. هالةسمير"
+                        >
+                    </div>
+
+                </div>
+
+
+                <div class="event-information">
+
+                    <div class="event-title-row">
+
+                        <h2>
+                            التراث السوري بين الحفظ والتجديد
+                        </h2>
+
+                        <span class="event-type">
+                            محاضرة
+                        </span>
+
+                    </div>
+
+
+                    <div class="event-meta">
+
+                        <span>
+                            ♙د.هالة سمير
+                        </span>
+
+                        <span>
+                            ♙ قاعة الشام
+                        </span>
+
+                        <span>
+                            ◷ 90 دقيقة
+                        </span>
+
+                    </div>
+
+
+                    <p class="event-description">
+                        محاضرة حول أهمية التراث الثقافي السوري
+                        وسبل المحافظة عليه للأجيال القادمة.
+                    </p>
+
+                </div>
+
+
+                <div class="event-actions">
+
+                    <button class="action-button favorite-button">
+                        ♡
+                        <span>أضف للمفضلة</span>
+                    </button>
+
+                    <button class="action-button share-button">
+                        ♧
+                        <span>مشاركة</span>
+                    </button>
+
+                </div>
+
+
+                <div class="event-buttons">
+
+                    <button class="details-button">
+                        التفاصيل ←
+                    </button>
+
+                    <button class="booking-button">
+                        احجز مقعدك
+                        <span>▣</span>
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- EVENT 3 -->
+
+            <article
+                class="event-card"
+                data-category="seminar"
+            >
+
+                <div class="date-box gold">
+
+                    <div class="event-time">
+                        ◷ 05:00
+                    </div>
+
+                    <div class="period">
+                        مساءً
+                    </div>
+
+                    <div class="date-number">
+                        25
+                    </div>
+
+                    <div class="month">
+                        أغسطس
+                    </div>
+
+                    <div class="year">
+                        2026
+                    </div>
+
+                </div>
+
+
+                <div class="speaker">
+
+                    <div class="speaker-image">
+
+                        <img
+                            src="images/book.2/speaker-3.jpg"
+                            alt="أ. ادهم شرقاوي "
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="event-information">
+
+                    <div class="event-title-row">
+
+                        <h2>
+                            صناعة الكتاب الورقي في زمن التكنولوجيا
+                        </h2>
+
+                        <span class="event-type">
+                            ندوة
+                        </span>
+
+                    </div>
+
+
+                    <div class="event-meta">
+
+                        <span>
+                            ♙ أ. ادهم شرقاوي 
+                        </span>
+
+                        <span>
+                            ♙ قاعة الياسمين
+                        </span>
+
+                        <span>
+                            ◷ 90 دقيقة
+                        </span>
+
+                    </div>
+
+
+                    <p class="event-description">
+                        حوار مع ناشرين وخبراء حول مستقبل صناعة
+                        النشر الورقي في ظل التحول الرقمي.
+                    </p>
+
+                </div>
+
+
+                <div class="event-actions">
+
+                    <button class="action-button favorite-button">
+                        ♡
+                        <span>أضف للمفضلة</span>
+                    </button>
+
+                    <button class="action-button share-button">
+                        ♧
+                        <span>مشاركة</span>
+                    </button>
+
+                </div>
+
+
+                <div class="event-buttons">
+
+                    <button class="details-button">
+                        التفاصيل ←
+                    </button>
+
+                    <button class="booking-button">
+                        احجز مقعدك
+                        <span>▣</span>
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- EVENT 4 -->
+
+            <article
+                class="event-card"
+                data-category="culture"
+            >
+
+                <div class="date-box dark">
+
+                    <div class="event-time">
+                        ◷ 08:00
+                    </div>
+
+                    <div class="period">
+                        مساءً
+                    </div>
+
+                    <div class="date-number">
+                        25
+                    </div>
+
+                    <div class="month">
+                        أغسطس
+                    </div>
+
+                    <div class="year">
+                        2026
+                    </div>
+
+                </div>
+
+
+                <div class="speaker">
+
+                    <div class="speaker-image">
+
+                        <img
+                            src="images/book.2/poetry.jpg"
+                            alt="أمسية شعرية"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="event-information">
+
+                    <div class="event-title-row">
+
+                        <h2>
+                            أمسية شعرية: قصائد من الشام
+                        </h2>
+
+                        <span class="event-type">
+                            أمسية ثقافية
+                        </span>
+
+                    </div>
+
+
+                    <div class="event-meta">
+
+                        <span>
+                            ♙ مجموعة شعراء
+                        </span>
+
+                        <span>
+                            ♙ الساحة الثقافية
+                        </span>
+
+                        <span>
+                            ◷ 60 دقيقة
+                        </span>
+
+                    </div>
+
+
+                    <p class="event-description">
+                        أمسية شعرية يشارك فيها نخبة من شعراء
+                        الشام في أجواء أدبية ساحرة.
+                    </p>
+
+                </div>
+
+
+                <div class="event-actions">
+
+                    <button class="action-button favorite-button">
+                        ♡
+                        <span>أضف للمفضلة</span>
+                    </button>
+
+                    <button class="action-button share-button">
+                        ♧
+                        <span>مشاركة</span>
+                    </button>
+
+                </div>
+
+
+                <div class="event-buttons">
+
+                    <button class="details-button">
+                        التفاصيل ←
+                    </button>
+
+                    <button class="booking-button">
+                        احجز مقعدك
+                        <span>▣</span>
+                    </button>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- ================= SHOW ALL ================= -->
+
+        <div class="show-all">
+
+            <button id="showAllEvents">
+                <span data-i18n="lactures_show_all_events">عرض جميع الفعاليات</span>
+                <span>▦</span>
+            </button>
+
+        </div>
+
+
+        <!-- ================= FAVORITE AUTHORS ================= -->
+
+        <section class="favorite-authors">
+
+            <div class="section-title">
+
+                <span>✦</span>
+
+                <h2 data-i18n="lactures_fav_authors_title">مؤلفي المفضلين</h2>
+
+                <span>♥</span>
+
+            </div>
+
+
+            <div class="authors-list">
+
+
+                <div class="author-card">
+
+                    <img
+                        src="images/book.2/author-1.jpg"
+                        alt="إبراهيم نصر الله"
+                    >
+
+                    <div>
+                        <h3 data-i18n="l_author_1_name">إبراهيم نصر الله</h3>
+                        <p data-i18n="l_author_1_desc">كاتب أردني فلسطيني</p>
+                    </div>
+
+                    <button class="author-favorite">
+                        ♥
+                    </button>
+
+                </div>
+
+
+                <div class="author-card">
+
+                    <img
+                        src="images/book.2/author-2.jpg"
+                        alt="طاهر بن جلون"
+                    >
+
+                    <div>
+                        <h3 data-i18n="l_author_2_name">طاهر بن جلون</h3>
+                        <p data-i18n="l_author_2_desc">أديب ومفكر مغربي</p>
+                    </div>
+
+                    <button class="author-favorite">
+                        ♥
+                    </button>
+
+                </div>
+
+
+                <div class="author-card">
+
+                    <img
+                        src="images/book.2/author-3.jpg"
+                        alt="إليف شافاق"
+                    >
+
+                    <div>
+                        <h3 data-i18n="l_author_3_name">إليف شافاق</h3>
+                        <p data-i18n="l_author_3_desc">روائية عالمية</p>
+                    </div>
+
+                    <button class="author-favorite">
+                        ♥
+                    </button>
+
+                </div>
+
+
+                <div class="author-card">
+
+                    <img
+                        src="images/book.2/author-4.jpg"
+                        alt="محمود درويش"
+                    >
+
+                    <div>
+                        <h3 data-i18n="l_author_4_name">محمود درويش</h3>
+                        <p data-i18n="l_author_4_desc">شاعر فلسطيني</p>
+                    </div>
+
+                    <button class="author-favorite">
+                        ♥
+                    </button>
+
+                </div>
+
+
+                <div class="author-card">
+
+                    <img
+                        src="images/book.2/author-5.jpg"
+                        alt="غسان كنفاني"
+                    >
+
+                    <div>
+                        <h3 data-i18n="l_author_5_name">غسان كنفاني</h3>
+                        <p data-i18n="l_author_5_desc">كاتب فلسطيني</p>
+                    </div>
+
+                    <button class="author-favorite">
+                        ♥
+                    </button>
+
+                </div>
+
+
+                <div class="author-card">
+
+                    <img
+                        src="images/book.2/author-6.jpg"
+                        alt="نجيب محفوظ"
+                    >
+
+                    <div>
+                        <h3 data-i18n="l_author_6_name">نجيب محفوظ</h3>
+                        <p data-i18n="l_author_6_desc">أديب مصري - نوبل</p>
+                    </div>
+
+                    <button class="author-favorite">
+                        ♥
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <button class="show-authors">
+                <span data-i18n="lactures_show_all_authors">عرض جميع المؤلفين</span>
+                <span>♧</span>
+            </button>
+
+        </section>
+
+    </main>
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <!-- =========================
+             الجانب الأيسر - الشعار
+        ========================== -->
+
+        <div class="footer-brand">
+
+            <div class="footer-logo">
+
+                <img
+                    src="images/logo.png"
+                    alt="شعار معرض الكتاب الدمشقي"
+                >
+
+            </div>
+
+            <h2>
+                معرض الكتاب الدمشقي
+            </h2>
+
+            <span class="footer-subtitle">
+                للثقافة والمعرفة
+            </span>
+
+            <p>
+                مساحة تجمع القراء والكتّاب والمثقفين
+                في تجربة ثقافية ومعرفية مميزة.
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             الجانب الأيمن - تواصل معنا
+        ========================== -->
+
+        <div class="footer-contact">
+
+            <h3>
+                تواصل معنا
+            </h3>
+
+            <p class="contact-description">
+                يسعدنا تواصلكم معنا والاستفسار
+                عن كل ما يخص معرض الكتاب الدمشقي.
+            </p>
+
+
+            <!-- البريد الإلكتروني -->
+
+            <a
+                href="mailto:info@damascusbookfair.com"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </span>
+
+                <span>
+                    info@damascusbookfair.com
+                </span>
+
+            </a>
+
+
+            <!-- الهاتف -->
+
+            <a
+                href="tel:+963000000000"
+                class="contact-item">
+
+                <span class="contact-icon">
+                    <i class="fa-solid fa-phone"></i>
+                </span>
+
+                <span>
+                    +963 00 000 0000
+                </span>
+
+            </a>
+
+
+            <!-- وسائل التواصل -->
+
+            <div class="footer-social">
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Telegram">
+
+                    <i class="fa-brands fa-telegram"></i>
+
+                    <span>
+                        Telegram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Instagram">
+
+                    <i class="fa-brands fa-instagram"></i>
+
+                    <span>
+                        Instagram
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Facebook">
+
+                    <i class="fa-brands fa-facebook-f"></i>
+
+                    <span>
+                        Facebook
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    class="footer-social-item"
+                    aria-label="Twitter">
+
+                    <i class="fa-brands fa-x-twitter"></i>
+
+                    <span>
+                        Twitter
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         أسفل الفوتر
+    ========================== -->
+
+    <div class="footer-bottom">
+
+        <div class="copyright">
+
+            <span>
+                © 2026 معرض الكتاب الدمشقي
+            </span>
+
+            <span class="copyright-separator">
+                |
+            </span>
+
+            <span>
+                جميع الحقوق محفوظة
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+    <!-- JavaScript -->
+    <script src="js/notifications.js"></script>
+    <script src="js/dark-mode.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/lactures.js"></script>
+
+</body>
+</html>
